@@ -64,7 +64,9 @@ It's built with FastAPI, Postgres, Redis, Google ADK, LiteLLM and Next.js. [The 
 
 ### How a simulation is checked
 
-**No AI model ever states a figure.** Every number comes from running code, which can be run again without a model. And no model marks its own work:
+**No AI model ever states a figure.** A simulation is deterministic: every number comes from running code, and the same program gives the same result for the same record and date. So a rule like *"pay double commission on the 25th"* can be tried on any date you pick.
+
+No model marks its own work, either:
 
 ![Model 1 writes the frame, its cases and a program. Model 2, given the frame, adds its own edge cases and its own program. The sandbox runs both programs on every case, with no network. A third model judges both blind, twice, with the order swapped. Code picks the better one, or asks you when it's close](docs/images/how-a-simulation-is-checked.svg)
 
