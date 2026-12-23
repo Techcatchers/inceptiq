@@ -1,0 +1,53 @@
+# env and secrets
+.env
+.env.*
+!.env.example
+# a database backup holds connections' access tokens
+*.dump
+# python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.import_linter_cache/
+*.tsbuildinfo
+.coverage
+coverage.xml
+htmlcov/
+# web
+web/node_modules/
+web/.next/
+web/out/
+web/coverage/
+web/playwright-report/
+web/test-results/
+test-results/
+web/next-env.d.ts
+# local tooling
+.claude/settings.local.json
+CLAUDE.local.md
+.claude/worktrees/
+.impeccable/
+# files other coding agents write
+.agents/
+.gemini/
+.codex/
+.DS_Store
+# eval outputs (results go to BigQuery)
+evals/out/
+# the sealed answer keys never reach git, so never the remote we index (ADR 0019 §10)
+evals/datasets/sealed/
+# terraform (the lock file IS committed)
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+!*.tfvars.example
+*.tfplan
+# a host worker's cache of the code index (IQ_INDEX_CACHE_DIR, ADR 0018)
+.index-cache/
+
+# Generated synthetic data (python -m synthetic.cr1042); never committed
+synthetic/out/

@@ -1,0 +1,29 @@
+{
+ "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/project/search?startAt=0&maxResults=50",
+ "maxResults": 50,
+ "startAt": 0,
+ "total": 2,
+ "isLast": true,
+ "values": [
+  {
+   "expand": "description,lead",
+   "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/project/10000",
+   "id": "10000",
+   "key": "REQ",
+   "name": "Change Requests",
+   "projectTypeKey": "software",
+   "simplified": true,
+   "style": "next-gen"
+  },
+  {
+   "expand": "description,lead",
+   "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/project/10001",
+   "id": "10001",
+   "key": "DISP",
+   "name": "Disputes",
+   "projectTypeKey": "software",
+   "simplified": true,
+   "style": "next-gen"
+  }
+ ]
+}

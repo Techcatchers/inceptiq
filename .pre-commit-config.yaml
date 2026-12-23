@@ -1,0 +1,88 @@
+# Runs on every commit (fast checks) and on push (tests). Enable once per clone: `make setup`.
+# Bump revs only with `pre-commit autoupdate` in a dedicated PR.
+default_install_hook_types: [pre-commit, pre-push, commit-msg]
+default_stages: [pre-commit]
+# Generated: the diagrams.
+exclude: ^docs/prd/diagrams/
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-merge-conflict
+      - id: no-commit-to-branch # main is protected: commit on feature/* or bugfix/* (PRD 15 §6)
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+        exclude: ^(web/tsconfig\.json|\.vscode/.*\.json)$ # JSONC (comments allowed)
+      - id: check-added-large-files
+        args: [--maxkb=500]
+      - id: detect-private-key
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.4
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+  - repo: local
+    hooks:
+      - id: pyright
+        name: pyright (same config as Pylance)
+        entry: uv run pyright
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: import-contracts
+        name: import-linter (facades, layers, plugin isolation)
+        entry: uv run lint-imports
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: py-module-length
+        name: python module length <= 400 code lines
+        entry: uv run python scripts/check_py_module_length.py
+        language: system
+        types: [python]
+      - id: web-eslint
+        name: eslint --fix (web)
+        entry: bash -c 'cd web && npx eslint --fix --max-warnings=0 --no-warn-ignored "${@#web/}"' --
+        language: system
+        files: ^web/.*\.(ts|tsx|js|mjs)$
+      - id: web-prettier
+        name: prettier --write (web)
+        entry: bash -c 'cd web && npx prettier --write --ignore-unknown "${@#web/}"' --
+        language: system
+        files: ^web/
+      - id: web-typecheck
+        name: tsc --noEmit (web)
+        entry: bash -c 'cd web && npm run --silent typecheck'
+        language: system
+        files: ^web/.*\.(ts|tsx)$
+        pass_filenames: false
+      - id: terraform-fmt
+        name: terraform fmt (infra)
+        entry: terraform fmt -recursive infra
+        language: system
+        files: ^infra/.*\.tf$
+        pass_filenames: false
+      # The history is the change log (PRD 15 §10). Git's own merge, revert and fixup subjects pass.
+      - id: conventional-commit
+        name: Conventional Commit subject (PRD 15 §10)
+        entry: '\A((feat|fix|docs|style|refactor|test|perf|build|ci|chore|revert)(\([^)]+\))?!?: .|(Revert|Reapply) "|(fixup|squash|amend)! |Merge )'
+        language: pygrep
+        args: [--multiline, --negate]
+        stages: [commit-msg]
+      - id: unit-tests
+        name: unit tests (python + web) before push
+        entry: make test-unit
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]

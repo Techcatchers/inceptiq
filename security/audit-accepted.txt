@@ -1,0 +1,8 @@
+# Known vulnerabilities the audits accept: `make audit` (the locked dependencies) and `make scan`
+# (the built images). Any vulnerability not listed here fails them.
+#
+# This is security debt, not an allowlist. Add a line only when no fixed version exists or the fix
+# needs its own tested upgrade, and say why in that commit. Delete the line in the change that
+# upgrades the package, or by its date.
+#
+# ID (CVE-, GHSA-, PYSEC-) at the start of the line   package version -> fixed in   why   remove by

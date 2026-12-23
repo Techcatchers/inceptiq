@@ -1,0 +1,65 @@
+# The database plugin (PRD 04 §3, ADR 0013): a read-only Postgres, MySQL (or MariaDB) or
+# SQLite database, or one GCP BigQuery dataset through the runtime identity. The admin
+# gives a read-only user (refused if it can write) or uploads a
+# SQLite file; the tables in scope are indexed with their columns and 5 sample
+# rows, and rows are read fresh, capped, only when a simulation asks.
+id = "database"
+name = "Database"
+version = "0.2.0.dev1"
+publisher = "INCEPTIQ"
+description = "The tables and columns of Postgres, MySQL, SQLite or BigQuery, read without writes; rows are read fresh only when a change is simulated."
+icon = "database.svg"
+homepage = "https://www.postgresql.org/docs/current/predefined-roles.html"
+category = "database"
+capabilities = ["export_config"]
+auth = "db_credentials"
+freshness = "per_cr"
+data_classes = ["pii", "financial"]
+min_core_version = "0.1.0"
+
+[scopes]
+required = ["SELECT"]
+
+[config_schema]
+type = "object"
+
+[config_schema.properties.engine]
+type = "string"
+enum = ["postgres", "mysql", "sqlite", "bigquery"]
+description = "The engine: MySQL covers MariaDB; BigQuery uses the deployment identity."
+
+[config_schema.properties.host]
+type = "string"
+description = "The server's host name or address, as reached from INCEPTIQ."
+
+[config_schema.properties.port]
+type = "integer"
+description = "5432 for Postgres, 3306 for MySQL."
+
+[config_schema.properties.database]
+type = "string"
+
+[config_schema.properties.user]
+type = "string"
+description = "A read-only user: one that can write is refused."
+
+[config_schema.properties.tls]
+type = "string"
+enum = ["verify", "require", "off"]
+default = "verify"
+
+[config_schema.properties.ca_pem]
+type = "string"
+description = "A CA certificate (PEM), for a server signed by your own authority."
+
+[config_schema.properties.project]
+type = "string"
+description = "The GCP project that runs and bills BigQuery query jobs."
+
+[config_schema.properties.dataset]
+type = "string"
+description = "The one BigQuery dataset to expose."
+
+[config_schema.properties.location]
+type = "string"
+description = "The dataset location, such as US, EU or asia-south1."

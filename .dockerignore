@@ -1,0 +1,22 @@
+.git
+.venv
+**/__pycache__
+.pytest_cache
+.ruff_cache
+.coverage
+**/node_modules
+web
+infra
+docs
+.claude
+.agents
+.gemini
+.codex
+.impeccable
+.env
+.env.*
+# a database backup holds connections' access tokens
+*.dump
+# eval data never ships in an image; the sealed E5 key above all (PRD 08)
+evals/datasets
+evals/out

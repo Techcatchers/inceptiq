@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "keeps_rules": 1.0,
+    "names_change": 1.0
+  },
+  "custom_metrics": {
+    "keeps_rules": { "code_config": { "name": "evals.logiq.titler.keeps_rules_metric" } },
+    "names_change": { "code_config": { "name": "evals.logiq.titler.names_change_metric" } }
+  }
+}

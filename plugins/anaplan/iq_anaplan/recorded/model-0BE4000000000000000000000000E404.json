@@ -1,0 +1,282 @@
+{
+ "model": {
+  "id": "0BE4000000000000000000000000E404",
+  "name": "IQ Opex",
+  "activeState": "UNLOCKED",
+  "currentWorkspaceId": "8A80DA9C7D5E4F0A9B1C2D3E4F5A1000",
+  "currentWorkspaceName": "Kestrel Planning",
+  "modelUrl": "https://us1a.app.anaplan.com/core/model?modelId=0BE4000000000000000000000000E404",
+  "categoryValues": [],
+  "lastSavedSerialNumber": 2000400,
+  "memoryUsage": 4194304,
+  "lastModified": "2026-11-01T09:00:00.000+0000"
+ },
+ "modules": [
+  {
+   "id": "102400000001",
+   "name": "DAT Opex"
+  },
+  {
+   "id": "102400000002",
+   "name": "CALC Opex"
+  }
+ ],
+ "lineItems": [
+  {
+   "moduleId": "102400000001",
+   "moduleName": "DAT Opex",
+   "id": "204001000001",
+   "name": "Budget",
+   "formula": "",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101400000001",
+     "name": "Cost Centers"
+    },
+    {
+     "id": "101400000002",
+     "name": "Accounts"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "204002000004",
+     "name": "CALC Opex.Variance"
+    },
+    {
+     "id": "204002000005",
+     "name": "CALC Opex.Variance %"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102400000001",
+   "moduleName": "DAT Opex",
+   "id": "204001000002",
+   "name": "Actual",
+   "formula": "",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101400000001",
+     "name": "Cost Centers"
+    },
+    {
+     "id": "101400000002",
+     "name": "Accounts"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "204002000004",
+     "name": "CALC Opex.Variance"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102400000001",
+   "moduleName": "DAT Opex",
+   "id": "204001000003",
+   "name": "Credit Notes Provision",
+   "formula": "",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101400000001",
+     "name": "Cost Centers"
+    },
+    {
+     "id": "101400000002",
+     "name": "Accounts"
+    }
+   ],
+   "referencedBy": [],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102400000002",
+   "moduleName": "CALC Opex",
+   "id": "204002000004",
+   "name": "Variance",
+   "formula": "DAT Opex.Actual - DAT Opex.Budget",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101400000001",
+     "name": "Cost Centers"
+    },
+    {
+     "id": "101400000002",
+     "name": "Accounts"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "204002000005",
+     "name": "CALC Opex.Variance %"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102400000002",
+   "moduleName": "CALC Opex",
+   "id": "204002000005",
+   "name": "Variance %",
+   "formula": "IF DAT Opex.Budget = 0 THEN 0 ELSE Variance / DAT Opex.Budget",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101400000001",
+     "name": "Cost Centers"
+    },
+    {
+     "id": "101400000002",
+     "name": "Accounts"
+    }
+   ],
+   "referencedBy": [],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  }
+ ],
+ "lists": [
+  {
+   "id": "101400000001",
+   "name": "Cost Centers",
+   "properties": [],
+   "parent": {
+    "id": "",
+    "name": ""
+   },
+   "itemCount": 9,
+   "numberedList": false,
+   "hasSelectiveAccess": false,
+   "productionData": false,
+   "topLevelItem": "",
+   "managedBy": ""
+  },
+  {
+   "id": "101400000002",
+   "name": "Accounts",
+   "properties": [
+    {
+     "name": "Type",
+     "format": "TEXT",
+     "notes": "",
+     "referencedBy": ""
+    }
+   ],
+   "parent": {
+    "id": "",
+    "name": ""
+   },
+   "itemCount": 30,
+   "numberedList": false,
+   "hasSelectiveAccess": false,
+   "productionData": false,
+   "topLevelItem": "",
+   "managedBy": ""
+  }
+ ],
+ "actions": [],
+ "imports": [],
+ "exports": [],
+ "processes": [],
+ "versions": [
+  {
+   "id": "107400000001",
+   "name": "Actual",
+   "isCurrent": true,
+   "isActual": true,
+   "switchover": null,
+   "formula": null
+  }
+ ],
+ "calendar": {
+  "calendarType": "Calendar Months/Quarters/Years",
+  "fiscalYear": {
+   "year": "FY26",
+   "startDate": "2026-01-01",
+   "endDate": "2026-12-31"
+  },
+  "pastYearsCount": 0,
+  "currentPeriod": {
+   "periodText": "Nov 26",
+   "lastDay": "2026-11-30",
+   "calendarType": "Calendar Months/Quarters/Years"
+  }
+ }
+}

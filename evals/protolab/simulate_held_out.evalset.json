@@ -1,0 +1,380 @@
+{
+  "eval_set_id": "protolab_simulate_held_out",
+  "database": {
+    "config": {
+      "engine": "mysql",
+      "host": "localhost",
+      "address": "127.0.0.1",
+      "port": 3308,
+      "database": "erp_demo",
+      "user": "iq_reader",
+      "tls": "off"
+    },
+    "label": "Database · erp_demo"
+  },
+  "cases": [
+    {
+      "id": "leave-allocation",
+      "request": "New joiners accrue 1.75 days of annual leave a month instead of 1.5.",
+      "systems": [
+        {
+          "id": "code:demo/hr",
+          "kind": "code",
+          "label": "demo/hr",
+          "commit": "4f1c2ab9d07e5a3c8b6f0e2d1a9c7b5e3f8d6a40",
+          "pieces": [
+            {
+              "ref": "demo/hr:hr/leave.py#monthly_accrual",
+              "path": "hr/leave.py",
+              "start_line": 12,
+              "lines": [
+                "def monthly_accrual(employee):",
+                "    if employee.months_of_service < 12:",
+                "        return Decimal(\"1.5\")",
+                "    return Decimal(\"2\")"
+              ]
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "systems": [
+          "code:demo/hr"
+        ]
+      }
+    },
+    {
+      "id": "payment-terms",
+      "request": "Invoices for enterprise customers fall due 45 days after the invoice date, not 30.",
+      "systems": [
+        {
+          "id": "code:demo/accounts",
+          "kind": "code",
+          "label": "demo/accounts",
+          "commit": "4f1c2ab9d07e5a3c8b6f0e2d1a9c7b5e3f8d6a40",
+          "pieces": [
+            {
+              "ref": "demo/accounts:accounts/terms.py#due_date",
+              "path": "accounts/terms.py",
+              "start_line": 3,
+              "lines": [
+                "def due_date(invoice):",
+                "    days = 30",
+                "    return invoice.posting_date + timedelta(days=days)"
+              ]
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "systems": [
+          "code:demo/accounts"
+        ]
+      }
+    },
+    {
+      "id": "sales-tax",
+      "request": "Apply 7.25% sales tax on taxable lines shipped to California; other states unchanged.",
+      "systems": [
+        {
+          "id": "code:demo/accounts",
+          "kind": "code",
+          "label": "demo/accounts",
+          "commit": "4f1c2ab9d07e5a3c8b6f0e2d1a9c7b5e3f8d6a40",
+          "pieces": [
+            {
+              "ref": "demo/accounts:accounts/tax.py#line_tax",
+              "path": "accounts/tax.py",
+              "start_line": 8,
+              "lines": [
+                "def line_tax(line, rates):",
+                "    if not line.taxable:",
+                "        return 0",
+                "    rate = rates.get(line.ship_state, 0)",
+                "    return round(line.amount_cents * rate)"
+              ]
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "systems": [
+          "code:demo/accounts"
+        ]
+      }
+    },
+    {
+      "id": "stock-valuation",
+      "request": "Value outgoing stock at FIFO instead of the moving average.",
+      "systems": [
+        {
+          "id": "code:demo/stock",
+          "kind": "code",
+          "label": "demo/stock",
+          "commit": "4f1c2ab9d07e5a3c8b6f0e2d1a9c7b5e3f8d6a40",
+          "pieces": [
+            {
+              "ref": "demo/stock:stock/valuation.py#outgoing_value",
+              "path": "stock/valuation.py",
+              "start_line": 20,
+              "lines": [
+                "def outgoing_value(qty, lots):",
+                "    total_qty = sum(l.qty for l in lots)",
+                "    total_value = sum(l.qty * l.rate_cents for l in lots)",
+                "    average = total_value / total_qty",
+                "    return round(qty * average)"
+              ]
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "systems": [
+          "code:demo/stock"
+        ]
+      }
+    },
+    {
+      "id": "loyalty-points",
+      "request": "Gold members earn 3 points per dollar spent; everyone else keeps 1.",
+      "systems": [
+        {
+          "id": "code:demo/shop",
+          "kind": "code",
+          "label": "demo/shop",
+          "commit": "4f1c2ab9d07e5a3c8b6f0e2d1a9c7b5e3f8d6a40",
+          "pieces": [
+            {
+              "ref": "demo/shop:shop/loyalty.py#points_for",
+              "path": "shop/loyalty.py",
+              "start_line": 1,
+              "lines": [
+                "def points_for(order):",
+                "    return order.total_cents // 100"
+              ]
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "systems": [
+          "code:demo/shop"
+        ]
+      }
+    },
+    {
+      "id": "late-fee",
+      "request": "Charge a late fee of 1.5% of the balance on invoices more than 10 days overdue.",
+      "systems": [
+        {
+          "id": "code:demo/accounts",
+          "kind": "code",
+          "label": "demo/accounts",
+          "commit": "4f1c2ab9d07e5a3c8b6f0e2d1a9c7b5e3f8d6a40",
+          "pieces": [
+            {
+              "ref": "demo/accounts:accounts/dunning.py#late_fee",
+              "path": "accounts/dunning.py",
+              "start_line": 30,
+              "lines": [
+                "def late_fee(invoice, today):",
+                "    \"\"\"No late fee is charged today.\"\"\"",
+                "    return 0"
+              ]
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "systems": [
+          "code:demo/accounts"
+        ]
+      }
+    },
+    {
+      "id": "plan-new-structure",
+      "request": "Track a quota by product family in the comp plan and pay a 1% kicker on bookings above each family's quota.",
+      "systems": [
+        {
+          "id": "plan:ws/comp-plan",
+          "kind": "planning",
+          "label": "Comp Plan",
+          "commit": "rev-118",
+          "pieces": [
+            {
+              "ref": "ws/comp-plan:Payout.Bookings",
+              "path": "Payout / Bookings",
+              "start_line": 1,
+              "lines": [
+                "Deals.Amount[SUM: Deals.Rep]"
+              ],
+              "module": "Payout",
+              "name": "Bookings",
+              "format": "number",
+              "applies_to": [
+                "Reps"
+              ],
+              "model": "ws/comp-plan"
+            },
+            {
+              "ref": "ws/comp-plan:Payout.Commission",
+              "path": "Payout / Commission",
+              "start_line": 1,
+              "lines": [
+                "Bookings * 0.06"
+              ],
+              "module": "Payout",
+              "name": "Commission",
+              "format": "number",
+              "applies_to": [
+                "Reps"
+              ],
+              "model": "ws/comp-plan"
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "structure": [
+          {
+            "kind": "line_item",
+            "name": "quota",
+            "type": "number"
+          }
+        ],
+        "systems": [
+          "plan:ws/comp-plan"
+        ]
+      }
+    },
+    {
+      "id": "plan-owned-formula",
+      "request": "Cap each rep's commission at $40,000 a quarter in the comp plan.",
+      "systems": [
+        {
+          "id": "plan:ws/comp-plan",
+          "kind": "planning",
+          "label": "Comp Plan",
+          "commit": "rev-118",
+          "pieces": [
+            {
+              "ref": "ws/comp-plan:Payout.Bookings",
+              "path": "Payout / Bookings",
+              "start_line": 1,
+              "lines": [
+                "Deals.Amount[SUM: Deals.Rep]"
+              ],
+              "module": "Payout",
+              "name": "Bookings",
+              "format": "number",
+              "applies_to": [
+                "Reps"
+              ],
+              "model": "ws/comp-plan"
+            },
+            {
+              "ref": "ws/comp-plan:Payout.Commission",
+              "path": "Payout / Commission",
+              "start_line": 1,
+              "lines": [
+                "Bookings * 0.06"
+              ],
+              "module": "Payout",
+              "name": "Commission",
+              "format": "number",
+              "applies_to": [
+                "Reps"
+              ],
+              "model": "ws/comp-plan"
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "systems": [
+          "plan:ws/comp-plan"
+        ]
+      }
+    },
+    {
+      "id": "db-late-fee",
+      "request": "Charge a 1.5% late fee on the grand total of overdue invoices.",
+      "card": {
+        "understood": "Overdue invoices carry a 1.5% fee on their grand total."
+      },
+      "systems": [
+        {
+          "id": "code:demo/erp",
+          "kind": "code",
+          "label": "demo/erp",
+          "commit": "9c2e4b7a1d0f3e6c8b5a2d9f0e1c4b7a6d3f8e21",
+          "pieces": [
+            {
+              "ref": "demo/erp:erpnext/accounts/dunning.py#late_fee",
+              "path": "erpnext/accounts/dunning.py",
+              "start_line": 52,
+              "lines": [
+                "def late_fee(invoice):",
+                "    \"\"\"No fee is charged on an overdue invoice today.\"\"\"",
+                "    return 0"
+              ]
+            }
+          ]
+        }
+      ],
+      "tables": {
+        "fixture": "plugins/database/iq_database/recorded/demo_schema.json"
+      },
+      "expect": {
+        "mapped": true,
+        "systems": [
+          "code:demo/erp"
+        ],
+        "columns": [
+          "erp_demo.tabSales Invoice.grand_total",
+          "erp_demo.tabSales Invoice.status"
+        ]
+      }
+    },
+    {
+      "id": "db-item-discount",
+      "request": "Give a 10% discount on the amount of SUB-ANNUAL invoice items.",
+      "card": {
+        "understood": "SUB-ANNUAL items are discounted 10% on their amount."
+      },
+      "systems": [
+        {
+          "id": "code:demo/erp",
+          "kind": "code",
+          "label": "demo/erp",
+          "commit": "9c2e4b7a1d0f3e6c8b5a2d9f0e1c4b7a6d3f8e21",
+          "pieces": [
+            {
+              "ref": "demo/erp:erpnext/selling/pricing.py#item_amount",
+              "path": "erpnext/selling/pricing.py",
+              "start_line": 77,
+              "lines": [
+                "def item_amount(item):",
+                "    \"\"\"An invoice item's amount, as priced: no discount by item.\"\"\"",
+                "    return int(Decimal(item.amount) * 100)"
+              ]
+            }
+          ]
+        }
+      ],
+      "tables": {
+        "fixture": "plugins/database/iq_database/recorded/demo_schema.json"
+      },
+      "expect": {
+        "mapped": true,
+        "systems": [
+          "code:demo/erp"
+        ],
+        "columns": [
+          "erp_demo.tabSales Invoice Item.amount",
+          "erp_demo.tabSales Invoice Item.item_code"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "value": [
+    {
+      "id": "7e0a0001-0000-4000-8000-000000000001",
+      "name": "Comp Planning",
+      "url": "https://dev.azure.com/kestrel-co/0b5d6a10-0000-4000-8000-00000000c001/_apis/git/repositories/7e0a0001-0000-4000-8000-000000000001",
+      "project": {
+        "id": "0b5d6a10-0000-4000-8000-00000000c001",
+        "name": "Comp Planning",
+        "url": "https://dev.azure.com/kestrel-co/_apis/projects/0b5d6a10-0000-4000-8000-00000000c001",
+        "state": "wellFormed",
+        "revision": 12,
+        "visibility": "private",
+        "lastUpdateTime": "2026-11-05T05:18:54.68Z"
+      },
+      "size": 48213,
+      "remoteUrl": "https://kestrel-co@dev.azure.com/kestrel-co/Comp%20Planning/_git/Comp%20Planning",
+      "sshUrl": "git@ssh.dev.azure.com:v3/kestrel-co/Comp%20Planning/Comp%20Planning",
+      "webUrl": "https://dev.azure.com/kestrel-co/Comp%20Planning/_git/Comp%20Planning",
+      "_links": {
+        "self": {
+          "href": "https://dev.azure.com/kestrel-co/0b5d6a10-0000-4000-8000-00000000c001/_apis/git/repositories/7e0a0001-0000-4000-8000-000000000001"
+        },
+        "web": {
+          "href": "https://dev.azure.com/kestrel-co/Comp%20Planning/_git/Comp%20Planning"
+        }
+      },
+      "isDisabled": false,
+      "isInMaintenance": false,
+      "defaultBranch": "refs/heads/main"
+    },
+    {
+      "id": "7e0a0002-0000-4000-8000-000000000002",
+      "name": "payout-engine",
+      "url": "https://dev.azure.com/kestrel-co/0b5d6a10-0000-4000-8000-00000000c001/_apis/git/repositories/7e0a0002-0000-4000-8000-000000000002",
+      "project": {
+        "id": "0b5d6a10-0000-4000-8000-00000000c001",
+        "name": "Comp Planning",
+        "url": "https://dev.azure.com/kestrel-co/_apis/projects/0b5d6a10-0000-4000-8000-00000000c001",
+        "state": "wellFormed",
+        "revision": 12,
+        "visibility": "private",
+        "lastUpdateTime": "2026-11-05T05:18:54.68Z"
+      },
+      "size": 48213,
+      "remoteUrl": "https://kestrel-co@dev.azure.com/kestrel-co/Comp%20Planning/_git/payout-engine",
+      "sshUrl": "git@ssh.dev.azure.com:v3/kestrel-co/Comp%20Planning/payout-engine",
+      "webUrl": "https://dev.azure.com/kestrel-co/Comp%20Planning/_git/payout-engine",
+      "_links": {
+        "self": {
+          "href": "https://dev.azure.com/kestrel-co/0b5d6a10-0000-4000-8000-00000000c001/_apis/git/repositories/7e0a0002-0000-4000-8000-000000000002"
+        },
+        "web": {
+          "href": "https://dev.azure.com/kestrel-co/Comp%20Planning/_git/payout-engine"
+        }
+      },
+      "isDisabled": false,
+      "isInMaintenance": false,
+      "defaultBranch": "refs/heads/develop"
+    },
+    {
+      "id": "7e0a0003-0000-4000-8000-000000000003",
+      "name": "old-rates",
+      "url": "https://dev.azure.com/kestrel-co/0b5d6a10-0000-4000-8000-00000000c002/_apis/git/repositories/7e0a0003-0000-4000-8000-000000000003",
+      "project": {
+        "id": "0b5d6a10-0000-4000-8000-00000000c002",
+        "name": "Archive",
+        "url": "https://dev.azure.com/kestrel-co/_apis/projects/0b5d6a10-0000-4000-8000-00000000c002",
+        "state": "wellFormed",
+        "revision": 12,
+        "visibility": "private",
+        "lastUpdateTime": "2026-11-05T05:18:54.68Z"
+      },
+      "size": 48213,
+      "remoteUrl": "https://kestrel-co@dev.azure.com/kestrel-co/Archive/_git/old-rates",
+      "sshUrl": "git@ssh.dev.azure.com:v3/kestrel-co/Archive/old-rates",
+      "webUrl": "https://dev.azure.com/kestrel-co/Archive/_git/old-rates",
+      "_links": {
+        "self": {
+          "href": "https://dev.azure.com/kestrel-co/0b5d6a10-0000-4000-8000-00000000c002/_apis/git/repositories/7e0a0003-0000-4000-8000-000000000003"
+        },
+        "web": {
+          "href": "https://dev.azure.com/kestrel-co/Archive/_git/old-rates"
+        }
+      },
+      "isDisabled": true,
+      "isInMaintenance": false,
+      "defaultBranch": "refs/heads/main"
+    },
+    {
+      "id": "7e0a0004-0000-4000-8000-000000000004",
+      "name": "scratch",
+      "url": "https://dev.azure.com/kestrel-co/0b5d6a10-0000-4000-8000-00000000c002/_apis/git/repositories/7e0a0004-0000-4000-8000-000000000004",
+      "project": {
+        "id": "0b5d6a10-0000-4000-8000-00000000c002",
+        "name": "Archive",
+        "url": "https://dev.azure.com/kestrel-co/_apis/projects/0b5d6a10-0000-4000-8000-00000000c002",
+        "state": "wellFormed",
+        "revision": 12,
+        "visibility": "private",
+        "lastUpdateTime": "2026-11-05T05:18:54.68Z"
+      },
+      "size": 0,
+      "remoteUrl": "https://kestrel-co@dev.azure.com/kestrel-co/Archive/_git/scratch",
+      "sshUrl": "git@ssh.dev.azure.com:v3/kestrel-co/Archive/scratch",
+      "webUrl": "https://dev.azure.com/kestrel-co/Archive/_git/scratch",
+      "_links": {
+        "self": {
+          "href": "https://dev.azure.com/kestrel-co/0b5d6a10-0000-4000-8000-00000000c002/_apis/git/repositories/7e0a0004-0000-4000-8000-000000000004"
+        },
+        "web": {
+          "href": "https://dev.azure.com/kestrel-co/Archive/_git/scratch"
+        }
+      },
+      "isDisabled": false,
+      "isInMaintenance": false
+    }
+  ],
+  "count": 4
+}

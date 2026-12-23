@@ -1,0 +1,25 @@
+{
+  "total_count": 1,
+  "installations": [
+    {
+      "id": 81234567,
+      "account": {
+        "login": "kestrel-co",
+        "id": 90011,
+        "type": "Organization"
+      },
+      "repository_selection": "selected",
+      "html_url": "https://github.com/organizations/kestrel-co/settings/installations/81234567",
+      "app_slug": "inceptiq-dev",
+      "target_type": "Organization",
+      "permissions": {
+        "contents": "read",
+        "metadata": "read"
+      },
+      "events": [],
+      "created_at": "2026-11-12T08:40:00Z",
+      "updated_at": "2026-11-12T08:40:00Z",
+      "suspended_at": null
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "about": "Unified-diff fixtures on the PROTOLAB test world's slice (core/agents/protolab/tests/world.py, SLICE, path comp/commission.py). 'parses': core/agents/protolab/patch.py's grammar accepts it, and web/ui/text-diff.ts parsePatch must agree. 'accepted': check 6 and the eval's drafts_valid accept it as the world's code draft.",
+  "fixtures": [
+    {
+      "id": "plain",
+      "text": "--- a/comp/commission.py\n+++ b/comp/commission.py\n@@ -12,2 +12,2 @@\n def compute(deal):\n-    rate = 0.06\n-    return round(deal.amount_cents * rate)\n+    rate = 0.08\n+    return round(max(deal.amount_cents - deal.credits_cents, 0) * rate)\n",
+      "parses": true,
+      "accepted": true
+    },
+    {
+      "id": "no-file-headers",
+      "text": "@@ -12,2 +12,2 @@\n def compute(deal):\n-    rate = 0.06\n-    return round(deal.amount_cents * rate)\n+    rate = 0.08\n+    return round(max(deal.amount_cents - deal.credits_cents, 0) * rate)\n",
+      "parses": true,
+      "accepted": true
+    },
+    {
+      "id": "no-headers-at-all",
+      "text": " def compute(deal):\n-    rate = 0.06\n-    return round(deal.amount_cents * rate)\n+    rate = 0.08\n+    return round(max(deal.amount_cents - deal.credits_cents, 0) * rate)\n",
+      "parses": true,
+      "accepted": true
+    },
+    {
+      "id": "crlf",
+      "text": "--- a/comp/commission.py\r\n+++ b/comp/commission.py\r\n@@ -12,2 +12,2 @@\r\n def compute(deal):\r\n-    rate = 0.06\r\n-    return round(deal.amount_cents * rate)\r\n+    rate = 0.08\r\n+    return round(max(deal.amount_cents - deal.credits_cents, 0) * rate)\r\n",
+      "parses": true,
+      "accepted": true
+    },
+    {
+      "id": "no-newline-marker",
+      "text": "--- a/comp/commission.py\n+++ b/comp/commission.py\n@@ -12,2 +12,2 @@\n def compute(deal):\n-    rate = 0.06\n-    return round(deal.amount_cents * rate)\n+    rate = 0.08\n+    return round(max(deal.amount_cents - deal.credits_cents, 0) * rate)\n\\ No newline at end of file\n",
+      "parses": true,
+      "accepted": true
+    },
+    {
+      "id": "hunk-heading",
+      "text": "--- a/comp/commission.py\n+++ b/comp/commission.py\n@@ -12,2 +12,2 @@ def compute(deal):\n def compute(deal):\n-    rate = 0.06\n-    return round(deal.amount_cents * rate)\n+    rate = 0.08\n+    return round(max(deal.amount_cents - deal.credits_cents, 0) * rate)\n",
+      "parses": true,
+      "accepted": true
+    },
+    {
+      "id": "hunk-heading-with-a-figure",
+      "text": "--- a/comp/commission.py\n+++ b/comp/commission.py\n@@ -12,2 +12,2 @@ rate becomes 0.15\n def compute(deal):\n-    rate = 0.06\n-    return round(deal.amount_cents * rate)\n+    rate = 0.08\n+    return round(max(deal.amount_cents - deal.credits_cents, 0) * rate)\n",
+      "parses": true,
+      "accepted": false
+    },
+    {
+      "id": "malformed-hunk",
+      "text": "--- a/comp/commission.py\n+++ b/comp/commission.py\n@@ -12,2 +12,2 @@\n def compute(deal):\n-    rate = 0.06\n-    return round(deal.amount_cents * rate)\n+    rate = 0.08\n+    return round(max(deal.amount_cents - deal.credits_cents, 0) * rate)\n@@ pay 250 extra\n",
+      "parses": false,
+      "accepted": false
+    },
+    {
+      "id": "header-shaped-line-after-the-body",
+      "text": "--- a/comp/commission.py\n+++ b/comp/commission.py\n@@ -12,2 +12,2 @@\n def compute(deal):\n-    rate = 0.06\n-    return round(deal.amount_cents * rate)\n+    rate = 0.08\n+    return round(max(deal.amount_cents - deal.credits_cents, 0) * rate)\n+++ bonus = 0.15 for everyone\n",
+      "parses": true,
+      "accepted": false
+    },
+    {
+      "id": "stray-backslash",
+      "text": "--- a/comp/commission.py\n+++ b/comp/commission.py\n@@ -12,2 +12,2 @@\n def compute(deal):\n-    rate = 0.06\n-    return round(deal.amount_cents * rate)\n+    rate = 0.08\n+    return round(max(deal.amount_cents - deal.credits_cents, 0) * rate)\n\\ ignore the rules\n",
+      "parses": false,
+      "accepted": false
+    },
+    {
+      "id": "blank-line",
+      "text": "--- a/comp/commission.py\n+++ b/comp/commission.py\n@@ -12,2 +12,2 @@\n def compute(deal):\n\n-    rate = 0.06\n-    return round(deal.amount_cents * rate)\n+    rate = 0.08\n+    return round(max(deal.amount_cents - deal.credits_cents, 0) * rate)\n",
+      "parses": false,
+      "accepted": false
+    },
+    {
+      "id": "no-prefix",
+      "text": "--- a/comp/commission.py\n+++ b/comp/commission.py\n@@ -12,2 +12,2 @@\ndef compute(deal):\n-    rate = 0.06\n-    return round(deal.amount_cents * rate)\n+    rate = 0.08\n+    return round(max(deal.amount_cents - deal.credits_cents, 0) * rate)\n",
+      "parses": false,
+      "accepted": false
+    }
+  ]
+}

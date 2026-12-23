@@ -1,0 +1,838 @@
+{
+ "nodes": [
+  {
+   "kind": "table",
+   "ref": "erp_demo.tabCustomer",
+   "name": "tabCustomer",
+   "attrs": {
+    "schema": "erp_demo",
+    "name": "tabCustomer",
+    "view": false,
+    "comment": "Customers, as ERPNext names them",
+    "primary_key": [
+     "name"
+    ],
+    "columns": [
+     {
+      "name": "name",
+      "type": "str",
+      "db_type": "VARCHAR(140)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "customer_name",
+      "type": "str",
+      "db_type": "VARCHAR(140)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "customer_group",
+      "type": "str",
+      "db_type": "VARCHAR(140)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": [
+       "Commercial",
+       "Enterprise",
+       "Government",
+       "Non Profit"
+      ]
+     },
+     {
+      "name": "territory",
+      "type": "str",
+      "db_type": "VARCHAR(140)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": [
+       "East",
+       "North",
+       "South",
+       "West"
+      ]
+     },
+     {
+      "name": "email_id",
+      "type": "str",
+      "db_type": "VARCHAR(140)",
+      "nullable": true,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "mobile_no",
+      "type": "str",
+      "db_type": "VARCHAR(40)",
+      "nullable": true,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "creation",
+      "type": "datetime",
+      "db_type": "DATETIME",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     }
+    ],
+    "rows_estimate": 60,
+    "sample": [
+     {
+      "name": "CUST-0001",
+      "customer_name": "Kestrel Client 01",
+      "customer_group": "Enterprise",
+      "territory": "South",
+      "email_id": "buyer01@client01.example",
+      "mobile_no": "+1-555-0101",
+      "creation": "2026-02-11T09:00:00"
+     },
+     {
+      "name": "CUST-0002",
+      "customer_name": "Kestrel Client 02",
+      "customer_group": "Government",
+      "territory": "North",
+      "email_id": "buyer02@client02.example",
+      "mobile_no": "+1-555-0102",
+      "creation": "2026-03-12T09:00:00"
+     },
+     {
+      "name": "CUST-0003",
+      "customer_name": "Kestrel Client 03",
+      "customer_group": "Government",
+      "territory": "East",
+      "email_id": "buyer03@client03.example",
+      "mobile_no": "+1-555-0103",
+      "creation": "2026-04-13T09:00:00"
+     },
+     {
+      "name": "CUST-0004",
+      "customer_name": "Kestrel Client 04",
+      "customer_group": "Non Profit",
+      "territory": "West",
+      "email_id": "buyer04@client04.example",
+      "mobile_no": "+1-555-0104",
+      "creation": "2026-05-14T09:00:00"
+     },
+     {
+      "name": "CUST-0005",
+      "customer_name": "Kestrel Client 05",
+      "customer_group": "Government",
+      "territory": "South",
+      "email_id": "buyer05@client05.example",
+      "mobile_no": "+1-555-0105",
+      "creation": "2026-06-15T09:00:00"
+     }
+    ],
+    "marked": [
+     "email_id",
+     "mobile_no"
+    ],
+    "suggested": [
+     "email_id",
+     "mobile_no"
+    ]
+   }
+  },
+  {
+   "kind": "table",
+   "ref": "erp_demo.tabPayment Entry",
+   "name": "tabPayment Entry",
+   "attrs": {
+    "schema": "erp_demo",
+    "name": "tabPayment Entry",
+    "view": false,
+    "comment": null,
+    "primary_key": [
+     "name"
+    ],
+    "columns": [
+     {
+      "name": "name",
+      "type": "str",
+      "db_type": "VARCHAR(140)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "party",
+      "type": "str",
+      "db_type": "VARCHAR(140)",
+      "nullable": false,
+      "comment": null,
+      "references": {
+       "table": "erp_demo.tabCustomer",
+       "column": "name"
+      },
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "payment_type",
+      "type": "str",
+      "db_type": "VARCHAR(40)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": [
+       "Receive"
+      ]
+     },
+     {
+      "name": "posting_date",
+      "type": "date",
+      "db_type": "DATE",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "paid_amount",
+      "type": "decimal",
+      "db_type": "DECIMAL(18, 2)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "reference_no",
+      "type": "str",
+      "db_type": "VARCHAR(140)",
+      "nullable": true,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     }
+    ],
+    "rows_estimate": 47,
+    "sample": [
+     {
+      "name": "PE-00001",
+      "party": "CUST-0055",
+      "payment_type": "Receive",
+      "posting_date": "2026-10-02",
+      "paid_amount": "65134.00",
+      "reference_no": "WIRE-27652"
+     },
+     {
+      "name": "PE-00002",
+      "party": "CUST-0023",
+      "payment_type": "Receive",
+      "posting_date": "2026-12-07",
+      "paid_amount": "8721.00",
+      "reference_no": "WIRE-25233"
+     },
+     {
+      "name": "PE-00003",
+      "party": "CUST-0020",
+      "payment_type": "Receive",
+      "posting_date": "2026-10-21",
+      "paid_amount": "70675.00",
+      "reference_no": "WIRE-46815"
+     },
+     {
+      "name": "PE-00004",
+      "party": "CUST-0038",
+      "payment_type": "Receive",
+      "posting_date": "2027-03-08",
+      "paid_amount": "18957.00",
+      "reference_no": "WIRE-97003"
+     },
+     {
+      "name": "PE-00005",
+      "party": "CUST-0007",
+      "payment_type": "Receive",
+      "posting_date": "2026-11-05",
+      "paid_amount": "69772.00",
+      "reference_no": "WIRE-80871"
+     }
+    ],
+    "marked": [],
+    "suggested": []
+   }
+  },
+  {
+   "kind": "table",
+   "ref": "erp_demo.tabSales Invoice",
+   "name": "tabSales Invoice",
+   "attrs": {
+    "schema": "erp_demo",
+    "name": "tabSales Invoice",
+    "view": false,
+    "comment": "Invoices; a return (credit note) has is_return = 1",
+    "primary_key": [
+     "name"
+    ],
+    "columns": [
+     {
+      "name": "name",
+      "type": "str",
+      "db_type": "VARCHAR(140)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "customer",
+      "type": "str",
+      "db_type": "VARCHAR(140)",
+      "nullable": false,
+      "comment": null,
+      "references": {
+       "table": "erp_demo.tabCustomer",
+       "column": "name"
+      },
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "deal_id",
+      "type": "str",
+      "db_type": "VARCHAR(40)",
+      "nullable": true,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "posting_date",
+      "type": "date",
+      "db_type": "DATE",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "currency",
+      "type": "str",
+      "db_type": "VARCHAR(3)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": [
+       "USD"
+      ]
+     },
+     {
+      "name": "net_total",
+      "type": "decimal",
+      "db_type": "DECIMAL(18, 2)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "grand_total",
+      "type": "decimal",
+      "db_type": "DECIMAL(18, 2)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "status",
+      "type": "str",
+      "db_type": "VARCHAR(40)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": [
+       "Credit Note Issued",
+       "Overdue",
+       "Paid",
+       "Partly Paid",
+       "Return",
+       "Unpaid"
+      ]
+     },
+     {
+      "name": "is_return",
+      "type": "int",
+      "db_type": "TINYINT(1)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "return_against",
+      "type": "str",
+      "db_type": "VARCHAR(140)",
+      "nullable": true,
+      "comment": null,
+      "references": {
+       "table": "erp_demo.tabSales Invoice",
+       "column": "name"
+      },
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "docstatus",
+      "type": "int",
+      "db_type": "INTEGER(11)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     }
+    ],
+    "rows_estimate": 30,
+    "sample": [
+     {
+      "name": "CM-2207",
+      "customer": "CUST-0012",
+      "deal_id": "DL-4502",
+      "posting_date": "2027-01-28",
+      "currency": "USD",
+      "net_total": "-50000.00",
+      "grand_total": "-50000.00",
+      "status": "Credit Note Issued",
+      "is_return": 1,
+      "return_against": null,
+      "docstatus": 1
+     },
+     {
+      "name": "SINV-00001",
+      "customer": "CUST-0042",
+      "deal_id": "DL-4001",
+      "posting_date": "2026-12-26",
+      "currency": "USD",
+      "net_total": "43349.00",
+      "grand_total": "43349.00",
+      "status": "Unpaid",
+      "is_return": 0,
+      "return_against": null,
+      "docstatus": 1
+     },
+     {
+      "name": "SINV-00002",
+      "customer": "CUST-0021",
+      "deal_id": "DL-4002",
+      "posting_date": "2026-12-09",
+      "currency": "USD",
+      "net_total": "88540.00",
+      "grand_total": "88540.00",
+      "status": "Partly Paid",
+      "is_return": 0,
+      "return_against": null,
+      "docstatus": 1
+     },
+     {
+      "name": "SINV-00003",
+      "customer": "CUST-0024",
+      "deal_id": "DL-4003",
+      "posting_date": "2026-12-15",
+      "currency": "USD",
+      "net_total": "66272.00",
+      "grand_total": "66272.00",
+      "status": "Unpaid",
+      "is_return": 0,
+      "return_against": null,
+      "docstatus": 1
+     },
+     {
+      "name": "SINV-00004",
+      "customer": "CUST-0038",
+      "deal_id": "DL-4004",
+      "posting_date": "2026-10-29",
+      "currency": "USD",
+      "net_total": "63829.00",
+      "grand_total": "63829.00",
+      "status": "Overdue",
+      "is_return": 0,
+      "return_against": null,
+      "docstatus": 1
+     }
+    ],
+    "marked": [],
+    "suggested": []
+   }
+  },
+  {
+   "kind": "table",
+   "ref": "erp_demo.tabSales Invoice Item",
+   "name": "tabSales Invoice Item",
+   "attrs": {
+    "schema": "erp_demo",
+    "name": "tabSales Invoice Item",
+    "view": false,
+    "comment": null,
+    "primary_key": [
+     "name"
+    ],
+    "columns": [
+     {
+      "name": "name",
+      "type": "str",
+      "db_type": "VARCHAR(140)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "parent",
+      "type": "str",
+      "db_type": "VARCHAR(140)",
+      "nullable": false,
+      "comment": null,
+      "references": {
+       "table": "erp_demo.tabSales Invoice",
+       "column": "name"
+      },
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "item_code",
+      "type": "str",
+      "db_type": "VARCHAR(140)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": [
+       "SUB-ANNUAL",
+       "SUB-MONTHLY",
+       "SVC-ONBOARD",
+       "SVC-TRAINING"
+      ]
+     },
+     {
+      "name": "qty",
+      "type": "decimal",
+      "db_type": "DECIMAL(18, 3)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "rate",
+      "type": "decimal",
+      "db_type": "DECIMAL(18, 2)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "amount",
+      "type": "decimal",
+      "db_type": "DECIMAL(18, 2)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     }
+    ],
+    "rows_estimate": 68,
+    "sample": [
+     {
+      "name": "SII-00001",
+      "parent": "SINV-00001",
+      "item_code": "SVC-TRAINING",
+      "qty": "1.000",
+      "rate": "43349.00",
+      "amount": "43349.00"
+     },
+     {
+      "name": "SII-00002",
+      "parent": "SINV-00002",
+      "item_code": "SUB-MONTHLY",
+      "qty": "1.000",
+      "rate": "88540.00",
+      "amount": "88540.00"
+     },
+     {
+      "name": "SII-00003",
+      "parent": "SINV-00003",
+      "item_code": "SVC-ONBOARD",
+      "qty": "1.000",
+      "rate": "66272.00",
+      "amount": "66272.00"
+     },
+     {
+      "name": "SII-00004",
+      "parent": "SINV-00004",
+      "item_code": "SVC-ONBOARD",
+      "qty": "1.000",
+      "rate": "63829.00",
+      "amount": "63829.00"
+     },
+     {
+      "name": "SII-00005",
+      "parent": "SINV-00005",
+      "item_code": "SVC-TRAINING",
+      "qty": "1.000",
+      "rate": "57492.00",
+      "amount": "57492.00"
+     }
+    ],
+    "marked": [],
+    "suggested": []
+   }
+  },
+  {
+   "kind": "table",
+   "ref": "erp_demo.tabSales Person",
+   "name": "tabSales Person",
+   "attrs": {
+    "schema": "erp_demo",
+    "name": "tabSales Person",
+    "view": false,
+    "comment": null,
+    "primary_key": [
+     "name"
+    ],
+    "columns": [
+     {
+      "name": "name",
+      "type": "str",
+      "db_type": "VARCHAR(140)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "sales_person_name",
+      "type": "str",
+      "db_type": "VARCHAR(140)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "employee",
+      "type": "str",
+      "db_type": "VARCHAR(140)",
+      "nullable": true,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "enabled",
+      "type": "int",
+      "db_type": "TINYINT(1)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     }
+    ],
+    "rows_estimate": 8,
+    "sample": [
+     {
+      "name": "R-017",
+      "sales_person_name": "Ada Brandt",
+      "employee": "HR-EMP-00017",
+      "enabled": 1
+     },
+     {
+      "name": "R-022",
+      "sales_person_name": "Ravi Okafor",
+      "employee": "HR-EMP-00022",
+      "enabled": 1
+     },
+     {
+      "name": "R-031",
+      "sales_person_name": "Mina Castell",
+      "employee": "HR-EMP-00031",
+      "enabled": 1
+     },
+     {
+      "name": "R-040",
+      "sales_person_name": "Theo Lindqvist",
+      "employee": "HR-EMP-00040",
+      "enabled": 1
+     },
+     {
+      "name": "R-041",
+      "sales_person_name": "Lena Duarte",
+      "employee": "HR-EMP-00041",
+      "enabled": 1
+     }
+    ],
+    "marked": [
+     "sales_person_name"
+    ],
+    "suggested": [
+     "sales_person_name"
+    ]
+   }
+  },
+  {
+   "kind": "table",
+   "ref": "erp_demo.tabSales Team",
+   "name": "tabSales Team",
+   "attrs": {
+    "schema": "erp_demo",
+    "name": "tabSales Team",
+    "view": false,
+    "comment": null,
+    "primary_key": [
+     "name"
+    ],
+    "columns": [
+     {
+      "name": "name",
+      "type": "str",
+      "db_type": "VARCHAR(140)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "parent",
+      "type": "str",
+      "db_type": "VARCHAR(140)",
+      "nullable": false,
+      "comment": null,
+      "references": {
+       "table": "erp_demo.tabSales Invoice",
+       "column": "name"
+      },
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "sales_person",
+      "type": "str",
+      "db_type": "VARCHAR(140)",
+      "nullable": false,
+      "comment": null,
+      "references": {
+       "table": "erp_demo.tabSales Person",
+       "column": "name"
+      },
+      "enum": null,
+      "values": [
+       "R-017",
+       "R-022",
+       "R-031",
+       "R-040",
+       "R-041",
+       "R-052",
+       "R-063",
+       "R-077"
+      ]
+     },
+     {
+      "name": "allocated_percentage",
+      "type": "decimal",
+      "db_type": "DECIMAL(9, 2)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "allocated_amount",
+      "type": "decimal",
+      "db_type": "DECIMAL(18, 2)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     }
+    ],
+    "rows_estimate": 77,
+    "sample": [
+     {
+      "name": "ST-00001",
+      "parent": "SINV-00001",
+      "sales_person": "R-031",
+      "allocated_percentage": "100.00",
+      "allocated_amount": "43349.00"
+     },
+     {
+      "name": "ST-00002",
+      "parent": "SINV-00002",
+      "sales_person": "R-077",
+      "allocated_percentage": "100.00",
+      "allocated_amount": "88540.00"
+     },
+     {
+      "name": "ST-00003",
+      "parent": "SINV-00003",
+      "sales_person": "R-017",
+      "allocated_percentage": "100.00",
+      "allocated_amount": "66272.00"
+     },
+     {
+      "name": "ST-00004",
+      "parent": "SINV-00004",
+      "sales_person": "R-052",
+      "allocated_percentage": "100.00",
+      "allocated_amount": "63829.00"
+     },
+     {
+      "name": "ST-00005",
+      "parent": "SINV-00005",
+      "sales_person": "R-022",
+      "allocated_percentage": "100.00",
+      "allocated_amount": "57492.00"
+     }
+    ],
+    "marked": [],
+    "suggested": []
+   }
+  }
+ ]
+}

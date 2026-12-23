@@ -1,0 +1,30 @@
+# A plugin (PRD 04): depends on inceptiq-sdk only (import contract 1). Versioned separately
+# (PRD 15 §10).
+[project]
+name = "iq-database"
+version = "0.2.0.dev1"
+description = "INCEPTIQ database plugin"
+requires-python = ">=3.14,<3.15"
+# The drivers SQLAlchemy loads from the URL the plugin builds (ADR 0013 §1): declared here,
+# never imported by the plugin (import contract "Plugins reach databases through the SDK").
+dependencies = [
+    "inceptiq-sdk",
+    "psycopg[binary]>=3.2",
+    "pymysql>=1.2",
+    # Google's maintained dialect keeps BigQuery behind the SDK's SQLAlchemy facade;
+    # application default credentials avoid storing a service-account key in INCEPTIQ.
+    "sqlalchemy-bigquery>=1.18,<2",
+]
+
+[project.entry-points."inceptiq.integrations"]
+database = "iq_database:plugin"
+
+[tool.uv.sources]
+inceptiq-sdk = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""

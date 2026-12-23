@@ -1,0 +1,241 @@
+{
+ "model": {
+  "id": "F0C2000000000000000000000000F0C2",
+  "name": "IQ Forecast",
+  "activeState": "UNLOCKED",
+  "currentWorkspaceId": "8A80DA9C7D5E4F0A9B1C2D3E4F5A1000",
+  "currentWorkspaceName": "Kestrel Planning",
+  "modelUrl": "https://us1a.app.anaplan.com/core/model?modelId=F0C2000000000000000000000000F0C2",
+  "categoryValues": [],
+  "lastSavedSerialNumber": 2000200,
+  "memoryUsage": 2097152,
+  "lastModified": "2026-11-09T10:20:00.000+0000"
+ },
+ "modules": [
+  {
+   "id": "102200000001",
+   "name": "SYS Assumptions"
+  },
+  {
+   "id": "102200000002",
+   "name": "DAT Bookings"
+  },
+  {
+   "id": "102200000003",
+   "name": "CALC Expense"
+  }
+ ],
+ "lineItems": [
+  {
+   "moduleId": "102200000001",
+   "moduleName": "SYS Assumptions",
+   "id": "202001000001",
+   "name": "Comm %",
+   "formula": "",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [],
+   "referencedBy": [
+    {
+     "id": "202003000004",
+     "name": "CALC Expense.Comm Expense"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Not Applicable",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102200000002",
+   "moduleName": "DAT Bookings",
+   "id": "202002000002",
+   "name": "Gross Bookings",
+   "formula": "",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101200000001",
+     "name": "Teams"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "202003000004",
+     "name": "CALC Expense.Comm Expense"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102200000002",
+   "moduleName": "DAT Bookings",
+   "id": "202002000003",
+   "name": "Net Bookings",
+   "formula": "",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101200000001",
+     "name": "Teams"
+    }
+   ],
+   "referencedBy": [],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102200000003",
+   "moduleName": "CALC Expense",
+   "id": "202003000004",
+   "name": "Comm Expense",
+   "formula": "DAT Bookings.Gross Bookings * SYS Assumptions.'Comm %'",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101200000001",
+     "name": "Teams"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "202003000005",
+     "name": "CALC Expense.Expense YTD"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102200000003",
+   "moduleName": "CALC Expense",
+   "id": "202003000005",
+   "name": "Expense YTD",
+   "formula": "YEARTODATE(Comm Expense)",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101200000001",
+     "name": "Teams"
+    }
+   ],
+   "referencedBy": [],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  }
+ ],
+ "lists": [
+  {
+   "id": "101200000001",
+   "name": "Teams",
+   "properties": [],
+   "parent": {
+    "id": "",
+    "name": ""
+   },
+   "itemCount": 4,
+   "numberedList": false,
+   "hasSelectiveAccess": false,
+   "productionData": false,
+   "topLevelItem": "",
+   "managedBy": ""
+  }
+ ],
+ "actions": [],
+ "imports": [
+  {
+   "id": "112200000001",
+   "name": "Load Bookings",
+   "importType": "MODULE_DATA"
+  }
+ ],
+ "exports": [],
+ "processes": [],
+ "versions": [
+  {
+   "id": "107200000001",
+   "name": "Actual",
+   "isCurrent": true,
+   "isActual": true,
+   "switchover": null,
+   "formula": null
+  }
+ ],
+ "calendar": {
+  "calendarType": "Calendar Months/Quarters/Years",
+  "fiscalYear": {
+   "year": "FY26",
+   "startDate": "2026-01-01",
+   "endDate": "2026-12-31"
+  },
+  "pastYearsCount": 0,
+  "currentPeriod": {
+   "periodText": "Nov 26",
+   "lastDay": "2026-11-30",
+   "calendarType": "Calendar Months/Quarters/Years"
+  }
+ }
+}

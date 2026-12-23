@@ -1,0 +1,789 @@
+{
+ "tables": [
+  {
+   "table": {
+    "schema": "sales",
+    "name": "customer",
+    "view": false,
+    "comment": "Who buys",
+    "primary_key": [
+     "name"
+    ],
+    "columns": [
+     {
+      "name": "name",
+      "type": "str",
+      "db_type": "TEXT",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "customer_name",
+      "type": "str",
+      "db_type": "TEXT",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "email",
+      "type": "str",
+      "db_type": "TEXT",
+      "nullable": true,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "photo",
+      "type": "other",
+      "db_type": "BYTEA",
+      "nullable": true,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     }
+    ]
+   },
+   "rows_estimate": 6,
+   "columns": [
+    "name",
+    "customer_name",
+    "email"
+   ],
+   "head": [
+    [
+     "C-001",
+     "Client 1",
+     "buyer1@client1.example"
+    ],
+    [
+     "C-002",
+     "Client 2",
+     "buyer2@client2.example"
+    ],
+    [
+     "C-003",
+     "Client 3",
+     "buyer3@client3.example"
+    ],
+    [
+     "C-004",
+     "Client 4",
+     "buyer4@client4.example"
+    ],
+    [
+     "C-005",
+     "Client 5",
+     "buyer5@client5.example"
+    ],
+    [
+     "C-006",
+     "Client 6",
+     "buyer6@client6.example"
+    ]
+   ]
+  },
+  {
+   "table": {
+    "schema": "sales",
+    "name": "invoice",
+    "view": false,
+    "comment": null,
+    "primary_key": [
+     "name"
+    ],
+    "columns": [
+     {
+      "name": "name",
+      "type": "str",
+      "db_type": "TEXT",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "customer",
+      "type": "str",
+      "db_type": "TEXT",
+      "nullable": false,
+      "comment": null,
+      "references": {
+       "table": "sales.customer",
+       "column": "name"
+      },
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "status",
+      "type": "str",
+      "db_type": "TEXT",
+      "nullable": false,
+      "comment": "paid, unpaid or on_account",
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "grand total",
+      "type": "decimal",
+      "db_type": "NUMERIC(12, 2)",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "posted",
+      "type": "date",
+      "db_type": "DATE",
+      "nullable": false,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     }
+    ]
+   },
+   "rows_estimate": 60,
+   "columns": [
+    "name",
+    "customer",
+    "status",
+    "grand total",
+    "posted"
+   ],
+   "head": [
+    [
+     "SI-0001",
+     "C-002",
+     "unpaid",
+     "10.37",
+     "2027-01-02"
+    ],
+    [
+     "SI-0002",
+     "C-003",
+     "on_account",
+     "10.74",
+     "2027-01-03"
+    ],
+    [
+     "SI-0003",
+     "C-004",
+     "paid",
+     "11.11",
+     "2027-01-04"
+    ],
+    [
+     "SI-0004",
+     "C-005",
+     "unpaid",
+     "11.48",
+     "2027-01-05"
+    ],
+    [
+     "SI-0005",
+     "C-006",
+     "on_account",
+     "11.85",
+     "2027-01-06"
+    ],
+    [
+     "SI-0006",
+     "C-001",
+     "paid",
+     "12.22",
+     "2027-01-07"
+    ],
+    [
+     "SI-0007",
+     "C-002",
+     "unpaid",
+     "12.59",
+     "2027-01-08"
+    ],
+    [
+     "SI-0008",
+     "C-003",
+     "on_account",
+     "12.96",
+     "2027-01-09"
+    ],
+    [
+     "SI-0009",
+     "C-004",
+     "paid",
+     "13.33",
+     "2027-01-10"
+    ],
+    [
+     "SI-0010",
+     "C-005",
+     "unpaid",
+     "13.70",
+     "2027-01-11"
+    ],
+    [
+     "SI-0011",
+     "C-006",
+     "on_account",
+     "14.07",
+     "2027-01-12"
+    ],
+    [
+     "SI-0012",
+     "C-001",
+     "paid",
+     "14.44",
+     "2027-01-13"
+    ],
+    [
+     "SI-0013",
+     "C-002",
+     "unpaid",
+     "14.81",
+     "2027-01-14"
+    ],
+    [
+     "SI-0014",
+     "C-003",
+     "on_account",
+     "15.18",
+     "2027-01-15"
+    ],
+    [
+     "SI-0015",
+     "C-004",
+     "paid",
+     "15.55",
+     "2027-01-16"
+    ],
+    [
+     "SI-0016",
+     "C-005",
+     "unpaid",
+     "15.92",
+     "2027-01-17"
+    ],
+    [
+     "SI-0017",
+     "C-006",
+     "on_account",
+     "16.29",
+     "2027-01-18"
+    ],
+    [
+     "SI-0018",
+     "C-001",
+     "paid",
+     "16.66",
+     "2027-01-19"
+    ],
+    [
+     "SI-0019",
+     "C-002",
+     "unpaid",
+     "17.03",
+     "2027-01-20"
+    ],
+    [
+     "SI-0020",
+     "C-003",
+     "on_account",
+     "17.40",
+     "2027-01-21"
+    ],
+    [
+     "SI-0021",
+     "C-004",
+     "paid",
+     "17.77",
+     "2027-01-22"
+    ],
+    [
+     "SI-0022",
+     "C-005",
+     "unpaid",
+     "18.14",
+     "2027-01-23"
+    ],
+    [
+     "SI-0023",
+     "C-006",
+     "on_account",
+     "18.51",
+     "2027-01-24"
+    ],
+    [
+     "SI-0024",
+     "C-001",
+     "paid",
+     "18.88",
+     "2027-01-25"
+    ],
+    [
+     "SI-0025",
+     "C-002",
+     "unpaid",
+     "19.25",
+     "2027-01-26"
+    ],
+    [
+     "SI-0026",
+     "C-003",
+     "on_account",
+     "19.62",
+     "2027-01-27"
+    ],
+    [
+     "SI-0027",
+     "C-004",
+     "paid",
+     "19.99",
+     "2027-01-28"
+    ],
+    [
+     "SI-0028",
+     "C-005",
+     "unpaid",
+     "20.36",
+     "2027-01-01"
+    ],
+    [
+     "SI-0029",
+     "C-006",
+     "on_account",
+     "20.73",
+     "2027-01-02"
+    ],
+    [
+     "SI-0030",
+     "C-001",
+     "paid",
+     "21.10",
+     "2027-01-03"
+    ],
+    [
+     "SI-0031",
+     "C-002",
+     "unpaid",
+     "21.47",
+     "2027-01-04"
+    ],
+    [
+     "SI-0032",
+     "C-003",
+     "on_account",
+     "21.84",
+     "2027-01-05"
+    ],
+    [
+     "SI-0033",
+     "C-004",
+     "paid",
+     "22.21",
+     "2027-01-06"
+    ],
+    [
+     "SI-0034",
+     "C-005",
+     "unpaid",
+     "22.58",
+     "2027-01-07"
+    ],
+    [
+     "SI-0035",
+     "C-006",
+     "on_account",
+     "22.95",
+     "2027-01-08"
+    ],
+    [
+     "SI-0036",
+     "C-001",
+     "paid",
+     "23.32",
+     "2027-01-09"
+    ],
+    [
+     "SI-0037",
+     "C-002",
+     "unpaid",
+     "23.69",
+     "2027-01-10"
+    ],
+    [
+     "SI-0038",
+     "C-003",
+     "on_account",
+     "24.06",
+     "2027-01-11"
+    ],
+    [
+     "SI-0039",
+     "C-004",
+     "paid",
+     "24.43",
+     "2027-01-12"
+    ],
+    [
+     "SI-0040",
+     "C-005",
+     "unpaid",
+     "24.80",
+     "2027-01-13"
+    ],
+    [
+     "SI-0041",
+     "C-006",
+     "on_account",
+     "25.17",
+     "2027-01-14"
+    ],
+    [
+     "SI-0042",
+     "C-001",
+     "paid",
+     "25.54",
+     "2027-01-15"
+    ],
+    [
+     "SI-0043",
+     "C-002",
+     "unpaid",
+     "25.91",
+     "2027-01-16"
+    ],
+    [
+     "SI-0044",
+     "C-003",
+     "on_account",
+     "26.28",
+     "2027-01-17"
+    ],
+    [
+     "SI-0045",
+     "C-004",
+     "paid",
+     "26.65",
+     "2027-01-18"
+    ],
+    [
+     "SI-0046",
+     "C-005",
+     "unpaid",
+     "27.02",
+     "2027-01-19"
+    ],
+    [
+     "SI-0047",
+     "C-006",
+     "on_account",
+     "27.39",
+     "2027-01-20"
+    ],
+    [
+     "SI-0048",
+     "C-001",
+     "paid",
+     "27.76",
+     "2027-01-21"
+    ],
+    [
+     "SI-0049",
+     "C-002",
+     "unpaid",
+     "28.13",
+     "2027-01-22"
+    ],
+    [
+     "SI-0050",
+     "C-003",
+     "on_account",
+     "28.50",
+     "2027-01-23"
+    ],
+    [
+     "SI-0051",
+     "C-004",
+     "paid",
+     "28.87",
+     "2027-01-24"
+    ],
+    [
+     "SI-0052",
+     "C-005",
+     "unpaid",
+     "29.24",
+     "2027-01-25"
+    ],
+    [
+     "SI-0053",
+     "C-006",
+     "on_account",
+     "29.61",
+     "2027-01-26"
+    ],
+    [
+     "SI-0054",
+     "C-001",
+     "paid",
+     "29.98",
+     "2027-01-27"
+    ],
+    [
+     "SI-0055",
+     "C-002",
+     "unpaid",
+     "30.35",
+     "2027-01-28"
+    ],
+    [
+     "SI-0056",
+     "C-003",
+     "on_account",
+     "30.72",
+     "2027-01-01"
+    ],
+    [
+     "SI-0057",
+     "C-004",
+     "paid",
+     "31.09",
+     "2027-01-02"
+    ],
+    [
+     "SI-0058",
+     "C-005",
+     "unpaid",
+     "31.46",
+     "2027-01-03"
+    ],
+    [
+     "SI-0059",
+     "C-006",
+     "on_account",
+     "31.83",
+     "2027-01-04"
+    ],
+    [
+     "SI-0060",
+     "C-001",
+     "paid",
+     "32.20",
+     "2027-01-05"
+    ]
+   ]
+  },
+  {
+   "table": {
+    "schema": "sales",
+    "name": "open invoice",
+    "view": true,
+    "comment": null,
+    "primary_key": [],
+    "columns": [
+     {
+      "name": "name",
+      "type": "str",
+      "db_type": "TEXT",
+      "nullable": true,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     },
+     {
+      "name": "status",
+      "type": "str",
+      "db_type": "TEXT",
+      "nullable": true,
+      "comment": null,
+      "references": null,
+      "enum": null,
+      "values": null
+     }
+    ]
+   },
+   "rows_estimate": null,
+   "columns": [
+    "name",
+    "status"
+   ],
+   "head": [
+    [
+     "SI-0001",
+     "unpaid"
+    ],
+    [
+     "SI-0002",
+     "on_account"
+    ],
+    [
+     "SI-0004",
+     "unpaid"
+    ],
+    [
+     "SI-0005",
+     "on_account"
+    ],
+    [
+     "SI-0007",
+     "unpaid"
+    ],
+    [
+     "SI-0008",
+     "on_account"
+    ],
+    [
+     "SI-0010",
+     "unpaid"
+    ],
+    [
+     "SI-0011",
+     "on_account"
+    ],
+    [
+     "SI-0013",
+     "unpaid"
+    ],
+    [
+     "SI-0014",
+     "on_account"
+    ],
+    [
+     "SI-0016",
+     "unpaid"
+    ],
+    [
+     "SI-0017",
+     "on_account"
+    ],
+    [
+     "SI-0019",
+     "unpaid"
+    ],
+    [
+     "SI-0020",
+     "on_account"
+    ],
+    [
+     "SI-0022",
+     "unpaid"
+    ],
+    [
+     "SI-0023",
+     "on_account"
+    ],
+    [
+     "SI-0025",
+     "unpaid"
+    ],
+    [
+     "SI-0026",
+     "on_account"
+    ],
+    [
+     "SI-0028",
+     "unpaid"
+    ],
+    [
+     "SI-0029",
+     "on_account"
+    ],
+    [
+     "SI-0031",
+     "unpaid"
+    ],
+    [
+     "SI-0032",
+     "on_account"
+    ],
+    [
+     "SI-0034",
+     "unpaid"
+    ],
+    [
+     "SI-0035",
+     "on_account"
+    ],
+    [
+     "SI-0037",
+     "unpaid"
+    ],
+    [
+     "SI-0038",
+     "on_account"
+    ],
+    [
+     "SI-0040",
+     "unpaid"
+    ],
+    [
+     "SI-0041",
+     "on_account"
+    ],
+    [
+     "SI-0043",
+     "unpaid"
+    ],
+    [
+     "SI-0044",
+     "on_account"
+    ],
+    [
+     "SI-0046",
+     "unpaid"
+    ],
+    [
+     "SI-0047",
+     "on_account"
+    ],
+    [
+     "SI-0049",
+     "unpaid"
+    ],
+    [
+     "SI-0050",
+     "on_account"
+    ],
+    [
+     "SI-0052",
+     "unpaid"
+    ],
+    [
+     "SI-0053",
+     "on_account"
+    ],
+    [
+     "SI-0055",
+     "unpaid"
+    ],
+    [
+     "SI-0056",
+     "on_account"
+    ],
+    [
+     "SI-0058",
+     "unpaid"
+    ],
+    [
+     "SI-0059",
+     "on_account"
+    ]
+   ]
+  }
+ ]
+}

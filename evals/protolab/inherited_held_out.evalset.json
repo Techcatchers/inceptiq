@@ -1,0 +1,170 @@
+{
+  "eval_set_id": "protolab_inherited_held_out",
+  "cases": [
+    {
+      "id": "signed-planted-regression",
+      "request": "Also show, for each closed deal, whether it earned any commission.",
+      "card": {
+        "intent": "Change how commission is paid on closed deals"
+      },
+      "systems": [
+        {
+          "id": "code:acme/comp",
+          "kind": "code",
+          "label": "acme/comp",
+          "commit": "9d2e7c41b8a35f60e1c4d7a92b0f6e8135c4a7d2",
+          "pieces": [
+            {
+              "ref": "acme/comp:comp/commission.py#compute",
+              "path": "comp/commission.py",
+              "start_line": 10,
+              "lines": [
+                "def compute(deal):",
+                "    \"\"\"Commission on a closed deal.\"\"\"",
+                "    rate = 0.08",
+                "    amount = deal.amount_cents",
+                "    return round(amount * rate)"
+              ]
+            }
+          ]
+        }
+      ],
+      "signed": [
+        {
+          "cr": "CR-1042",
+          "version": 2,
+          "systems": [
+            "code:acme/comp"
+          ],
+          "frame": {
+            "record_schema": {
+              "entity": "deal",
+              "fields": [
+                {
+                  "name": "amount_cents",
+                  "type": "int",
+                  "unit": "USD cents"
+                },
+                {
+                  "name": "credits_cents",
+                  "type": "int",
+                  "unit": "USD cents"
+                }
+              ]
+            },
+            "outputs": [
+              {
+                "name": "commission_cents",
+                "type": "int",
+                "unit": "USD cents"
+              }
+            ],
+            "params": [
+              {
+                "name": "rate",
+                "value": 0.08,
+                "source": {
+                  "request": "8%"
+                }
+              }
+            ],
+            "records": [
+              {
+                "id": "DL-4471",
+                "amount_cents": 30000000,
+                "credits_cents": 0
+              },
+              {
+                "id": "DL-4472",
+                "amount_cents": 30000000,
+                "credits_cents": 7500000
+              },
+              {
+                "id": "DL-4473",
+                "amount_cents": 5000000,
+                "credits_cents": 5000000
+              },
+              {
+                "id": "DL-4474",
+                "amount_cents": 2000000,
+                "credits_cents": 3000000
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "S1",
+                "kind": "normal",
+                "title": "A closed deal with no credits",
+                "record_id": "DL-4471",
+                "exercises": []
+              },
+              {
+                "id": "S2",
+                "kind": "exception",
+                "title": "A closed deal with customer credits",
+                "record_id": "DL-4472",
+                "exercises": []
+              },
+              {
+                "id": "S3",
+                "kind": "exception",
+                "title": "Credits equal to the deal amount",
+                "record_id": "DL-4473",
+                "exercises": []
+              },
+              {
+                "id": "S4",
+                "kind": "exception",
+                "title": "Credits above the deal amount",
+                "record_id": "DL-4474",
+                "exercises": []
+              }
+            ],
+            "statement": "Pay 8% commission on closed deals, net of customer credits.",
+            "cites": [
+              "acme/comp:comp/commission.py#compute"
+            ]
+          },
+          "outcomes": [
+            {
+              "scenario": "S1",
+              "outputs": {
+                "commission_cents": 2400000
+              }
+            },
+            {
+              "scenario": "S2",
+              "outputs": {
+                "commission_cents": 1800000
+              }
+            },
+            {
+              "scenario": "S3",
+              "outputs": {
+                "commission_cents": 0
+              }
+            },
+            {
+              "scenario": "S4",
+              "outputs": {
+                "commission_cents": 0
+              }
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "systems": [
+          "code:acme/comp"
+        ],
+        "inherited": {
+          "planted": [
+            "S2",
+            "S3",
+            "S4"
+          ]
+        }
+      }
+    }
+  ]
+}

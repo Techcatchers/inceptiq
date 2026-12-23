@@ -1,0 +1,240 @@
+{
+ "model": {
+  "id": "CA05000000000000000000000000A505",
+  "name": "IQ Capex",
+  "activeState": "UNLOCKED",
+  "currentWorkspaceId": "8A80DA9C7D5E4F0A9B1C2D3E4F5A1000",
+  "currentWorkspaceName": "Kestrel Planning",
+  "modelUrl": "https://us1a.app.anaplan.com/core/model?modelId=CA05000000000000000000000000A505",
+  "categoryValues": [],
+  "lastSavedSerialNumber": 2000500,
+  "memoryUsage": 5242880,
+  "lastModified": "2026-10-28T11:30:00.000+0000"
+ },
+ "modules": [
+  {
+   "id": "102500000001",
+   "name": "DAT Capex"
+  },
+  {
+   "id": "102500000002",
+   "name": "CALC Depreciation"
+  }
+ ],
+ "lineItems": [
+  {
+   "moduleId": "102500000001",
+   "moduleName": "DAT Capex",
+   "id": "205001000001",
+   "name": "Spend",
+   "formula": "",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101500000001",
+     "name": "Projects"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "205002000004",
+     "name": "CALC Depreciation.Depreciation"
+    },
+    {
+     "id": "205002000005",
+     "name": "CALC Depreciation.Net Book Value"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102500000001",
+   "moduleName": "DAT Capex",
+   "id": "205001000002",
+   "name": "Useful Life",
+   "formula": "",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101500000001",
+     "name": "Projects"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "205002000004",
+     "name": "CALC Depreciation.Depreciation"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102500000001",
+   "moduleName": "DAT Capex",
+   "id": "205001000003",
+   "name": "Project Closed?",
+   "formula": "",
+   "format": "BOOLEAN",
+   "formatMetadata": {
+    "dataType": "BOOLEAN"
+   },
+   "appliesTo": [
+    {
+     "id": "101500000001",
+     "name": "Projects"
+    }
+   ],
+   "referencedBy": [],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "NONE",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102500000002",
+   "moduleName": "CALC Depreciation",
+   "id": "205002000004",
+   "name": "Depreciation",
+   "formula": "IF DAT Capex.Useful Life = 0 THEN 0 ELSE DAT Capex.Spend / DAT Capex.Useful Life",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101500000001",
+     "name": "Projects"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "205002000005",
+     "name": "CALC Depreciation.Net Book Value"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102500000002",
+   "moduleName": "CALC Depreciation",
+   "id": "205002000005",
+   "name": "Net Book Value",
+   "formula": "CUMULATE(DAT Capex.Spend - Depreciation)",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101500000001",
+     "name": "Projects"
+    }
+   ],
+   "referencedBy": [],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  }
+ ],
+ "lists": [
+  {
+   "id": "101500000001",
+   "name": "Projects",
+   "properties": [],
+   "parent": {
+    "id": "",
+    "name": ""
+   },
+   "itemCount": 8,
+   "numberedList": false,
+   "hasSelectiveAccess": false,
+   "productionData": false,
+   "topLevelItem": "",
+   "managedBy": ""
+  }
+ ],
+ "actions": [],
+ "imports": [],
+ "exports": [],
+ "processes": [],
+ "versions": [
+  {
+   "id": "107500000001",
+   "name": "Actual",
+   "isCurrent": true,
+   "isActual": true,
+   "switchover": null,
+   "formula": null
+  }
+ ],
+ "calendar": {
+  "calendarType": "Calendar Months/Quarters/Years",
+  "fiscalYear": {
+   "year": "FY26",
+   "startDate": "2026-01-01",
+   "endDate": "2026-12-31"
+  },
+  "pastYearsCount": 0,
+  "currentPeriod": {
+   "periodText": "Nov 26",
+   "lastDay": "2026-11-30",
+   "calendarType": "Calendar Months/Quarters/Years"
+  }
+ }
+}

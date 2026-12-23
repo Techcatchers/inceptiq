@@ -1,0 +1,8 @@
+# Copy to dev.tfvars and demo.tfvars (ignored by git). environment and project_id come from `make tf-plan ENV=dev|demo`.
+github_repo = "<owner>/inceptiq"
+# domain: leave it out to deploy the backend alone (no load balancer, no certificate and
+# no same-origin site; the api answers on its own Cloud Run address, which becomes
+# IQ_PUBLIC_URL). Set it to this environment's hostname to get the site back.
+# domain       = "inceptiq-dev.example.com"
+# index_runner = "local"            # ADR 0018 P.4; `local` is the default
+# db_tier   = "db-custom-1-3840"   # demo, if db-g1-small is too slow

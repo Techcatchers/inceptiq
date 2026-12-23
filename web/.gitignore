@@ -1,0 +1,4 @@
+# The root .gitignore covers node_modules, .next, out, coverage, Playwright output, next-env.d.ts and .env.
+*.tsbuildinfo
+*.pem
+npm-debug.log*

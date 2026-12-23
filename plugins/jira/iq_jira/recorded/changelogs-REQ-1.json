@@ -1,0 +1,63 @@
+{
+ "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/issue/REQ-1/changelog?startAt=0&maxResults=100",
+ "maxResults": 100,
+ "startAt": 0,
+ "total": 2,
+ "isLast": true,
+ "values": [
+  {
+   "id": "10300",
+   "author": {
+    "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/user?accountId=712020:0a1b2c3d-0000-4000-8000-00000000a001",
+    "accountId": "712020:0a1b2c3d-0000-4000-8000-00000000a001",
+    "emailAddress": "sofia@kestrel.example",
+    "avatarUrls": {
+     "48x48": "https://avatar.example/48.png"
+    },
+    "displayName": "Sofia Lindqvist",
+    "active": true,
+    "timeZone": "Europe/London",
+    "accountType": "atlassian"
+   },
+   "created": "2026-11-11T09:00:00.000+0000",
+   "items": [
+    {
+     "field": "description",
+     "fieldtype": "jira",
+     "fieldId": "description",
+     "from": null,
+     "fromString": "Pay 8% on bookings.",
+     "to": null,
+     "toString": "Pay 8% commission on closed deals."
+    }
+   ]
+  },
+  {
+   "id": "10301",
+   "author": {
+    "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/user?accountId=712020:0a1b2c3d-0000-4000-8000-00000000a002",
+    "accountId": "712020:0a1b2c3d-0000-4000-8000-00000000a002",
+    "emailAddress": "lena@kestrel.example",
+    "avatarUrls": {
+     "48x48": "https://avatar.example/48.png"
+    },
+    "displayName": "Lena Brandt",
+    "active": true,
+    "timeZone": "Europe/London",
+    "accountType": "atlassian"
+   },
+   "created": "2026-11-12T08:40:00.000+0000",
+   "items": [
+    {
+     "field": "status",
+     "fieldtype": "jira",
+     "fieldId": "status",
+     "from": "10000",
+     "fromString": "Backlog",
+     "to": "10001",
+     "toString": "To Do"
+    }
+   ]
+  }
+ ]
+}

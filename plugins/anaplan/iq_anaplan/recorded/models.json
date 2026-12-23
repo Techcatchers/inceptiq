@@ -1,0 +1,12 @@
+{
+  "meta": {"paging": {"currentPageSize": 6, "offset": 0, "totalSize": 6}, "schema": "https://api.anaplan.com/2/0/objects/model"},
+  "status": {"code": 200, "message": "Success"},
+  "models": [
+    {"id": "C0A1000000000000000000000000C0A1", "name": "IQ Comp Plan", "activeState": "UNLOCKED", "currentWorkspaceId": "8A80DA9C7D5E4F0A9B1C2D3E4F5A1000", "currentWorkspaceName": "Kestrel Planning"},
+    {"id": "F0C2000000000000000000000000F0C2", "name": "IQ Forecast", "activeState": "UNLOCKED", "currentWorkspaceId": "8A80DA9C7D5E4F0A9B1C2D3E4F5A1000", "currentWorkspaceName": "Kestrel Planning"},
+    {"id": "4EAD000000000000000000000000AD03", "name": "IQ Headcount", "activeState": "UNLOCKED", "currentWorkspaceId": "8A80DA9C7D5E4F0A9B1C2D3E4F5A1000", "currentWorkspaceName": "Kestrel Planning"},
+    {"id": "0BE4000000000000000000000000E404", "name": "IQ Opex", "activeState": "UNLOCKED", "currentWorkspaceId": "8A80DA9C7D5E4F0A9B1C2D3E4F5A1000", "currentWorkspaceName": "Kestrel Planning"},
+    {"id": "CA05000000000000000000000000A505", "name": "IQ Capex", "activeState": "UNLOCKED", "currentWorkspaceId": "8A80DA9C7D5E4F0A9B1C2D3E4F5A1000", "currentWorkspaceName": "Kestrel Planning"},
+    {"id": "B0D6000000000000000000000000D606", "name": "Regional Budget", "activeState": "UNLOCKED", "currentWorkspaceId": "8A80DA9C7D5E4F0A9B1C2D3E4F5A1000", "currentWorkspaceName": "Kestrel Planning"}
+  ]
+}

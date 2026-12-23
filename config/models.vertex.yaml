@@ -1,0 +1,28 @@
+# Google Cloud (Vertex AI): IQ_MODELS=vertex (see models.yaml for the aliases and rules). The same
+# models as models.yaml, in the `global` region, with no API key: sign in once with
+# `gcloud auth application-default login` and set GCP_PROJECT. Each Claude model must be enabled
+# for the project in Model Garden first.
+model_list:
+  - model_name: workhorse            # reads requests, writes the rules and the drafts
+    litellm_params: { model: vertex_ai/claude-opus-5-5, vertex_project: os.environ/GCP_PROJECT, vertex_location: global, timeout: 120, input_cost_per_token: 0.000004, output_cost_per_token: 0.00002 }
+  - model_name: everyday             # views, outputs, routine sub-agents
+    litellm_params: { model: vertex_ai/claude-sonnet-5-5, vertex_project: os.environ/GCP_PROJECT, vertex_location: global, timeout: 90, input_cost_per_token: 0.000002, output_cost_per_token: 0.00001 }
+  - model_name: crosscheck           # the second, independent simulation run: another vendor's model on purpose
+    # Its thinking level is sent as Gemini's own generationConfig. Unset, it thinks at "high",
+    # which takes 60,000 to 100,000 tokens a call.
+    litellm_params: { model: vertex_ai/gemini-4-neon, vertex_project: os.environ/GCP_PROJECT, vertex_location: global, timeout: 600, input_cost_per_token: 0.000003, output_cost_per_token: 0.000015, extra_body: { generationConfig: { thinkingConfig: { thinkingLevel: medium } } } }
+  - model_name: fast                 # short, cheap jobs: titles, matching, test judges
+    litellm_params: { model: vertex_ai/gemini-3.5-flash, vertex_project: os.environ/GCP_PROJECT, vertex_location: global }
+  - model_name: evaluator            # scores the simulation runs blind, so never the workhorse's or the crosscheck's model
+    litellm_params: { model: vertex_ai/gemini-4-hydrogen, vertex_project: os.environ/GCP_PROJECT, vertex_location: global, timeout: 180, input_cost_per_token: 0.0000015, output_cost_per_token: 0.0000075 }
+  - model_name: embed                # embeddings: 3,072 numbers a text, the database column's width
+    litellm_params: { model: vertex_ai/gemini-embedding-2, vertex_project: os.environ/GCP_PROJECT, vertex_location: global }
+# Aliases whose calls send the reply's JSON schema as `response_format`, so the provider holds
+# the reply to it. Off for all: every reply is validated in code either way. Never add a Claude
+# alias: LiteLLM forces a tool call for it, which Claude refuses (400).
+native_schema: []
+router_settings:
+  num_retries: 2
+  timeout: 120
+  allowed_fails: 3
+  cooldown_time: 30

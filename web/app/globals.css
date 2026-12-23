@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "@heroui/styles"; /* after tailwindcss, as HeroUI requires */
+@import "../design-system/tokens.css"; /* DESIGN.md wins over HeroUI's defaults */
+
+@layer base {
+  /* The mock's text rhythm: no orphaned last words in copy, balanced headings. */
+  p {
+    text-wrap: pretty;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  /* Browser surfaces in the house style (the approved mock): the focus ring, selection, caret, taps. */
+  :focus-visible {
+    outline: 0.125rem solid var(--color-accent);
+    outline-offset: 0.125rem;
+  }
+  ::selection {
+    background: var(--color-accent-tint);
+    color: var(--color-ink);
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+    /* The track is the page's own tone: the page is the paper canvas, not surface. */
+    scrollbar-color: var(--color-border-strong) var(--color-canvas);
+  }
+  a,
+  button,
+  label,
+  select,
+  summary {
+    touch-action: manipulation;
+  }
+  body {
+    caret-color: var(--color-accent);
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+  }
+}
+
+/* HeroUI's skeleton shimmer and pulse ignore reduced motion; stop them (PRD 12 §2, Skeletons). */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton,
+  .skeleton::before,
+  .skeleton::after {
+    animation: none;
+  }
+}

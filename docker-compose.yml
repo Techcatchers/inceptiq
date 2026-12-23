@@ -1,0 +1,188 @@
+# The local stack (`make up`): for trying INCEPTIQ and for working on it, on your own machine
+# only. To put it on a server, use docker-compose.prod.yml. Settings come from .env
+# (python3 scripts/setup_env.py). Every port is open to this machine alone.
+# The api and worker share one image (docker/api.Dockerfile) and reload from the bind-mounted source.
+name: inceptiq
+
+x-backend: &backend
+  build: { context: ., dockerfile: docker/api.Dockerfile }
+  env_file:
+    - path: ${IQ_ENV_FILE:-.env}
+      required: false
+  environment: &backend-env
+    ENVIRONMENT: development
+    DATABASE_URL: postgresql+psycopg://inceptiq:inceptiq@postgres:5432/inceptiq
+    GOOGLE_CLOUD_PROJECT: iq-local
+    REDIS_URL: redis://redis:6379/0
+    STORAGE_EMULATOR_HOST: http://fake-gcs:4443
+  # Your gcloud login, read-only, only when IQ_GCLOUD_DIR names it (IQ_MODELS=vertex needs
+  # it, API keys don't); an empty folder otherwise.
+  volumes: [./core:/app/core, ./plugins:/app/plugins, "${IQ_GCLOUD_DIR:-./docker/no-gcloud}:/home/app/.config/gcloud:ro"]
+  depends_on:
+    postgres: { condition: service_healthy }
+    migrate: { condition: service_completed_successfully }
+    redis: { condition: service_healthy }
+    fake-gcs: { condition: service_started }
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: inceptiq
+      POSTGRES_PASSWORD: inceptiq
+      POSTGRES_DB: inceptiq
+    ports: ["127.0.0.1:${IQ_POSTGRES_PORT:-5432}:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U inceptiq -d inceptiq"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes: [postgres-data:/var/lib/postgresql/data]
+
+  # One shot: `alembic upgrade head` before the api and the worker start (ADR 0002 §1).
+  migrate:
+    build: { context: ., dockerfile: docker/api.Dockerfile }
+    environment:
+      DATABASE_URL: postgresql+psycopg://inceptiq:inceptiq@postgres:5432/inceptiq
+    command: ["alembic", "upgrade", "head"]
+    volumes: [./core:/app/core, ./alembic.ini:/app/alembic.ini:ro]
+    healthcheck: { disable: true }  # the image's HEALTHCHECK probes the api's port
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  # The queue (ADR 0004 §4): saq on Redis. LOGIQ's stage runs on the worker.
+  redis:
+    image: redis:7.4-alpine
+    ports: ["127.0.0.1:${IQ_REDIS_PORT:-6379}:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # The databases an admin connects (ADR 0013 §12), only with `--profile dbs` (`make dbs`).
+  # test-mysql: the database plugin's MySQL integration tests (root is theirs alone).
+  test-mysql:
+    image: mysql:8.4
+    profiles: [dbs]
+    environment: { MYSQL_ROOT_PASSWORD: inceptiq, MYSQL_ROOT_HOST: "%" }
+    ports: ["127.0.0.1:3307:3306"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pinceptiq"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # demo-erpdb: the demo's "business database", MariaDB shaped like the ERPNext fork's tables,
+  # with a read-only user iq_reader. Its rows come from synthetic/erp_db.py (`make dbs` writes
+  # them first). Connect it as host demo-erpdb, port 3306, database erp_demo.
+  demo-erpdb:
+    image: mariadb:11.4
+    profiles: [dbs]
+    environment: { MARIADB_ROOT_PASSWORD: inceptiq, MARIADB_DATABASE: erp_demo }
+    ports: ["127.0.0.1:3308:3306"]
+    volumes: ["./synthetic/out/erp_db.sql:/docker-entrypoint-initdb.d/erp_db.sql:ro"]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # Cloud Storage's emulator: the code index's bucket (ADR 0018 §5). Its objects live on a
+  # volume, so `make up` keeps them and `docker compose down -v` drops them. No -external-url:
+  # 1.56.1 builds a resumable upload's Location from the request itself
+  # (fakestorage/upload.go, urlhelper.GetBaseURL(r)), so a container and the host both reach
+  # it; the upload tests over 8 MB confirm it.
+  fake-gcs:
+    image: fsouza/fake-gcs-server:1.56.1
+    command: ["-scheme", "http", "-port", "4443", "-public-host", "localhost:4443"]
+    ports: ["127.0.0.1:4443:4443"]
+    volumes: [fake-gcs:/storage]
+
+  # One shot: the code index's bucket. No code creates buckets; 409 means it exists.
+  fake-gcs-init:
+    image: curlimages/curl:8.11.1
+    command:
+      - sh
+      - -c
+      - >-
+        code=$$(curl -s -o /dev/null -w '%{http_code}' --retry 10 --retry-connrefused
+        -X POST http://fake-gcs:4443/storage/v1/b -H 'Content-Type: application/json'
+        -d '{"name":"iq-index"}') && echo "bucket iq-index: $$code" &&
+        { [ "$$code" = 200 ] || [ "$$code" = 409 ]; }
+    depends_on:
+      fake-gcs: { condition: service_started }
+
+  api:
+    <<: *backend
+    command: ["uvicorn", "core.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log", "--reload", "--reload-dir", "core", "--reload-dir", "plugins"]
+    ports: ["127.0.0.1:8000:8000"]
+
+  # The saq worker: runs the queue's jobs, such as LOGIQ's stage (ADR 0004 §4). No HTTP
+  # server and no reload: restart it after changing a job (`docker compose restart worker`).
+  worker:
+    <<: *backend
+    command: ["python", "-m", "core.worker"]
+    # The code index's bucket and the worker's cache of it (ADR 0018 §5): only the worker
+    # reads them. Delete the index-cache volume for a cold read. A sync clones into the
+    # container's own /tmp and removes it (ADR 0018 phase 2); no IQ_INDEX_RUNNER, since
+    # development means local.
+    environment:
+      <<: *backend-env
+      IQ_INDEX_BUCKET: iq-index
+      IQ_INDEX_CACHE_DIR: /index-cache
+      IQ_SANDBOX_URL: "http://sandbox:8080"
+    volumes: [./core:/app/core, ./plugins:/app/plugins, index-cache:/index-cache, "${IQ_GCLOUD_DIR:-./docker/no-gcloud}:/home/app/.config/gcloud:ro"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+      fake-gcs: { condition: service_started }
+      fake-gcs-init: { condition: service_completed_successfully }
+    networks: [default, sandbox]  # the only other service on the sandbox's network
+    healthcheck:  # the image's HEALTHCHECK probes the api's port; this asks the queue
+      test: ["CMD", "python", "-m", "core.worker", "--check"]
+      interval: 15s
+      timeout: 10s
+      start_period: 15s
+
+  # Runs PROTOLAB's model-written code (ADR 0012 §2). Untrusted code on untrusted records:
+  # no secret, no volume, no env file, no capability, and a network with no way out that
+  # only the worker shares. Not reachable from the host: the tests start their own copy.
+  sandbox:
+    build: { context: ./sandbox }
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=64m"]
+    user: "10001:10001"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    cpus: 1
+    mem_limit: 512m
+    networks: [sandbox]
+    # A run can't stop it (PID 1 has no signal handler, so the kernel drops a run's
+    # signals); if it ever exits, compose brings it back. SIGKILL, since it ignores SIGTERM.
+    restart: unless-stopped
+    stop_signal: SIGKILL
+
+  web:  # next dev; the deployed site is the static export on Cloud CDN
+    build: { context: ./web, target: dev }
+    environment:
+      API_BASE_URL: http://api:8000
+      IQ_DEV_ORIGINS: ${IQ_DEV_ORIGINS:-}
+    volumes: [./web:/app, /app/node_modules, /app/.next]
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [api]
+
+networks:
+  # Pinned (ADR 0013 §4), so IQ_DB_ALLOWED_NETWORKS can name it: a database on this network
+  # is reachable, while our own Postgres and Redis on it stay refused by address and port.
+  default:
+    ipam:
+      config: [{ subnet: 172.30.0.0/24 }]
+  sandbox: { internal: true }  # no gateway: nothing on it reaches the internet or the host
+
+volumes:
+  postgres-data:
+  index-cache:  # the worker's cache of the code index (ADR 0018 §4)
+  fake-gcs:  # the emulator's objects: the code index's bucket

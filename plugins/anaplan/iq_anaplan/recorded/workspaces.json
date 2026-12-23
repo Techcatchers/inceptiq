@@ -1,0 +1,7 @@
+{
+  "meta": {"paging": {"currentPageSize": 1, "offset": 0, "totalSize": 1}, "schema": "https://api.anaplan.com/2/0/objects/workspace"},
+  "status": {"code": 200, "message": "Success"},
+  "workspaces": [
+    {"id": "8A80DA9C7D5E4F0A9B1C2D3E4F5A1000", "name": "Kestrel Planning", "active": true, "sizeAllowance": 10737418240, "currentSize": 524288000}
+  ]
+}

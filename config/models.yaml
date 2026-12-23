@@ -1,0 +1,36 @@
+# Model aliases (docs/prd/06-architecture.md §2). Agents and code ask for an ALIAS; only the
+# files in this folder name providers and models. core/llm loads one of them into an
+# in-process LiteLLM Router, picked by IQ_MODELS in .env:
+#
+#   IQ_MODELS unset    models.yaml          Anthropic + Gemini API keys (this file, the default)
+#   IQ_MODELS=gemini   models.gemini.yaml   one Gemini API key
+#   IQ_MODELS=vertex   models.vertex.yaml   Google Cloud (Vertex AI), no API key
+#
+# To use other models, copy a file to models.<name>.yaml and set IQ_MODELS=<name>. Every alias
+# below must be there. Prices are the providers' list prices in dollars per token: INCEPTIQ
+# uses them to show what a run cost. There are no silent fallbacks: a missing key stops the
+# app at start, by name.
+model_list:
+  - model_name: workhorse            # reads requests, writes the rules and the drafts
+    litellm_params: { model: anthropic/claude-opus-5-5, api_key: os.environ/ANTHROPIC_API_KEY, timeout: 120, input_cost_per_token: 0.000004, output_cost_per_token: 0.00002 }
+  - model_name: everyday             # views, outputs, routine sub-agents
+    litellm_params: { model: anthropic/claude-sonnet-5-5, api_key: os.environ/ANTHROPIC_API_KEY, timeout: 90, input_cost_per_token: 0.000002, output_cost_per_token: 0.00001 }
+  - model_name: crosscheck           # the second, independent simulation run: another vendor's model on purpose
+    # Its thinking level is sent as Gemini's own generationConfig. Unset, it thinks at "high",
+    # which takes 60,000 to 100,000 tokens a call.
+    litellm_params: { model: gemini/gemini-4-neon, api_key: os.environ/GEMINI_API_KEY, timeout: 600, input_cost_per_token: 0.000003, output_cost_per_token: 0.000015, extra_body: { generationConfig: { thinkingConfig: { thinkingLevel: medium } } } }
+  - model_name: fast                 # short, cheap jobs: titles, matching, test judges
+    litellm_params: { model: gemini/gemini-3.5-flash, api_key: os.environ/GEMINI_API_KEY }
+  - model_name: evaluator            # scores the simulation runs blind, so never the workhorse's or the crosscheck's model
+    litellm_params: { model: gemini/gemini-4-hydrogen, api_key: os.environ/GEMINI_API_KEY, timeout: 180, input_cost_per_token: 0.0000015, output_cost_per_token: 0.0000075 }
+  - model_name: embed                # embeddings: 3,072 numbers a text, the database column's width
+    litellm_params: { model: gemini/gemini-embedding-2, api_key: os.environ/GEMINI_API_KEY }
+# Aliases whose calls send the reply's JSON schema as `response_format`, so the provider holds
+# the reply to it. Off for all: every reply is validated in code either way. Never add a Claude
+# alias: LiteLLM forces a tool call for it, which Claude refuses (400).
+native_schema: []
+router_settings:
+  num_retries: 2
+  timeout: 120
+  allowed_fails: 3
+  cooldown_time: 30

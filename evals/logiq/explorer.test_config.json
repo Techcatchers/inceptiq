@@ -1,0 +1,54 @@
+{
+  "criteria": {
+    "schema_valid": 1.0,
+    "planted_ambiguity_recall": 0.0,
+    "false_alarms": 1.0,
+    "no_model_figures": 1.0,
+    "cites_real_lines": 1.0,
+    "held_asked": 0.0,
+    "held_settled": 0.0,
+    "options_explained": 0.75
+  },
+  "custom_metrics": {
+    "schema_valid": {
+      "code_config": {
+        "name": "evals.logiq.explorer.schema_valid_metric"
+      }
+    },
+    "planted_ambiguity_recall": {
+      "code_config": {
+        "name": "evals.logiq.explorer.planted_ambiguity_recall_metric"
+      }
+    },
+    "false_alarms": {
+      "code_config": {
+        "name": "evals.logiq.explorer.false_alarms_metric"
+      }
+    },
+    "no_model_figures": {
+      "code_config": {
+        "name": "evals.logiq.explorer.no_model_figures_metric"
+      }
+    },
+    "cites_real_lines": {
+      "code_config": {
+        "name": "evals.logiq.explorer.cites_real_lines_metric"
+      }
+    },
+    "held_asked": {
+      "code_config": {
+        "name": "evals.logiq.explorer.held_asked_metric"
+      }
+    },
+    "held_settled": {
+      "code_config": {
+        "name": "evals.logiq.explorer.held_settled_metric"
+      }
+    },
+    "options_explained": {
+      "code_config": {
+        "name": "evals.logiq.explorer.options_explained_metric"
+      }
+    }
+  }
+}

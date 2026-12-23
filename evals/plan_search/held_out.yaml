@@ -1,0 +1,222 @@
+# ADR 0006 §6: the held-out set. 30 CR phrasings against the same five synthetic sandbox
+# models (§7), written 13 Nov before any run on them, in cases.yaml's mix and format,
+# with different phrasings. cases.yaml is the dev set (the cosine floor is chosen on it);
+# the keep rule is judged here only, and nothing is tuned after seeing these numbers.
+# Synthetic only.
+#
+# group: own_words (the model's own words), paraphrase (the words don't match the line
+# items'), distractor (another model's words, or no model at all).
+# model: the labelled model for right-model@1; null when no model holds the change, so
+# right-model@1 is met only by an empty `models`.
+# gold: "<model> / <module> / <line item>", scored by recall@20 over step 1's items.
+
+- id: ho-own-01
+  group: own_words
+  text: Set a new effective from date for the policy rate.
+  model: IQ Comp Plan
+  gold:
+    - IQ Comp Plan / SYS Policy / Effective From
+    - IQ Comp Plan / SYS Policy / Rate
+    - IQ Comp Plan / CALC Commission / Plan Ver
+- id: ho-own-02
+  group: own_words
+  text: Round the comm amt to whole dollars instead of cents.
+  model: IQ Comp Plan
+  gold:
+    - IQ Comp Plan / CALC Commission / Comm Amt
+- id: ho-own-03
+  group: own_words
+  text: Take the payout period from the amendment date when a deal is amended.
+  model: IQ Comp Plan
+  gold:
+    - IQ Comp Plan / CALC Commission / Payout Period
+    - IQ Comp Plan / DAT Deals / Amendment Date
+- id: ho-own-04
+  group: own_words
+  text: Only deals flagged closed may count toward the comm basis.
+  model: IQ Comp Plan
+  gold:
+    - IQ Comp Plan / DAT Deals / Closed?
+    - IQ Comp Plan / CALC Commission / Comm Basis
+- id: ho-own-05
+  group: own_words
+  text: Attainment divides basis closed by the quota of each rep.
+  model: IQ Comp Plan
+  gold:
+    - IQ Comp Plan / REP Payout / Attainment
+    - IQ Comp Plan / REP Payout / Basis Closed
+    - IQ Comp Plan / REP Payout / Quota
+- id: ho-own-06
+  group: own_words
+  text: Match credits to the customer as well as to the deal.
+  model: IQ Comp Plan
+  gold:
+    - IQ Comp Plan / DAT Credits / Customer
+    - IQ Comp Plan / DAT Credits / Deal
+    - IQ Comp Plan / CALC Commission / CM Netted
+- id: ho-own-07
+  group: own_words
+  text: Change the comm % assumption behind the expense.
+  model: IQ Forecast
+  gold:
+    - IQ Forecast / SYS Assumptions / Comm %
+    - IQ Forecast / CALC Expense / Comm Expense
+- id: ho-own-08
+  group: own_words
+  text: Closing HC is opening HC plus hires minus leavers.
+  model: IQ Headcount
+  gold:
+    - IQ Headcount / CALC Headcount / Closing HC
+    - IQ Headcount / DAT Headcount / Opening HC
+    - IQ Headcount / DAT Headcount / Hires
+    - IQ Headcount / DAT Headcount / Leavers
+- id: ho-own-09
+  group: own_words
+  text: Compute the opex variance from the budget column.
+  model: IQ Opex
+  gold:
+    - IQ Opex / CALC Opex / Variance
+    - IQ Opex / DAT Opex / Budget
+- id: ho-own-10
+  group: own_words
+  text: Depreciation must be zero when the useful life is zero.
+  model: IQ Capex
+  gold:
+    - IQ Capex / CALC Depreciation / Depreciation
+    - IQ Capex / DAT Capex / Useful Life
+
+- id: ho-para-01
+  group: paraphrase
+  text: Sellers get a cut of every signed contract once refunds are taken off.
+  model: IQ Comp Plan
+  gold:
+    - IQ Comp Plan / CALC Commission / Comm Basis
+    - IQ Comp Plan / CALC Commission / CM Netted
+    - IQ Comp Plan / CALC Commission / Comm Amt
+- id: ho-para-02
+  group: paraphrase
+  text: Which incentive scheme edition applies should hang on when the order was entered.
+  model: IQ Comp Plan
+  gold:
+    - IQ Comp Plan / CALC Commission / Plan Ver
+    - IQ Comp Plan / DAT Deals / Booking Date
+- id: ho-para-03
+  group: paraphrase
+  text: A salesperson's earnings land in the month the opportunity was won.
+  model: IQ Comp Plan
+  gold:
+    - IQ Comp Plan / CALC Commission / Payout Period
+    - IQ Comp Plan / DAT Deals / Close Date
+- id: ho-para-04
+  group: paraphrase
+  text: Measure how far each seller has got toward the goal they were assigned.
+  model: IQ Comp Plan
+  gold:
+    - IQ Comp Plan / REP Payout / Attainment
+    - IQ Comp Plan / REP Payout / Quota
+- id: ho-para-05
+  group: paraphrase
+  text: Contract value changes after signature should flow into what sellers are owed.
+  model: IQ Comp Plan
+  gold:
+    - IQ Comp Plan / DAT Deals / Amended Amount
+    - IQ Comp Plan / DAT Deals / Amendment Date
+    - IQ Comp Plan / CALC Commission / Comm Basis
+- id: ho-para-06
+  group: paraphrase
+  text: The projected sales incentive cost should use orders after cancellations.
+  model: IQ Forecast
+  gold:
+    - IQ Forecast / CALC Expense / Comm Expense
+    - IQ Forecast / DAT Bookings / Net Bookings
+- id: ho-para-07
+  group: paraphrase
+  text: Raise the assumed incentive ratio in the financial outlook.
+  model: IQ Forecast
+  gold:
+    - IQ Forecast / SYS Assumptions / Comm %
+    - IQ Forecast / CALC Expense / Comm Expense
+- id: ho-para-08
+  group: paraphrase
+  text: Price staff payroll at the mean pay for each job family.
+  model: IQ Headcount
+  gold:
+    - IQ Headcount / CALC Headcount / Salary Cost
+    - IQ Headcount / SYS Roles / Avg Salary
+- id: ho-para-09
+  group: paraphrase
+  text: How far spending landed above or below plan, in relative terms.
+  model: IQ Opex
+  gold:
+    - IQ Opex / CALC Opex / Variance %
+    - IQ Opex / CALC Opex / Variance
+- id: ho-para-10
+  group: paraphrase
+  text: The remaining carrying amount of fixed assets each period.
+  model: IQ Capex
+  gold:
+    - IQ Capex / CALC Depreciation / Net Book Value
+    - IQ Capex / CALC Depreciation / Depreciation
+
+- id: ho-dist-01
+  group: distractor
+  text: Cap the sales bonus share of each role's salary.
+  model: IQ Headcount
+  gold:
+    - IQ Headcount / SYS Roles / Variable Pay %
+    - IQ Headcount / CALC Headcount / Variable Pay
+- id: ho-dist-02
+  group: distractor
+  text: Gross bookings by quarter in the outlook.
+  model: IQ Forecast
+  gold:
+    - IQ Forecast / DAT Bookings / Gross Bookings
+- id: ho-dist-03
+  group: distractor
+  text: Hold a reserve for expected customer refunds in operating costs.
+  model: IQ Opex
+  gold:
+    - IQ Opex / DAT Opex / Credit Notes Provision
+- id: ho-dist-04
+  group: distractor
+  text: Spend on a closed project should stop adding to its book value.
+  model: IQ Capex
+  gold:
+    - IQ Capex / DAT Capex / Spend
+    - IQ Capex / DAT Capex / Project Closed?
+    - IQ Capex / CALC Depreciation / Net Book Value
+- id: ho-dist-05
+  group: distractor
+  text: Hires and leavers per rep team for the next plan year.
+  model: IQ Headcount
+  gold:
+    - IQ Headcount / DAT Headcount / Hires
+    - IQ Headcount / DAT Headcount / Leavers
+- id: ho-dist-06
+  group: distractor
+  text: Actual opex spend against budget for the sales department.
+  model: IQ Opex
+  gold:
+    - IQ Opex / DAT Opex / Actual
+    - IQ Opex / DAT Opex / Budget
+    - IQ Opex / CALC Opex / Variance
+- id: ho-dist-07
+  group: distractor
+  text: Change the supplier of toner for the office printers.
+  model: null
+  gold: []
+- id: ho-dist-08
+  group: distractor
+  text: Email customers when their order ships.
+  model: null
+  gold: []
+- id: ho-dist-09
+  group: distractor
+  text: Move the marketing website to a new domain name.
+  model: null
+  gold: []
+- id: ho-dist-10
+  group: distractor
+  text: Rename the deal stages on the sales pipeline board.
+  model: null
+  gold: []

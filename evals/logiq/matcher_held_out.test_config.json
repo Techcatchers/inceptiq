@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "valid_pick": 1.0,
+    "verdict_correct": 0.0
+  },
+  "custom_metrics": {
+    "valid_pick": { "code_config": { "name": "evals.logiq.matcher.valid_pick_metric" } },
+    "verdict_correct": { "code_config": { "name": "evals.logiq.matcher.verdict_correct_metric" } }
+  }
+}

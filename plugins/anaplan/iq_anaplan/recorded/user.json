@@ -1,0 +1,14 @@
+{
+  "meta": {"schema": "https://api.anaplan.com/2/0/objects/user"},
+  "status": {"code": 200, "message": "Success"},
+  "user": {
+    "id": "8A80DA9C7D5E4F0A9B1C2D3E4F5A6B7C",
+    "active": true,
+    "email": "planner@kestrel.example",
+    "emailOptIn": false,
+    "firstName": "Kestrel",
+    "lastName": "Planner",
+    "customerId": "8A80DA9C7D5E4F0A9B1C2D3E4F5A0001",
+    "lastLoginDate": "2026-11-12T08:55:00.000+0000"
+  }
+}

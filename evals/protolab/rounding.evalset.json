@@ -1,0 +1,169 @@
+{
+  "eval_set_id": "protolab_rounding",
+  "cases": [
+    {
+      "id": "rounding-days-of-cover",
+      "request": "Planners should see days of cover counting the stock already in transit, not just the stock on hand. Show it to one decimal place, rounded down, so cover is never overstated.",
+      "card": {
+        "intent": "Days of cover counts stock in transit, shown to one decimal place and rounded down"
+      },
+      "systems": [
+        {
+          "id": "code:acme/stock",
+          "kind": "code",
+          "label": "acme/stock",
+          "commit": "7c2e9a41f0b3d5e6a8c1f2b4d6e8a0c2e4f6a8b0",
+          "pieces": [
+            {
+              "ref": "acme/stock:stock/cover.py#days_of_cover",
+              "path": "stock/cover.py",
+              "start_line": 8,
+              "lines": [
+                "def days_of_cover(item):",
+                "    \"\"\"Days the stock on hand lasts at the item's average daily demand.\"\"\"",
+                "    demand = Decimal(item.avg_daily_demand)",
+                "    if demand <= 0:",
+                "        return Decimal(0)",
+                "    return Decimal(item.on_hand_units) / demand"
+              ]
+            }
+          ]
+        }
+      ],
+      "kept": [
+        {
+          "id": "SKU-1",
+          "on_hand_units": 120,
+          "in_transit_units": 30,
+          "avg_daily_demand": "12.5"
+        },
+        {
+          "id": "SKU-2",
+          "on_hand_units": 100,
+          "in_transit_units": 0,
+          "avg_daily_demand": "3"
+        },
+        {
+          "id": "SKU-3",
+          "on_hand_units": 10,
+          "in_transit_units": 5,
+          "avg_daily_demand": "7"
+        },
+        {
+          "id": "SKU-4",
+          "on_hand_units": 20,
+          "in_transit_units": 0,
+          "avg_daily_demand": "3"
+        }
+      ],
+      "expect": {
+        "as_is": {
+          "output": "days_of_cover",
+          "values": {
+            "SKU-1": "9.6",
+            "SKU-2": "33.33333333333333333333333333",
+            "SKU-3": "1.428571428571428571428571429",
+            "SKU-4": "6.666666666666666666666666667"
+          }
+        },
+        "systems": [
+          "code:acme/stock"
+        ],
+        "rounding": {
+          "output": "days_of_cover",
+          "places": 1,
+          "modes": [
+            "down",
+            "floor"
+          ],
+          "to_be": {
+            "SKU-1": "12.0",
+            "SKU-2": "33.3",
+            "SKU-3": "2.1",
+            "SKU-4": "6.6"
+          }
+        }
+      }
+    },
+    {
+      "id": "rounding-margin-places",
+      "request": "Margins on the price list should show to one decimal place instead of two. Keep rounding half up, as today.",
+      "card": {
+        "intent": "Show each line's gross margin to one decimal place, rounding half up as today"
+      },
+      "systems": [
+        {
+          "id": "code:acme/pricing",
+          "kind": "code",
+          "label": "acme/pricing",
+          "commit": "3e1f7a9c0b2d4e6f8a1c3e5b7d9f0a2c4e6b8d1f",
+          "pieces": [
+            {
+              "ref": "acme/pricing:pricing/margin.py#margin_percent",
+              "path": "pricing/margin.py",
+              "start_line": 8,
+              "lines": [
+                "def margin_percent(line):",
+                "    \"\"\"An order line's gross margin, as a percent of its price.\"\"\"",
+                "    price = Decimal(line.price)",
+                "    if price <= 0:",
+                "        return Decimal(0)",
+                "    margin = (price - Decimal(line.cost)) / price * 100",
+                "    return margin.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)"
+              ]
+            }
+          ]
+        }
+      ],
+      "kept": [
+        {
+          "id": "L-1",
+          "price": "80.00",
+          "cost": "50.00"
+        },
+        {
+          "id": "L-2",
+          "price": "30.00",
+          "cost": "20.00"
+        },
+        {
+          "id": "L-3",
+          "price": "7.00",
+          "cost": "6.00"
+        },
+        {
+          "id": "L-4",
+          "price": "1000.00",
+          "cost": "772.51"
+        }
+      ],
+      "expect": {
+        "as_is": {
+          "output": "margin_percent",
+          "values": {
+            "L-1": "37.50",
+            "L-2": "33.33",
+            "L-3": "14.29",
+            "L-4": "22.75"
+          }
+        },
+        "systems": [
+          "code:acme/pricing"
+        ],
+        "rounding": {
+          "output": "margin_percent",
+          "places": 1,
+          "modes": [
+            "half_up"
+          ],
+          "to_be": {
+            "L-1": "37.5",
+            "L-2": "33.3",
+            "L-3": "14.3",
+            "L-4": "22.7"
+          }
+        }
+      }
+    }
+  ]
+}

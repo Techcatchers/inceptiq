@@ -1,0 +1,23 @@
+{
+  "value": [
+    {
+      "name": "refs/heads/main",
+      "objectId": "4471447144714471447144714471447144714471",
+      "creator": {
+        "displayName": "Ada Kestrel",
+        "url": "https://spsprodcus1.vssps.visualstudio.com/A00000000/_apis/Identities/5ca1ab1e-0000-4000-8000-0000000000ad",
+        "_links": {
+          "avatar": {
+            "href": "https://dev.azure.com/kestrel-co/_apis/GraphProfile/MemberAvatars/aad.U3ludGhldGlj"
+          }
+        },
+        "id": "5ca1ab1e-0000-4000-8000-0000000000ad",
+        "uniqueName": "ada@kestrel.example",
+        "imageUrl": "https://dev.azure.com/kestrel-co/_api/_common/identityImage?id=5ca1ab1e-0000-4000-8000-0000000000ad",
+        "descriptor": "aad.U3ludGhldGljRGVzY3JpcHRvcg"
+      },
+      "url": "https://dev.azure.com/kestrel-co/0b5d6a10-0000-4000-8000-00000000c001/_apis/git/repositories/7e0a0001-0000-4000-8000-000000000001/refs?filter=heads%2Fmain"
+    }
+  ],
+  "count": 1
+}

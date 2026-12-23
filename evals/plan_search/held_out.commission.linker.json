@@ -1,0 +1,97 @@
+{
+  "prompt_hash": "7703b988e0c3a100",
+  "cases_sha256": "b8849e23f2d612b1bf6a0d80e9cb64302d4aefafeadbc9e09ebfe41779f20f08",
+  "alias": "fast",
+  "replies": {
+    "ho-dist-01": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Capping role variable pay percentage\",\n      \"refs\": [\n        \"IQ Headcount / SYS Roles / Variable Pay %\",\n        \"IQ Headcount / CALC Headcount / Variable Pay\"\n      ],\n      \"why\": \"The variable pay percentage and the corresponding variable pay calculation are managed within these headcount planning components.\"\n    }\n  ],\n  \"terms\": [\n    \"variable\",\n    \"pay\",\n    \"salary\",\n    \"roles\",\n    \"headcount\",\n    \"avg\"\n  ]\n}\n```"
+    ],
+    "ho-dist-02": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Gross bookings in the forecast\",\n      \"refs\": [\n        \"IQ Forecast / DAT Bookings / Gross Bookings\"\n      ],\n      \"why\": \"This line item tracks the gross bookings within the forecast planning model.\"\n    }\n  ],\n  \"terms\": [\n    \"gross\",\n    \"bookings\",\n    \"forecast\",\n    \"outlook\",\n    \"quarter\"\n  ]\n}\n```"
+    ],
+    "ho-dist-03": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Holding a reserve for expected customer refunds\",\n      \"refs\": [\n        \"IQ Opex / DAT Opex / Credit Notes Provision\",\n        \"IQ Opex / DAT Opex\"\n      ],\n      \"why\": \"This data module and its credit notes provision line item track the reserves held for customer refunds within the operating expenses planning model.\"\n    }\n  ],\n  \"terms\": [\n    \"opex\",\n    \"credit\",\n    \"notes\",\n    \"provision\",\n    \"budget\",\n    \"actual\",\n    \"variance\"\n  ]\n}\n```"
+    ],
+    "ho-dist-04": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Calculating net book value for closed projects\",\n      \"refs\": [\n        \"IQ Capex / DAT Capex / Spend\",\n        \"IQ Capex / DAT Capex / Project Closed?\",\n        \"IQ Capex / CALC Depreciation / Net Book Value\"\n      ],\n      \"why\": \"The net book value calculation should exclude spend when the project is closed.\"\n    }\n  ],\n  \"terms\": [\n    \"spend\",\n    \"project\",\n    \"closed\",\n    \"book\",\n    \"value\",\n    \"depreciation\",\n    \"cumulate\",\n    \"capex\"\n  ]\n}\n```"
+    ],
+    "ho-dist-05": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Tracking headcount additions and departures\",\n      \"refs\": [\n        \"IQ Headcount / DAT Headcount / Hires\",\n        \"IQ Headcount / DAT Headcount / Leavers\"\n      ],\n      \"why\": \"These line items store the count of incoming hires and departing employees per department and role.\"\n    }\n  ],\n  \"terms\": [\n    \"hires\",\n    \"leavers\",\n    \"headcount\",\n    \"departments\",\n    \"roles\",\n    \"opening\",\n    \"closing\"\n  ]\n}\n```"
+    ],
+    "ho-dist-06": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Comparing operational expenditure actuals to budget\",\n      \"refs\": [\n        \"IQ Opex / DAT Opex\",\n        \"IQ Opex / DAT Opex / Budget\",\n        \"IQ Opex / DAT Opex / Actual\",\n        \"IQ Opex / CALC Opex\",\n        \"IQ Opex / CALC Opex / Variance\",\n        \"IQ Opex / CALC Opex / Variance %\"\n      ],\n      \"why\": \"This model tracks actual and budgeted operational expenses across cost centers and calculates variance metrics.\"\n    }\n  ],\n  \"terms\": [\n    \"opex\",\n    \"actual\",\n    \"budget\",\n    \"variance\",\n    \"spend\",\n    \"cost\",\n    \"centers\",\n    \"accounts\"\n  ]\n}\n```"
+    ],
+    "ho-dist-07": [
+      "```json\n{\n  \"areas\": [],\n  \"terms\": [\n    \"toner\",\n    \"supplier\",\n    \"printer\",\n    \"office\"\n  ]\n}\n```"
+    ],
+    "ho-dist-08": [
+      "```json\n{\n  \"areas\": [],\n  \"terms\": [\n    \"email\",\n    \"customer\",\n    \"order\",\n    \"ship\"\n  ]\n}\n```"
+    ],
+    "ho-dist-09": [
+      "```json\n{\n  \"areas\": [],\n  \"terms\": [\n    \"marketing\",\n    \"website\",\n    \"domain\"\n  ]\n}\n```"
+    ],
+    "ho-dist-10": [
+      "```json\n{\n  \"areas\": [],\n  \"terms\": [\n    \"deal\",\n    \"stage\",\n    \"pipeline\",\n    \"board\",\n    \"sales\"\n  ]\n}\n```"
+    ],
+    "ho-own-01": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Finding active policies by date\",\n      \"refs\": [\n        \"commission/policy.py#Policies\",\n        \"commission/policy.py#Policies::for_date\"\n      ],\n      \"why\": \"The code filters policy rates based on a specific date to determine which rules apply.\"\n    },\n    {\n      \"label\": \"Setting effective dates for commission policies\",\n      \"refs\": [\n        \"IQ Comp Plan / SYS Policy / Effective From\",\n        \"IQ Comp Plan / CALC Commission / Plan Ver\"\n      ],\n      \"why\": \"The planning model defines when each policy rate becomes active and checks booking dates against this threshold.\"\n    }\n  ],\n  \"terms\": [\n    \"policy\",\n    \"policies\",\n    \"rate\",\n    \"effective\",\n    \"date\",\n    \"booking\",\n    \"commission\"\n  ]\n}\n```"
+    ],
+    "ho-own-02": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Rounding commission amount to whole dollars\",\n      \"refs\": [\n        \"IQ Comp Plan / CALC Commission / Comm Amt\"\n      ],\n      \"why\": \"This line item calculates the commission amount by rounding to cents, and needs to be updated to round to whole dollars.\"\n    }\n  ],\n  \"terms\": [\n    \"comm\",\n    \"amt\",\n    \"round\",\n    \"commission\",\n    \"cents\",\n    \"basis\"\n  ]\n}\n```"
+    ],
+    "ho-own-03": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Calculating the payout period for amended deals\",\n      \"refs\": [\n        \"IQ Comp Plan / CALC Commission / Payout Period\",\n        \"IQ Comp Plan / DAT Deals / Amendment Date\"\n      ],\n      \"why\": \"The payout period currently defaults to the close date and needs to incorporate the amendment date for amended deals.\"\n    }\n  ],\n  \"terms\": [\n    \"payout\",\n    \"period\",\n    \"amendment\",\n    \"amended\",\n    \"date\",\n    \"deals\",\n    \"close\"\n  ]\n}\n```"
+    ],
+    "ho-own-04": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Calculating the commission basis for a deal\",\n      \"refs\": [\n        \"commission/basis.py#commission_basis\",\n        \"IQ Comp Plan / CALC Commission / Comm Basis\"\n      ],\n      \"why\": \"This function and planning model line item calculate the commission basis, which should only include closed deals.\"\n    }\n  ],\n  \"terms\": [\n    \"basis\",\n    \"closed\",\n    \"deal\",\n    \"commission\",\n    \"comm\"\n  ]\n}\n```"
+    ],
+    "ho-own-05": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Calculating representative attainment against quota\",\n      \"refs\": [\n        \"IQ Comp Plan / REP Payout / Attainment\",\n        \"IQ Comp Plan / REP Payout / Basis Closed\",\n        \"IQ Comp Plan / REP Payout / Quota\",\n        \"commission/quota.py#apply_quota\"\n      ],\n      \"why\": \"Representative attainment is calculated in the compensation planning model by dividing closed basis by quota, and the quota policy is applied in the commission codebase.\"\n    }\n  ],\n  \"terms\": [\n    \"attainment\",\n    \"quota\",\n    \"basis\",\n    \"closed\",\n    \"rep\",\n    \"payout\"\n  ]\n}\n```"
+    ],
+    "ho-own-06": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Matching credits to customers and deals\",\n      \"refs\": [\n        \"commission/credits.py#net_of_customer_credits\",\n        \"IQ Comp Plan / CALC Commission / CM Netted\",\n        \"IQ Comp Plan / DAT Credits / Customer\",\n        \"IQ Comp Plan / DAT Credits / Deal\",\n        \"IQ Comp Plan / DAT Deals / Customer\"\n      ],\n      \"why\": \"This area handles the calculation of netted credits for commissions based on how they relate to deals and customers.\"\n    }\n  ],\n  \"terms\": [\n    \"credits\",\n    \"customer\",\n    \"deal\",\n    \"netted\",\n    \"commission\",\n    \"net\"\n  ]\n}\n```"
+    ],
+    "ho-own-07": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Commission percentage assumption\",\n      \"refs\": [\n        \"IQ Forecast / SYS Assumptions / Comm %\"\n      ],\n      \"why\": \"This is the assumption storing the commission percentage used to project the expense.\"\n    },\n    {\n      \"label\": \"Commission expense calculation\",\n      \"refs\": [\n        \"IQ Forecast / CALC Expense / Comm Expense\"\n      ],\n      \"why\": \"This is the projected expense that is calculated from the commission percentage assumption.\"\n    }\n  ],\n  \"terms\": [\n    \"comm\",\n    \"assumption\",\n    \"assumptions\",\n    \"expense\",\n    \"forecast\"\n  ]\n}\n```"
+    ],
+    "ho-own-08": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Calculating closing headcount\",\n      \"refs\": [\n        \"IQ Headcount / CALC Headcount / Closing HC\",\n        \"IQ Headcount / DAT Headcount / Opening HC\",\n        \"IQ Headcount / DAT Headcount / Hires\",\n        \"IQ Headcount / DAT Headcount / Leavers\"\n      ],\n      \"why\": \"This holds the headcount calculation logic, where closing headcount is computed from opening headcount, hires, and leavers.\"\n    }\n  ],\n  \"terms\": [\n    \"headcount\",\n    \"hc\",\n    \"opening\",\n    \"closing\",\n    \"hires\",\n    \"leavers\"\n  ]\n}\n```"
+    ],
+    "ho-own-09": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Calculating operating expense variance\",\n      \"refs\": [\n        \"IQ Opex / CALC Opex / Variance\"\n      ],\n      \"why\": \"This line item calculates the operating expense variance against the budget column.\"\n    }\n  ],\n  \"terms\": [\n    \"opex\",\n    \"variance\",\n    \"budget\",\n    \"actual\",\n    \"calc\"\n  ]\n}\n```"
+    ],
+    "ho-own-10": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Calculating depreciation based on useful life\",\n      \"refs\": [\n        \"IQ Capex / CALC Depreciation / Depreciation\"\n      ],\n      \"why\": \"This line item contains the formula that calculates depreciation based on the project's useful life.\"\n    }\n  ],\n  \"terms\": [\n    \"depreciation\",\n    \"capex\",\n    \"useful\",\n    \"life\",\n    \"spend\"\n  ]\n}\n```"
+    ],
+    "ho-para-01": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Calculating the net deal amount for commission basis\",\n      \"refs\": [\n        \"commission/basis.py#commission_basis\",\n        \"commission/credits.py#net_of_customer_credits\",\n        \"IQ Comp Plan / CALC Commission / Comm Basis\",\n        \"IQ Comp Plan / CALC Commission / CM Netted\"\n      ],\n      \"why\": \"These parts determine the net commission basis by subtracting customer credits or refunds from the deal amount.\"\n    },\n    {\n      \"label\": \"Applying commission rates to determine payouts\",\n      \"refs\": [\n        \"commission/rates.py#commission_rate\",\n        \"IQ Comp Plan / CALC Commission / Comm Amt\"\n      ],\n      \"why\": \"These parts apply the commission percentage to the net basis to calculate the actual payout amount.\"\n    }\n  ],\n  \"terms\": [\n    \"commission\",\n    \"basis\",\n    \"net\",\n    \"credits\",\n    \"deal\",\n    \"closed\",\n    \"rate\",\n    \"netted\",\n    \"amount\",\n    \"customer\"\n  ]\n}\n```"
+    ],
+    "ho-para-02": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Determining the active policy edition in code\",\n      \"refs\": [\n        \"commission/policy.py#Policies::for_date\",\n        \"commission/policy.py\"\n      ],\n      \"why\": \"This function retrieves the policy that applies for a specific date, which represents when the order was entered.\"\n    },\n    {\n      \"label\": \"Calculating the compensation plan version\",\n      \"refs\": [\n        \"IQ Comp Plan / CALC Commission / Plan Ver\",\n        \"IQ Comp Plan / DAT Deals / Booking Date\"\n      ],\n      \"why\": \"This line item determines which policy version applies to a deal based on its booking date.\"\n    }\n  ],\n  \"terms\": [\n    \"policy\",\n    \"policies\",\n    \"date\",\n    \"booking\",\n    \"effective\",\n    \"ver\",\n    \"plan\",\n    \"when\",\n    \"deals\",\n    \"deal\",\n    \"entered\",\n    \"order\"\n  ]\n}\n```"
+    ],
+    "ho-para-03": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Calculating the commission payout period\",\n      \"refs\": [\n        \"IQ Comp Plan / CALC Commission / Payout Period\",\n        \"commission/policy.py#Policies::for_date\"\n      ],\n      \"why\": \"The commission payout period and policy dates are determined by the deal milestones.\"\n    }\n  ],\n  \"terms\": [\n    \"booking\",\n    \"close\",\n    \"date\",\n    \"period\",\n    \"payout\",\n    \"comm\",\n    \"deal\",\n    \"closed\"\n  ]\n}\n```"
+    ],
+    "ho-para-04": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Measuring sales representative quota attainment\",\n      \"refs\": [\n        \"commission/quota.py\",\n        \"commission/quota.py#apply_quota\",\n        \"IQ Comp Plan / REP Payout\",\n        \"IQ Comp Plan / REP Payout / Quota\",\n        \"IQ Comp Plan / REP Payout / Attainment\",\n        \"IQ Comp Plan / REP Payout / Basis Closed\"\n      ],\n      \"why\": \"This area handles the calculation and tracking of how far each representative has progressed toward their assigned quota goals.\"\n    }\n  ],\n  \"terms\": [\n    \"quota\",\n    \"attainment\",\n    \"rep\",\n    \"payout\",\n    \"basis\",\n    \"seller\",\n    \"goal\"\n  ]\n}\n```"
+    ],
+    "ho-para-05": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Adjusting commission basis for amended contract values\",\n      \"refs\": [\n        \"commission/basis.py#commission_basis\",\n        \"IQ Comp Plan / CALC Commission / Comm Basis\",\n        \"IQ Comp Plan / DAT Deals / Amended Amount\",\n        \"IQ Comp Plan / DAT Deals / Amendment Date\"\n      ],\n      \"why\": \"The commission basis needs to incorporate post-signature contract amendments and amended amounts rather than only utilizing the original close amount.\"\n    }\n  ],\n  \"terms\": [\n    \"basis\",\n    \"comm\",\n    \"commission\",\n    \"deal\",\n    \"deals\",\n    \"amended\",\n    \"amendment\",\n    \"amount\",\n    \"close\"\n  ]\n}\n```"
+    ],
+    "ho-para-06": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Calculating projected commission expense\",\n      \"refs\": [\n        \"IQ Forecast / CALC Expense / Comm Expense\",\n        \"IQ Forecast / DAT Bookings / Net Bookings\"\n      ],\n      \"why\": \"The projected commission expense currently uses gross bookings and needs to be updated to use net bookings to account for cancellations.\"\n    }\n  ],\n  \"terms\": [\n    \"forecast\",\n    \"bookings\",\n    \"gross\",\n    \"net\",\n    \"expense\",\n    \"comm\"\n  ]\n}\n```"
+    ],
+    "ho-para-07": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Assumed commission percentage in forecast assumptions\",\n      \"refs\": [\n        \"IQ Forecast / SYS Assumptions / Comm %\"\n      ],\n      \"why\": \"This line item holds the assumed commission rate used to project commission expenses in the financial outlook.\"\n    }\n  ],\n  \"terms\": [\n    \"assumptions\",\n    \"comm\",\n    \"forecast\",\n    \"expense\",\n    \"bookings\",\n    \"incentive\",\n    \"ratio\"\n  ]\n}\n```"
+    ],
+    "ho-para-08": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Pricing staff payroll based on average role salary\",\n      \"refs\": [\n        \"IQ Headcount / SYS Roles / Avg Salary\",\n        \"IQ Headcount / CALC Headcount / Salary Cost\"\n      ],\n      \"why\": \"The average salary per role is used to calculate the overall staff salary cost.\"\n    }\n  ],\n  \"terms\": [\n    \"salary\",\n    \"avg\",\n    \"roles\",\n    \"headcount\",\n    \"cost\",\n    \"pay\"\n  ]\n}\n```"
+    ],
+    "ho-para-09": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Opex spending variance in relative terms\",\n      \"refs\": [\n        \"IQ Opex / CALC Opex / Variance %\"\n      ],\n      \"why\": \"This line item calculates the relative percentage by which actual spending differed from the budgeted plan.\"\n    }\n  ],\n  \"terms\": [\n    \"variance\",\n    \"budget\",\n    \"actual\"\n  ]\n}\n```"
+    ],
+    "ho-para-10": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Net book value of fixed assets\",\n      \"refs\": [\n        \"IQ Capex / CALC Depreciation / Net Book Value\"\n      ],\n      \"why\": \"The net book value calculates the remaining carrying amount of capital spend over time after accounting for depreciation.\"\n    }\n  ],\n  \"terms\": [\n    \"capex\",\n    \"depreciation\",\n    \"spend\",\n    \"useful\",\n    \"life\",\n    \"book\",\n    \"value\",\n    \"projects\"\n  ]\n}\n```"
+    ]
+  }
+}

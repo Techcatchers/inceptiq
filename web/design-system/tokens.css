@@ -1,0 +1,140 @@
+/* INCEPTIQ design tokens (PRD 12 §2). This file is the source and DESIGN.md
+   describes it, so change a token here, never there. It began as DESIGN.md v0
+   and gained the app screens' tokens. Light only: there is no dark
+   theme, and nothing switches on prefers-color-scheme.
+
+   26 Nov 2026, "Design 3 · warm paper": the page
+   is warm paper, cards are a near-white paper tone on it, and the accent is green. `canvas` is now the
+   page and `card` is the card's fill (one token split in two). Status and risk colours darkened to the
+   danger colour's band, because the warm page and its muted tone are darker grounds than the old white
+   and would have left them under 4.5:1; their tints are warm, so they don't read grey on paper. */
+
+/* 1. HeroUI's base colours, set from DESIGN.md. HeroUI derives its hover and soft shades from these
+   and turns them into utilities (bg-accent, bg-surface, text-danger, border-border, …).
+   Unlayered, so they win over HeroUI's defaults. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --card: #fffdfb; /* the card's fill, on the paper below it */
+  --background: #f5f3ef; /* the page: warm paper */
+  --foreground: #1c1a17;
+  --surface: #faf7f3;
+  --surface-secondary: #f0ebe3;
+  --muted: #57514a;
+  --border: #e8e2d8;
+  --separator: #e8e2d8;
+  --accent: #1f6f5c;
+  --accent-foreground: var(--card);
+  --success: #2e7030;
+  --success-foreground: var(--card);
+  --warning: #9e4a0a;
+  --warning-foreground: var(--card);
+  --danger: #b91c1c;
+  --danger-foreground: var(--card);
+  --focus: #1f6f5c;
+  --overlay: var(--card); /* HeroUI's floating layers sit on the card tone, not on pure white */
+  --segment: var(--card);
+  --default: #f0ebe3; /* HeroUI's neutral fill, warmed with the rest */
+  --backdrop: rgb(28 26 23 / 0.5); /* warm, like every shadow */
+  --field-background: var(--card);
+  --field-border: var(--color-border-strong); /* input boundaries need 3:1 (DESIGN.md) */
+  --field-border-width: 1px; /* DESIGN.md: hairline 1px borders */
+  --radius: 0.5rem;
+  --field-radius: var(--radius); /* fields match buttons (HeroUI rounds them 1.5x) */
+}
+
+/* 2. DESIGN.md's names for the same values, and the tokens HeroUI doesn't have. */
+@theme inline {
+  --color-canvas: var(--background);
+  --color-card: var(--card);
+  --color-ink: var(--foreground);
+  --color-ink-muted: var(--muted);
+  --color-hairline: var(--border);
+  --color-surface-muted: var(--surface-secondary);
+}
+
+@theme {
+  --color-border-strong: #8a837a;
+  --color-ink-subtle: #6e675e;
+  --color-accent-strong: #17584a;
+  --color-accent-tint: #e9f4f0;
+  --color-success-tint: #ecf4e6;
+  --color-warning-tint: #faf0e2;
+  --color-danger-tint: #fbeeec;
+  /* Risk levels: always shown with an icon and a label, never colour alone (PRD 11 §8). */
+  --color-risk-very-low: #2e7030;
+  --color-risk-very-low-tint: #ecf4e6;
+  --color-risk-low: #4c6d0d;
+  --color-risk-low-tint: #f0f4e1;
+  --color-risk-medium: #8e5707;
+  --color-risk-medium-bar: #b57b04;
+  --color-risk-medium-tint: #faf2e2;
+  --color-risk-high: #ac3a0b;
+  --color-risk-high-tint: #fbede0;
+  --color-risk-very-high: #b91c1c;
+  --color-risk-very-high-tint: #fbeeec;
+
+  /* Agent identity (the app-screens design): a mark is the tint with
+     initials in the muted hue and a hairline border, the name sits beside it in ink. Identity only:
+     never on numbers, statuses or risk. The hues are unchanged; only the tints warmed, so a mark
+     doesn't read as a cold grey patch on paper. */
+  --color-agent-logiq: #5e5485;
+  --color-agent-logiq-tint: #f1eff6;
+  --color-agent-protolab: #3d6670;
+  --color-agent-protolab-tint: #eaf1f2;
+  --color-agent-pactiq: #7a4d6e;
+  --color-agent-pactiq-tint: #f4ecf1;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --text-display: 1.75rem;
+  --text-display--line-height: 1.2;
+  --text-headline: 1.25rem;
+  --text-headline--line-height: 1.3;
+  --text-title: 1rem;
+  --text-title--line-height: 1.4;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.5;
+  --text-meta: 0.75rem;
+  --text-meta--line-height: 1.4;
+  --text-tag: 0.6875rem;
+  --text-tag--line-height: 1.3;
+  --text-mono: 0.8125rem; /* IDs, keys and paths, in --font-mono */
+  --text-mono--line-height: 1.5;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem; /* the card radius (26 Nov 2026: 0.75rem before) */
+
+  /* Elevation by layer (the warm-paper values):
+     each level's edge is the 1px ring inside its shadow, never a border. 1 cards,
+     2 composers and the focus card, 3 floating layers. The shadow colour is the ink, so the paper
+     warms with it instead of going grey. */
+  --shadow-raised:
+    0 0 0 1px rgb(28 26 23 / 0.07), 0 0.0625rem 0.125rem rgb(28 26 23 / 0.06),
+    0 0.5rem 1.25rem -0.625rem rgb(28 26 23 / 0.18);
+  --shadow-lifted:
+    0 0 0 1px rgb(28 26 23 / 0.08), 0 0.125rem 0.25rem rgb(28 26 23 / 0.06),
+    0 0.75rem 1.75rem -0.75rem rgb(28 26 23 / 0.22);
+  --shadow-lifted-strong:
+    0 0 0 1px var(--color-border-strong), 0 0.125rem 0.25rem rgb(28 26 23 / 0.06),
+    0 0.75rem 1.75rem -0.75rem rgb(28 26 23 / 0.22);
+  --shadow-floating:
+    0 0 0 1px rgb(28 26 23 / 0.09), 0 0.25rem 0.5rem rgb(28 26 23 / 0.06),
+    0 1.25rem 2.5rem -0.875rem rgb(28 26 23 / 0.26);
+
+  /* The card system: app pages on paper, card-toned cards. */
+  --spacing-card-x: 1.25rem; /* card header, body and footer, left and right */
+  --spacing-card-y: 1rem; /* card header top, body bottom */
+  --spacing-card-gap: 1.5rem; /* between cards */
+  --spacing-touch: 2.75rem; /* option rows on phones */
+
+  /* Page widths (DESIGN.md §Layout), each the page's box including its 1.5rem side padding (ui/page),
+     so the readable column inside is 3rem narrower. And the 55rem breakpoint (sm is 40rem, xl 80rem). */
+  --container-thread: 51rem; /* Home and threads: a 48rem column */
+  --container-form: 62rem; /* the business profile (the mock's pg-narrow) */
+  --container-flow: 66rem; /* the connect flow, stepper and body (the mock's pg-mid) */
+  --container-cr: 52rem; /* the CR and Contract pages' header and tab bar on every tab, and reading tabs, centred (data tabs are 72rem: pageWidth("data"), the shell inset by space-16) */
+  --container-shell: 80rem;
+  --breakpoint-tablet: 55rem;
+}

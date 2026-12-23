@@ -1,0 +1,250 @@
+{
+ "issues": [
+  {
+   "expand": "renderedFields,names,schema",
+   "id": "10002",
+   "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/issue/10002",
+   "key": "REQ-2",
+   "fields": {
+    "summary": "CR-1043: From Q2, the accelerator above 120% of quota rises to 2x",
+    "description": {
+     "type": "doc",
+     "version": 1,
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "type": "text",
+         "text": "From Q2, the accelerator above 120% of quota rises to 2x."
+        }
+       ]
+      }
+     ]
+    },
+    "status": {
+     "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/status/1",
+     "name": "To Do",
+     "id": "1",
+     "statusCategory": {
+      "id": 2,
+      "key": "new",
+      "name": "To Do"
+     }
+    },
+    "issuetype": {
+     "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/issuetype/10002",
+     "id": "10002",
+     "name": "Task",
+     "subtask": false
+    },
+    "components": [
+     {
+      "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/component/10010",
+      "id": "10010",
+      "name": "Payouts"
+     }
+    ],
+    "reporter": {
+     "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/user?accountId=712020:0a1b2c3d-0000-4000-8000-00000000a001",
+     "accountId": "712020:0a1b2c3d-0000-4000-8000-00000000a001",
+     "emailAddress": "sofia@kestrel.example",
+     "avatarUrls": {
+      "48x48": "https://avatar.example/48.png"
+     },
+     "displayName": "Sofia Lindqvist",
+     "active": true,
+     "timeZone": "Europe/London",
+     "accountType": "atlassian"
+    },
+    "issuelinks": [],
+    "comment": {
+     "comments": [],
+     "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/issue/10002/comment",
+     "maxResults": 0,
+     "total": 0,
+     "startAt": 0
+    },
+    "created": "2026-11-10T10:00:00.000+0000",
+    "updated": "2026-11-11T16:20:00.000+0000",
+    "security": null,
+    "project": {
+     "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/project/10000",
+     "id": "10000",
+     "key": "REQ",
+     "name": "Change Requests",
+     "projectTypeKey": "software"
+    }
+   }
+  },
+  {
+   "expand": "renderedFields,names,schema",
+   "id": "10010",
+   "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/issue/10010",
+   "key": "DISP-1",
+   "fields": {
+    "summary": "DISP-311: Why am I $6,000 short?",
+    "description": {
+     "type": "doc",
+     "version": 1,
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "type": "text",
+         "text": "My Q4 payout on DL-4471 is $6,000 below my calculation. R-017."
+        }
+       ]
+      }
+     ]
+    },
+    "status": {
+     "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/status/1",
+     "name": "In Progress",
+     "id": "1",
+     "statusCategory": {
+      "id": 2,
+      "key": "new",
+      "name": "To Do"
+     }
+    },
+    "issuetype": {
+     "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/issuetype/10002",
+     "id": "10002",
+     "name": "Task",
+     "subtask": false
+    },
+    "components": [],
+    "reporter": {
+     "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/user?accountId=712020:0a1b2c3d-0000-4000-8000-00000000a003",
+     "accountId": "712020:0a1b2c3d-0000-4000-8000-00000000a003",
+     "emailAddress": "ravi@kestrel.example",
+     "avatarUrls": {
+      "48x48": "https://avatar.example/48.png"
+     },
+     "displayName": "Ravi Menon",
+     "active": true,
+     "timeZone": "Europe/London",
+     "accountType": "atlassian"
+    },
+    "issuelinks": [
+     {
+      "id": "10100",
+      "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/issueLink/10100",
+      "type": {
+       "id": "10003",
+       "name": "Relates",
+       "inward": "relates to",
+       "outward": "relates to",
+       "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/issueLinkType/10003"
+      },
+      "inwardIssue": {
+       "id": "10010",
+       "key": "REQ-1",
+       "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/issue/10010",
+       "fields": {
+        "summary": "x"
+       }
+      }
+     }
+    ],
+    "comment": {
+     "comments": [],
+     "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/issue/10010/comment",
+     "maxResults": 0,
+     "total": 0,
+     "startAt": 0
+    },
+    "created": "2026-11-09T14:00:00.000+0000",
+    "updated": "2026-11-11T09:00:00.000+0000",
+    "security": null,
+    "project": {
+     "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/project/10001",
+     "id": "10001",
+     "key": "DISP",
+     "name": "Disputes",
+     "projectTypeKey": "software"
+    }
+   }
+  },
+  {
+   "expand": "renderedFields,names,schema",
+   "id": "10004",
+   "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/issue/10004",
+   "key": "REQ-4",
+   "fields": {
+    "summary": "CR-0991: Customer credits reduce the commission basis",
+    "description": {
+     "type": "doc",
+     "version": 1,
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "type": "text",
+         "text": "Decided as D-0142 by the comp owner and the Finance head on 12 Mar 2026."
+        }
+       ]
+      }
+     ]
+    },
+    "status": {
+     "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/status/1",
+     "name": "Done",
+     "id": "1",
+     "statusCategory": {
+      "id": 2,
+      "key": "new",
+      "name": "To Do"
+     }
+    },
+    "issuetype": {
+     "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/issuetype/10002",
+     "id": "10002",
+     "name": "Task",
+     "subtask": false
+    },
+    "components": [
+     {
+      "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/component/10011",
+      "id": "10011",
+      "name": "Credits"
+     }
+    ],
+    "reporter": {
+     "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/user?accountId=712020:0a1b2c3d-0000-4000-8000-00000000a002",
+     "accountId": "712020:0a1b2c3d-0000-4000-8000-00000000a002",
+     "emailAddress": "lena@kestrel.example",
+     "avatarUrls": {
+      "48x48": "https://avatar.example/48.png"
+     },
+     "displayName": "Lena Brandt",
+     "active": true,
+     "timeZone": "Europe/London",
+     "accountType": "atlassian"
+    },
+    "issuelinks": [],
+    "comment": {
+     "comments": [],
+     "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/issue/10004/comment",
+     "maxResults": 0,
+     "total": 0,
+     "startAt": 0
+    },
+    "created": "2026-03-02T09:00:00.000+0000",
+    "updated": "2026-03-12T15:00:00.000+0000",
+    "security": null,
+    "project": {
+     "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/project/10000",
+     "id": "10000",
+     "key": "REQ",
+     "name": "Change Requests",
+     "projectTypeKey": "software"
+    }
+   }
+  }
+ ],
+ "isLast": true
+}

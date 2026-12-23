@@ -1,0 +1,36 @@
+# The Azure DevOps Repos plugin (ADR 0019): a multi-tenant Microsoft Entra app, read with
+# each user's own token (scopes vso.code and vso.profile, so read-only by the grant), or a
+# personal access token with Code (Read) that an admin pastes, the fallback. Read-only:
+# GET to Azure DevOps only, and git only fetches.
+id = "azure_devops"
+name = "Azure DevOps"
+version = "0.1.0.dev1"
+publisher = "INCEPTIQ"
+description = "The Azure DevOps Repos a person or a personal access token can read: their metadata now, their code through core's checkout."
+icon = "azure-devops.svg"
+homepage = "https://learn.microsoft.com/azure/devops/repos/"
+category = "code"
+capabilities = ["export_config"]
+auth = "oauth2"
+fallback_auth = "api_key"
+freshness = "per_cr"
+data_classes = ["pii"]
+min_core_version = "0.1.0"
+
+[scopes]
+required = ["vso.code", "vso.profile"]
+
+[config_schema]
+type = "object"
+
+[config_schema.properties.client_id]
+type = "string"
+description = "The Entra app's client ID (IQ_PLUGIN_AZURE_DEVOPS_CLIENT_ID). Unset with the secret: tokens only."
+
+[config_schema.properties.sign_in_tenant]
+type = "string"
+description = "organizations, or one tenant's ID (IQ_PLUGIN_AZURE_DEVOPS_SIGN_IN_TENANT)."
+
+[config_schema.properties.organization]
+type = "string"
+description = "The organization a personal access token reads: the name after dev.azure.com/."

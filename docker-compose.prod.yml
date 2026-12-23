@@ -1,0 +1,167 @@
+# INCEPTIQ on one server with your own domain: docs/deployment.md has the steps.
+#
+#   docker compose -f docker-compose.prod.yml up -d --build
+#
+# Unlike docker-compose.yml, nothing here is for development: the code is inside the images,
+# the site is a static build, HTTPS is automatic, and only ports 80 and 443 are open. The
+# database, the queue and the sandbox can't be reached from outside. Settings come from .env
+# (python3 scripts/setup_env.py --domain <your domain>).
+name: inceptiq-prod
+
+x-service: &service
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  logging: { driver: json-file, options: { max-size: 10m, max-file: "5" } }
+
+x-app: &app
+  <<: *service
+  build: { context: ., dockerfile: docker/api.Dockerfile }
+  image: inceptiq-api
+  cap_drop: [ALL]
+  env_file:
+    - path: ${IQ_ENV_FILE:-.env}
+  environment: &app-env
+    ENVIRONMENT: production
+    DATABASE_URL: postgresql+psycopg://inceptiq:${POSTGRES_PASSWORD:?run scripts/setup_env.py first}@postgres:5432/inceptiq
+    REDIS_URL: redis://redis:6379/0
+    IQ_PUBLIC_URL: https://${IQ_DOMAIN:?run scripts/setup_env.py --domain first}
+    IQ_LOG_FORMAT: json
+  volumes: ["${IQ_GCLOUD_DIR:-./docker/no-gcloud}:/home/app/.config/gcloud:ro"]
+
+services:
+  # The public door: the site, and /api/* to the api (deploy/Caddyfile).
+  web:
+    <<: *service
+    build: { context: ./web, target: prod }
+    image: inceptiq-web
+    environment:
+      IQ_SITE_ADDRESS: ${IQ_SITE_ADDRESS:-$IQ_DOMAIN}
+    # Behind a proxy on this server, these are loopback addresses: see docs/deployment.md.
+    ports: ["${IQ_HTTP_PORT:-80}:80", "${IQ_HTTPS_PORT:-443}:443", "${IQ_HTTPS_PORT:-443}:443/udp"]
+    volumes: ["./deploy/Caddyfile:/etc/caddy/Caddyfile:ro", "caddy-data:/data", "caddy-config:/config"]
+    depends_on:
+      api: { condition: service_healthy }
+
+  api:
+    <<: *app
+    depends_on: &app-needs
+      postgres: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      start_interval: 3s
+
+  worker:
+    <<: *app
+    command: ["python", "-m", "core.worker"]
+    environment:
+      <<: *app-env
+      IQ_SANDBOX_URL: http://sandbox:8080
+      # The code index: kept in the store below, on this server, and rebuilt by the next sync
+      # if it is ever lost. To use a Cloud Storage bucket instead, see docs/deployment.md.
+      IQ_INDEX_RUNNER: local
+      IQ_INDEX_CACHE_DIR: /index-cache
+      IQ_INDEX_BUCKET: ${IQ_INDEX_BUCKET:-iq-index}
+      IQ_INDEX_BUNDLED_STORE: ${IQ_INDEX_BUNDLED_STORE:-true}
+      STORAGE_EMULATOR_HOST: ${STORAGE_EMULATOR_HOST-http://store:4443}
+      GOOGLE_CLOUD_PROJECT: ${GOOGLE_CLOUD_PROJECT:-}  # the bucket's project, for a real bucket only
+    volumes:
+      - index-cache:/index-cache
+      - ${IQ_GCLOUD_DIR:-./docker/no-gcloud}:/home/app/.config/gcloud:ro
+    depends_on:
+      <<: *app-needs
+      store-init: { condition: service_completed_successfully }
+    networks: [default, sandbox]
+    healthcheck:
+      test: ["CMD", "python", "-m", "core.worker", "--check"]
+      interval: 30s
+      timeout: 15s
+      start_period: 60s
+
+  # One shot: bring the database up to this version before the api and the worker start.
+  migrate:
+    <<: *app
+    restart: "no"
+    command: ["alembic", "upgrade", "head"]
+    healthcheck: { disable: true }
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  postgres:
+    <<: *service
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: inceptiq
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run scripts/setup_env.py first}
+      POSTGRES_DB: inceptiq
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U inceptiq -d inceptiq"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    <<: *service
+    image: redis:7.4-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # The code index's files. Not Cloud Storage itself but a small server with the same API; no
+  # port is published, so only the worker reaches it.
+  store:
+    <<: *service
+    image: fsouza/fake-gcs-server:1.56.1
+    command: ["-scheme", "http", "-port", "4443", "-public-host", "store:4443"]
+    volumes: ["store:/storage"]
+
+  store-init:
+    image: curlimages/curl:8.11.1
+    command:
+      - sh
+      - -c
+      - >-
+        code=$$(curl -s -o /dev/null -w '%{http_code}' --retry 10 --retry-connrefused
+        -X POST http://store:4443/storage/v1/b -H 'Content-Type: application/json'
+        -d '{"name":"${IQ_INDEX_BUCKET:-iq-index}"}') && echo "bucket: $$code" &&
+        { [ "$$code" = 200 ] || [ "$$code" = 409 ]; }
+    depends_on:
+      store: { condition: service_started }
+
+  # Runs the code the models write: no secret, no volume, no way out to a network, and only
+  # the worker can call it.
+  sandbox:
+    <<: *service
+    build: { context: ./sandbox }
+    image: inceptiq-sandbox
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=64m"]
+    user: "10001:10001"
+    cap_drop: [ALL]
+    pids_limit: 64
+    cpus: 1
+    mem_limit: 512m
+    networks: [sandbox]
+    stop_signal: SIGKILL  # it ignores SIGTERM, so a run can't stop it
+
+networks:
+  default:
+    ipam:
+      # Outside the ranges cloud providers and Docker hand out, so it can't hide the server's own
+      # network. Change it if yours uses this one.
+      config: [{ subnet: "${IQ_DOCKER_SUBNET:-192.168.213.0/24}" }]
+  sandbox: { internal: true }
+
+volumes:
+  postgres-data:
+  index-cache:
+  store:
+  caddy-data:
+  caddy-config:

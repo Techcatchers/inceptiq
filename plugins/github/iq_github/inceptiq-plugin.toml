@@ -1,0 +1,30 @@
+# The GitHub plugin (PRD 04 §3, ADR 0003 §4): a public GitHub App, installed on the repos
+# each customer chooses, read with the connecting user's own token. Read-only: the app has
+# Contents and Metadata read only, and a user token can't exceed the app.
+id = "github"
+name = "GitHub"
+version = "0.1.0.dev1"
+publisher = "INCEPTIQ"
+description = "The repositories a GitHub user can read through the app: their metadata now, their code through core's checkout."
+icon = "github.svg"
+homepage = "https://docs.github.com/en/apps"
+category = "code"
+capabilities = ["export_config"]
+auth = "oauth2"
+freshness = "per_cr"
+data_classes = ["pii"]
+min_core_version = "0.1.0"
+
+[scopes]
+required = ["contents:read", "metadata:read"]
+
+[config_schema]
+type = "object"
+
+[config_schema.properties.app_slug]
+type = "string"
+description = "The app's slug, from its public URL (IQ_PLUGIN_GITHUB_APP_SLUG)."
+
+[config_schema.properties.client_id]
+type = "string"
+description = "The app's client ID (IQ_PLUGIN_GITHUB_CLIENT_ID)."

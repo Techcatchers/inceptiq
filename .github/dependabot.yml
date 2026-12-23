@@ -1,0 +1,35 @@
+# One pull request a week per group, a week after a release in case it's pulled. Majors come one
+# at a time, and security updates on their own, as they appear. The prefixes keep Dependabot's
+# commits conventional (PRD 15 §10).
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: build, include: scope }
+    groups: { python: { update-types: [minor, patch] } }
+  - package-ecosystem: npm
+    directory: /web
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: build, include: scope }
+    groups: { web: { update-types: [minor, patch] } }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: ci, include: scope }
+    groups: { actions: { patterns: ["*"] } }
+  - package-ecosystem: docker
+    directories: [/docker, /web, /sandbox]
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: build, include: scope }
+    groups: { images: { update-types: [minor, patch] } }
+  - package-ecosystem: terraform
+    directory: /infra/terraform/gcp
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: build, include: scope }
+    groups: { terraform: { update-types: [minor, patch] } }

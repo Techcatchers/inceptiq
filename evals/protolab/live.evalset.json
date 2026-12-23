@@ -1,0 +1,1252 @@
+{
+  "eval_set_id": "protolab_live",
+  "cases": [
+    {
+      "id": "live-premise-planning-total",
+      "request": "Include Deferred Fees and Held Reserves in the Total Obligations line, which currently leaves them out, so the ledger reconciles from the 2027 plan year.",
+      "card": {
+        "understood": "Total Obligations leaves out Deferred Fees and Held Reserves today. From the 2027 plan year, add both to the total, deduct Escrow Offsets and include the Partner Share; closed periods stay as reported.",
+        "slots": [
+          {
+            "slot": "change.from",
+            "value": "Total Obligations is Member Payables plus Service Credits plus Accrued Rebates; Deferred Fees and Held Reserves are left out"
+          },
+          {
+            "slot": "change.to",
+            "value": "Total Obligations is Member Payables plus Service Credits, Held Reserves, Deferred Fees, Accrued Rebates and the Partner Share, less Escrow Offsets"
+          },
+          {
+            "slot": "applies_to",
+            "value": "Every branch in the Trust Ledger model"
+          },
+          {
+            "slot": "requested_by",
+            "value": "Ledger Controller"
+          },
+          {
+            "slot": "why",
+            "value": "Total Obligations doesn't reconcile with the trust's funded assets at period end"
+          },
+          {
+            "slot": "effective_from",
+            "value": "The 2027 plan year"
+          },
+          {
+            "slot": "in_flight",
+            "value": "Closed periods stay as reported"
+          },
+          {
+            "slot": "constraints",
+            "value": "No change to the Payables Detail module"
+          },
+          {
+            "slot": "examples",
+            "value": null
+          },
+          {
+            "slot": "exceptions",
+            "value": "A branch with an overdrawn reserve keeps its negative Held Reserves"
+          },
+          {
+            "slot": "success_measure",
+            "value": "The reconciliation reads nothing left over for every branch from the 2027 plan year"
+          },
+          {
+            "slot": "out_of_scope",
+            "value": "The cash forecast"
+          }
+        ],
+        "decisions": [
+          {
+            "key": "rules.obligations.escrow_offsets",
+            "value": "Yes, deduct them from the total"
+          },
+          {
+            "key": "rules.obligations.accrued_rebates",
+            "value": "Keep them inside Total Obligations"
+          },
+          {
+            "key": "rules.obligations.partner_share",
+            "value": "Yes, include it in the total"
+          },
+          {
+            "key": "effective_from",
+            "value": "From the 2027 plan year, starting 2027-01-01"
+          },
+          {
+            "key": "in_flight",
+            "value": "Leave closed periods as reported"
+          }
+        ],
+        "questions": []
+      },
+      "decisions": [
+        {
+          "label": "D1",
+          "key": "rules.obligations.escrow_offsets",
+          "question": "Are Escrow Offsets deducted from Total Obligations?",
+          "value": "Yes, deduct them from the total",
+          "options": {
+            "deduct": "Yes, deduct them from the total",
+            "exclude": "No, leave them out of the total"
+          }
+        },
+        {
+          "label": "D2",
+          "key": "rules.obligations.accrued_rebates",
+          "question": "Where do Accrued Rebates go?",
+          "value": "Keep them inside Total Obligations",
+          "options": {
+            "in_total": "Keep them inside Total Obligations",
+            "own_line": "Report them on their own line, outside the total"
+          }
+        },
+        {
+          "label": "D3",
+          "key": "rules.obligations.partner_share",
+          "question": "Is the Partner Share part of Total Obligations?",
+          "value": "Yes, include it in the total",
+          "options": {
+            "include": "Yes, include it in the total",
+            "exclude": "No, leave it out"
+          }
+        },
+        {
+          "label": "D4",
+          "key": "effective_from",
+          "question": "From which period does the new total apply?",
+          "value": "From the 2027 plan year, starting 2027-01-01",
+          "options": {
+            "plan_year": "From the 2027 plan year, starting 2027-01-01",
+            "open": "From the current open period"
+          }
+        },
+        {
+          "label": "D5",
+          "key": "in_flight",
+          "question": "What happens to periods already closed?",
+          "value": "Leave closed periods as reported",
+          "options": {
+            "leave": "Leave closed periods as reported",
+            "restate": "Restate closed periods with the new total"
+          }
+        }
+      ],
+      "systems": [
+        {
+          "id": "plan:ws/trust-ledger",
+          "kind": "planning",
+          "label": "Trust Ledger",
+          "commit": "rev-412",
+          "pieces": [
+            {
+              "ref": "ws/trust-ledger:Obligations Summary.Total Obligations",
+              "path": "Obligations Summary / Total Obligations",
+              "start_line": 1,
+              "lines": [
+                "Member Payables + Service Credits + Held Reserves + Deferred Fees + Accrued Rebates"
+              ],
+              "module": "Obligations Summary",
+              "name": "Total Obligations",
+              "format": "number",
+              "applies_to": [
+                "Branches"
+              ],
+              "model": "ws/trust-ledger"
+            },
+            {
+              "ref": "ws/trust-ledger:Obligations Summary.Member Payables",
+              "path": "Obligations Summary / Member Payables",
+              "start_line": 1,
+              "lines": [
+                "Payables Detail.Member Payables[SUM: Payables Detail.Branch]"
+              ],
+              "module": "Obligations Summary",
+              "name": "Member Payables",
+              "format": "number",
+              "applies_to": [
+                "Branches"
+              ],
+              "model": "ws/trust-ledger"
+            },
+            {
+              "ref": "ws/trust-ledger:Obligations Summary.Service Credits",
+              "path": "Obligations Summary / Service Credits",
+              "start_line": 1,
+              "lines": [
+                "Payables Detail.Service Credits[SUM: Payables Detail.Branch]"
+              ],
+              "module": "Obligations Summary",
+              "name": "Service Credits",
+              "format": "number",
+              "applies_to": [
+                "Branches"
+              ],
+              "model": "ws/trust-ledger"
+            },
+            {
+              "ref": "ws/trust-ledger:Obligations Summary.Held Reserves",
+              "path": "Obligations Summary / Held Reserves",
+              "start_line": 1,
+              "lines": [
+                "Payables Detail.Held Reserves[SUM: Payables Detail.Branch]"
+              ],
+              "module": "Obligations Summary",
+              "name": "Held Reserves",
+              "format": "number",
+              "applies_to": [
+                "Branches"
+              ],
+              "model": "ws/trust-ledger"
+            },
+            {
+              "ref": "ws/trust-ledger:Obligations Summary.Deferred Fees",
+              "path": "Obligations Summary / Deferred Fees",
+              "start_line": 1,
+              "lines": [
+                "Payables Detail.Deferred Fees[SUM: Payables Detail.Branch]"
+              ],
+              "module": "Obligations Summary",
+              "name": "Deferred Fees",
+              "format": "number",
+              "applies_to": [
+                "Branches"
+              ],
+              "model": "ws/trust-ledger"
+            },
+            {
+              "ref": "ws/trust-ledger:Obligations Summary.Accrued Rebates",
+              "path": "Obligations Summary / Accrued Rebates",
+              "start_line": 1,
+              "lines": [
+                "Payables Detail.Accrued Rebates[SUM: Payables Detail.Branch]"
+              ],
+              "module": "Obligations Summary",
+              "name": "Accrued Rebates",
+              "format": "number",
+              "applies_to": [
+                "Branches"
+              ],
+              "model": "ws/trust-ledger"
+            },
+            {
+              "ref": "ws/trust-ledger:Obligations Summary.Escrow Offsets",
+              "path": "Obligations Summary / Escrow Offsets",
+              "start_line": 1,
+              "lines": [
+                "Payables Detail.Escrow Offsets[SUM: Payables Detail.Branch]"
+              ],
+              "module": "Obligations Summary",
+              "name": "Escrow Offsets",
+              "format": "number",
+              "applies_to": [
+                "Branches"
+              ],
+              "model": "ws/trust-ledger"
+            },
+            {
+              "ref": "ws/trust-ledger:Obligations Summary.Partner Share",
+              "path": "Obligations Summary / Partner Share",
+              "start_line": 1,
+              "lines": [
+                "Payables Detail.Partner Share[SUM: Payables Detail.Branch]"
+              ],
+              "module": "Obligations Summary",
+              "name": "Partner Share",
+              "format": "number",
+              "applies_to": [
+                "Branches"
+              ],
+              "model": "ws/trust-ledger"
+            }
+          ]
+        }
+      ],
+      "kept": [
+        {
+          "id": "OB-HARBOUR-2026-12",
+          "period_start": "2026-12-01",
+          "period_closed": true,
+          "member_payables_cents": 3618400000,
+          "service_credits_cents": 905000000,
+          "held_reserves_cents": 241750000,
+          "deferred_fees_cents": 1567320000,
+          "accrued_rebates_cents": 72500000,
+          "escrow_offsets_cents": 31800000,
+          "partner_share_cents": 140650000
+        },
+        {
+          "id": "OB-HARBOUR-2027-01",
+          "period_start": "2027-01-01",
+          "period_closed": false,
+          "member_payables_cents": 3702915000,
+          "service_credits_cents": 905000000,
+          "held_reserves_cents": 249300000,
+          "deferred_fees_cents": 1611480000,
+          "accrued_rebates_cents": 0,
+          "escrow_offsets_cents": 31800000,
+          "partner_share_cents": 142275000
+        },
+        {
+          "id": "OB-UPLAND-2027-02",
+          "period_start": "2027-02-01",
+          "period_closed": false,
+          "member_payables_cents": 1036900000,
+          "service_credits_cents": 450000000,
+          "held_reserves_cents": -36150000,
+          "deferred_fees_cents": -160320000,
+          "accrued_rebates_cents": 26250000,
+          "escrow_offsets_cents": 0,
+          "partner_share_cents": 0
+        }
+      ],
+      "expect": {
+        "as_is": {
+          "output": "total_obligations_cents",
+          "values": {
+            "OB-HARBOUR-2026-12": 6404970000,
+            "OB-HARBOUR-2027-01": 6468695000,
+            "OB-UPLAND-2027-02": 1316680000
+          }
+        },
+        "systems": [
+          "plan:ws/trust-ledger"
+        ],
+        "drafts": {
+          "plan:ws/trust-ledger": "planning_formula"
+        }
+      }
+    },
+    {
+      "id": "live-routing-categorical",
+      "request": "Orders heavier than 30 kg should ship by freight instead of express, and an order going to an address the customer added recently should be held for manual review before it ships.",
+      "card": {
+        "understood": "Lower the freight weight from today's limit to 30 kg, and hold orders to a recently added address for manual review before they ship.",
+        "slots": [
+          {
+            "slot": "change.from",
+            "value": "Orders over the express weight limit ship by freight; expedited orders ship express; every other order ships standard"
+          },
+          {
+            "slot": "change.to",
+            "value": "Orders over 30 kg ship by freight; orders to an address added in the last 30 days go to manual review first"
+          },
+          {
+            "slot": "applies_to",
+            "value": "Domestic orders, once their payment clears"
+          },
+          {
+            "slot": "requested_by",
+            "value": "Head of Fulfilment Operations"
+          },
+          {
+            "slot": "why",
+            "value": "Express carriers refuse heavy parcels at the dock, and new-address fraud on large orders"
+          },
+          {
+            "slot": "effective_from",
+            "value": "Orders paid from 2027-02-01"
+          },
+          {
+            "slot": "in_flight",
+            "value": "Orders already routed keep their route"
+          },
+          {
+            "slot": "constraints",
+            "value": "Manual review uses the existing ops review queue"
+          },
+          {
+            "slot": "examples",
+            "value": "A 35 kg expedited order ships by freight; an order to an address added last week goes to review"
+          },
+          {
+            "slot": "exceptions",
+            "value": "International orders keep today's routing"
+          },
+          {
+            "slot": "success_measure",
+            "value": "No express parcel over 30 kg is refused at the dock"
+          },
+          {
+            "slot": "out_of_scope",
+            "value": "Carrier choice within a route"
+          }
+        ],
+        "decisions": [
+          {
+            "key": "rules.freight.weight_kg",
+            "value": "30 kg"
+          },
+          {
+            "key": "rules.freight.boundary",
+            "value": "No, only orders over 30 kg"
+          },
+          {
+            "key": "rules.review.expedited",
+            "value": "Yes, hold them too"
+          },
+          {
+            "key": "rules.review.address_days",
+            "value": "Added within the last 30 days"
+          },
+          {
+            "key": "rules.review.precedence",
+            "value": "Manual review first"
+          },
+          {
+            "key": "applies_to",
+            "value": "Domestic orders only"
+          },
+          {
+            "key": "effective_from",
+            "value": "Orders paid from 2027-02-01"
+          }
+        ],
+        "questions": []
+      },
+      "decisions": [
+        {
+          "label": "D1",
+          "key": "rules.freight.weight_kg",
+          "question": "From what weight does an order ship by freight?",
+          "value": "30 kg",
+          "options": {
+            "30": "30 kg",
+            "40": "40 kg"
+          },
+          "bound": 30
+        },
+        {
+          "label": "D2",
+          "key": "rules.freight.boundary",
+          "question": "Does an order of exactly 30 kg ship by freight?",
+          "value": "No, only orders over 30 kg",
+          "options": {
+            "over": "No, only orders over 30 kg",
+            "from": "Yes, 30 kg and over"
+          }
+        },
+        {
+          "label": "D3",
+          "key": "rules.review.expedited",
+          "question": "Are expedited orders to a new address held for review too?",
+          "value": "Yes, hold them too",
+          "options": {
+            "yes": "Yes, hold them too",
+            "no": "No, expedited orders skip review"
+          }
+        },
+        {
+          "label": "D4",
+          "key": "rules.review.address_days",
+          "question": "How recently added makes a shipping address new?",
+          "value": "Added within the last 30 days",
+          "options": {
+            "14": "Added within the last 14 days",
+            "30": "Added within the last 30 days"
+          },
+          "bound": 30
+        },
+        {
+          "label": "D5",
+          "key": "rules.review.precedence",
+          "question": "An order is over the freight weight and held for review: which comes first?",
+          "value": "Manual review first",
+          "options": {
+            "review": "Manual review first",
+            "freight": "Freight first, no review"
+          }
+        },
+        {
+          "label": "D6",
+          "key": "applies_to",
+          "question": "Which orders does this apply to?",
+          "value": "Domestic orders only",
+          "options": {
+            "domestic": "Domestic orders only",
+            "all": "Every order, international too"
+          }
+        },
+        {
+          "label": "D7",
+          "key": "effective_from",
+          "question": "From when?",
+          "value": "Orders paid from 2027-02-01",
+          "options": {
+            "date": "Orders paid from 2027-02-01",
+            "now": "As soon as it ships"
+          }
+        }
+      ],
+      "systems": [
+        {
+          "id": "code:acme/fulfil",
+          "kind": "code",
+          "label": "acme/fulfil",
+          "commit": "4f1c9e2a7b3d58e6c0a9f1b2d4e6a8c0b2d4f6a8",
+          "pieces": [
+            {
+              "ref": "acme/fulfil:fulfil/routing.py#choose_route",
+              "path": "fulfil/routing.py",
+              "start_line": 18,
+              "lines": [
+                "def choose_route(order):",
+                "    \"\"\"The route a paid order ships by: freight, express or standard.\"\"\"",
+                "    if order.weight_kg > EXPRESS_MAX_KG:",
+                "        return \"freight\"",
+                "    if order.expedited:",
+                "        return \"express\"",
+                "    return \"standard\""
+              ]
+            },
+            {
+              "ref": "acme/fulfil:fulfil/routing.py#route_order",
+              "path": "fulfil/routing.py",
+              "start_line": 30,
+              "lines": [
+                "def route_order(order_id):",
+                "    \"\"\"Route an order once its payment clears, and queue it for that route.\"\"\"",
+                "    order = Order.get(order_id)",
+                "    route = choose_route(order)",
+                "    queue_for(route).put(order.id)",
+                "    log_route(order.id, route, order.weight_kg)",
+                "    return route"
+              ]
+            },
+            {
+              "ref": "acme/fulfil:fulfil/orders.py#Order::address_age_days",
+              "path": "fulfil/orders.py",
+              "start_line": 61,
+              "lines": [
+                "    def address_age_days(self):",
+                "        \"\"\"Days since the customer added this order's shipping address.\"\"\"",
+                "        added = self.customer.address_added_on(self.shipping_address_id)",
+                "        return (self.paid_on - added).days"
+              ]
+            },
+            {
+              "ref": "acme/fulfil:fulfil/orders.py#Order::is_domestic",
+              "path": "fulfil/orders.py",
+              "start_line": 66,
+              "lines": [
+                "    def is_domestic(self):",
+                "        \"\"\"Whether the order ships inside the home country.\"\"\"",
+                "        return self.ship_country == HOME_COUNTRY"
+              ]
+            },
+            {
+              "ref": "acme/fulfil:fulfil/settings.py",
+              "path": "fulfil/settings.py",
+              "start_line": 1,
+              "lines": [
+                "EXPRESS_MAX_KG = 50",
+                "HOME_COUNTRY = \"US\"",
+                "REVIEW_QUEUE = \"ops-review\""
+              ]
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "systems": [
+          "code:acme/fulfil"
+        ],
+        "drafts": {
+          "code:acme/fulfil": "code"
+        },
+        "no_database": true
+      }
+    },
+    {
+      "id": "live-zone-ordering",
+      "request": "Buyers should see items stocked in their own delivery zone ahead of other items when they search the catalogue, so a buyer in Zone Kestrel finds Kestrel stock first. Only items restocked recently that match well should move up, and buyers should see why an item moved up.",
+      "card": {
+        "understood": "List items stocked in the buyer's own delivery zone ahead of other items in catalogue search when they were restocked recently and match well, and label the ones that moved up.",
+        "slots": [
+          {
+            "slot": "change.from",
+            "value": "Featured items first, then every other item by match score"
+          },
+          {
+            "slot": "change.to",
+            "value": "Featured items first, then recently restocked, well-matched items stocked in the buyer's zone with an In your zone label, then the rest by match score"
+          },
+          {
+            "slot": "applies_to",
+            "value": "Catalogue search on the web and in the trade app"
+          },
+          {
+            "slot": "requested_by",
+            "value": "Head of Trade Sales"
+          },
+          {
+            "slot": "why",
+            "value": "Buyers order from far depots and wait for stock a near depot holds"
+          },
+          {
+            "slot": "effective_from",
+            "value": "Searches from 2027-03-01"
+          },
+          {
+            "slot": "in_flight",
+            "value": null
+          },
+          {
+            "slot": "constraints",
+            "value": "Featured items keep leading, as signed before"
+          },
+          {
+            "slot": "examples",
+            "value": "A Zone Kestrel buyer searching for hinge pins sees Kestrel stock first"
+          },
+          {
+            "slot": "exceptions",
+            "value": "A buyer with no zone and no postcode default sees today's order"
+          },
+          {
+            "slot": "success_measure",
+            "value": "More orders shipped from the buyer's own zone"
+          },
+          {
+            "slot": "out_of_scope",
+            "value": "The trade app's home page"
+          }
+        ],
+        "decisions": [
+          {
+            "key": "rules.zone.source",
+            "value": "The zone on their account, else their postcode area's default zone"
+          },
+          {
+            "key": "rules.zone.label_featured",
+            "value": "Yes, label it too"
+          },
+          {
+            "key": "rules.zone.max_restock_hours",
+            "value": "Restocked within the last 48 hours"
+          },
+          {
+            "key": "rules.zone.min_match",
+            "value": "A match score of at least 0.6"
+          },
+          {
+            "key": "rules.zone.label",
+            "value": "An In your zone label"
+          },
+          {
+            "key": "applies_to",
+            "value": "Catalogue searches only"
+          },
+          {
+            "key": "effective_from",
+            "value": "Searches from 2027-03-01"
+          }
+        ],
+        "questions": []
+      },
+      "decisions": [
+        {
+          "label": "D1",
+          "key": "rules.zone.source",
+          "question": "Which delivery zone is the buyer's?",
+          "value": "The zone on their account, else their postcode area's default zone",
+          "options": {
+            "account": "The zone on their account",
+            "account_then_postcode": "The zone on their account, else their postcode area's default zone"
+          }
+        },
+        {
+          "label": "D2",
+          "key": "rules.zone.label_featured",
+          "question": "Does a featured item stocked in the buyer's zone carry the label too?",
+          "value": "Yes, label it too",
+          "options": {
+            "yes": "Yes, label it too",
+            "no": "No, featured items carry no label"
+          },
+          "bound": true
+        },
+        {
+          "label": "D3",
+          "key": "rules.zone.max_restock_hours",
+          "question": "How recently restocked must an in-zone item be to move up?",
+          "value": "Restocked within the last 48 hours",
+          "options": {
+            "24": "Restocked within the last 24 hours",
+            "48": "Restocked within the last 48 hours"
+          },
+          "bound": 48
+        },
+        {
+          "label": "D4",
+          "key": "rules.zone.min_match",
+          "question": "How close a match must an in-zone item be to move up?",
+          "value": "A match score of at least 0.6",
+          "options": {
+            "any": "Any match",
+            "0.6": "A match score of at least 0.6"
+          },
+          "bound": 0.6
+        },
+        {
+          "label": "D5",
+          "key": "rules.zone.label",
+          "question": "What do buyers see on an item that moved up?",
+          "value": "An In your zone label",
+          "options": {
+            "in_zone": "An In your zone label",
+            "none": "No label"
+          }
+        },
+        {
+          "label": "D6",
+          "key": "applies_to",
+          "question": "Which searches does this apply to?",
+          "value": "Catalogue searches only",
+          "options": {
+            "catalogue": "Catalogue searches only",
+            "all": "Every search, spares lists included"
+          }
+        },
+        {
+          "label": "D7",
+          "key": "effective_from",
+          "question": "From when?",
+          "value": "Searches from 2027-03-01",
+          "options": {
+            "date": "Searches from 2027-03-01",
+            "now": "As soon as it ships"
+          }
+        }
+      ],
+      "systems": [
+        {
+          "id": "code:acme/partsbay",
+          "kind": "code",
+          "label": "acme/partsbay",
+          "commit": "a7c3e9f1b5d2084c6e8a0b2d4f6a8c1e3b5d7f90",
+          "pieces": [
+            {
+              "ref": "acme/partsbay:partsbay/search.py#item_band",
+              "path": "partsbay/search.py",
+              "start_line": 31,
+              "lines": [
+                "def item_band(item):",
+                "    \"\"\"The band an item is listed in: featured items lead, the rest by match.\"\"\"",
+                "    if item.is_featured:",
+                "        return \"featured\"",
+                "    return \"general\""
+              ]
+            },
+            {
+              "ref": "acme/partsbay:partsbay/search.py#list_results",
+              "path": "partsbay/search.py",
+              "start_line": 38,
+              "lines": [
+                "def list_results(results, buyer):",
+                "    \"\"\"Order a buyer's catalogue search: by band, then the closest match first.\"\"\"",
+                "    for item in results:",
+                "        item.band = item_band(item)",
+                "    ordered = sorted(results, key=lambda i: (BAND_ORDER[i.band], -i.match_score))",
+                "    return ordered[:RESULTS_PER_PAGE]"
+              ]
+            },
+            {
+              "ref": "acme/partsbay:partsbay/buyers.py#Buyer::zone",
+              "path": "partsbay/buyers.py",
+              "start_line": 22,
+              "lines": [
+                "    @property",
+                "    def zone(self):",
+                "        \"\"\"The delivery zone on the buyer's account, or None if they set none.\"\"\"",
+                "        return self.account.zone or None"
+              ]
+            },
+            {
+              "ref": "acme/partsbay:partsbay/depots.py#default_zone",
+              "path": "partsbay/depots.py",
+              "start_line": 9,
+              "lines": [
+                "def default_zone(postcode_area):",
+                "    \"\"\"A postcode area's default delivery zone, or None when it has none.\"\"\"",
+                "    return DEFAULT_ZONES.get(postcode_area)"
+              ]
+            },
+            {
+              "ref": "acme/partsbay:partsbay/settings.py",
+              "path": "partsbay/settings.py",
+              "start_line": 1,
+              "lines": [
+                "RESULTS_PER_PAGE = 20",
+                "BAND_ORDER = {\"featured\": 0, \"general\": 1}"
+              ]
+            }
+          ]
+        }
+      ],
+      "signed": [
+        {
+          "cr": "CR-0931",
+          "version": 1,
+          "systems": [
+            "code:acme/partsbay"
+          ],
+          "frame": {
+            "record_schema": {
+              "entity": "item",
+              "fields": [
+                {
+                  "name": "is_featured",
+                  "type": "bool"
+                },
+                {
+                  "name": "match_score",
+                  "type": "decimal"
+                }
+              ]
+            },
+            "outputs": [
+              {
+                "name": "band",
+                "type": "enum",
+                "values": [
+                  "featured",
+                  "general"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "featured_first",
+                "value": true,
+                "source": {
+                  "decision": "D1"
+                }
+              }
+            ],
+            "records": [
+              {
+                "id": "IT-1",
+                "is_featured": true,
+                "match_score": "0.91"
+              },
+              {
+                "id": "IT-2",
+                "is_featured": false,
+                "match_score": "0.72"
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "S1",
+                "kind": "normal",
+                "title": "A featured item",
+                "record_id": "IT-1",
+                "exercises": []
+              },
+              {
+                "id": "S2",
+                "kind": "normal",
+                "title": "An item that isn't featured",
+                "record_id": "IT-2",
+                "exercises": []
+              }
+            ],
+            "statement": "Featured items lead a buyer's catalogue search, and the rest follow by match.",
+            "cites": [
+              "acme/partsbay:partsbay/search.py#item_band"
+            ]
+          },
+          "outcomes": [
+            {
+              "scenario": "S1",
+              "outputs": {
+                "band": "featured"
+              }
+            },
+            {
+              "scenario": "S2",
+              "outputs": {
+                "band": "general"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "systems": [
+          "code:acme/partsbay"
+        ],
+        "drafts": {
+          "code:acme/partsbay": "code"
+        },
+        "no_database": true
+      }
+    },
+    {
+      "id": "live-branch-currency",
+      "request": "The daily float report should show each branch's float movement in that branch's own currency. Today every line is labelled in the head office currency, even for branches that keep their ledger in another one.",
+      "card": {
+        "understood": "Label each branch's float movement in the branch's own currency.",
+        "slots": [
+          {
+            "slot": "change.from",
+            "value": "Every line is labelled in the head office currency"
+          },
+          {
+            "slot": "change.to",
+            "value": "Each line is labelled in its branch's own ledger currency"
+          },
+          {
+            "slot": "applies_to",
+            "value": "Every branch, at home and abroad"
+          },
+          {
+            "slot": "requested_by",
+            "value": "Treasury operations"
+          },
+          {
+            "slot": "why",
+            "value": "Branches abroad read their movement in the wrong currency"
+          },
+          {
+            "slot": "effective_from",
+            "value": "From the next daily report"
+          },
+          {
+            "slot": "in_flight",
+            "value": "Reports already sent stay as they are"
+          },
+          {
+            "slot": "constraints",
+            "value": "The amounts themselves don't change, only how each line is labelled"
+          },
+          {
+            "slot": "examples",
+            "value": "A branch that keeps its ledger in euros shows its movement in euros"
+          },
+          {
+            "slot": "exceptions",
+            "value": "A branch with no ledger currency set keeps the head office currency"
+          },
+          {
+            "slot": "success_measure",
+            "value": "Every line shows the currency its branch keeps its ledger in"
+          },
+          {
+            "slot": "out_of_scope",
+            "value": "Converting movements between currencies"
+          }
+        ],
+        "decisions": [
+          {
+            "key": "rules.float.label_currency",
+            "value": "The currency the branch keeps its ledger in"
+          },
+          {
+            "key": "rules.float.no_ledger_currency",
+            "value": "In the head office currency, as today"
+          },
+          {
+            "key": "rules.float.still_branches",
+            "value": "Yes, list it with no movement"
+          },
+          {
+            "key": "applies_to",
+            "value": "Every branch, at home and abroad"
+          },
+          {
+            "key": "effective_from",
+            "value": "From the next daily report"
+          }
+        ],
+        "questions": []
+      },
+      "decisions": [
+        {
+          "label": "D1",
+          "key": "rules.float.label_currency",
+          "question": "Which currency labels a branch's line in the daily float report?",
+          "value": "The currency the branch keeps its ledger in",
+          "options": {
+            "ledger": "The currency the branch keeps its ledger in",
+            "head_office": "The head office currency"
+          }
+        },
+        {
+          "label": "D2",
+          "key": "rules.float.no_ledger_currency",
+          "question": "A branch with no ledger currency set: how is its line labelled?",
+          "value": "In the head office currency, as today",
+          "options": {
+            "head_office": "In the head office currency, as today",
+            "none": "With no currency"
+          }
+        },
+        {
+          "label": "D3",
+          "key": "rules.float.still_branches",
+          "question": "Is a branch whose float didn't move listed?",
+          "value": "Yes, list it with no movement",
+          "options": {
+            "yes": "Yes, list it with no movement",
+            "no": "No, leave it off the report"
+          }
+        },
+        {
+          "label": "D4",
+          "key": "applies_to",
+          "question": "Which branches does this apply to?",
+          "value": "Every branch, at home and abroad",
+          "options": {
+            "all": "Every branch, at home and abroad",
+            "abroad": "Only branches abroad"
+          }
+        },
+        {
+          "label": "D5",
+          "key": "effective_from",
+          "question": "From when?",
+          "value": "From the next daily report",
+          "options": {
+            "next": "From the next daily report",
+            "month": "From the start of next month"
+          }
+        }
+      ],
+      "systems": [
+        {
+          "id": "code:acme/treasury",
+          "kind": "code",
+          "label": "acme/treasury",
+          "commit": "c4f1e09",
+          "pieces": [
+            {
+              "ref": "acme/treasury:treasury/float_report.py#float_movement",
+              "path": "treasury/float_report.py",
+              "start_line": 9,
+              "lines": [
+                "def float_movement(branch):",
+                "    \"\"\"A branch's float movement for the day, in minor units of the branch's ledger currency.\"\"\"",
+                "    return branch.float_close_minor - branch.float_open_minor"
+              ]
+            },
+            {
+              "ref": "acme/treasury:treasury/float_report.py#report_line",
+              "path": "treasury/float_report.py",
+              "start_line": 14,
+              "lines": [
+                "def report_line(branch):",
+                "    \"\"\"One line of the daily float report: the branch, its movement and the currency it is labelled in.\"\"\"",
+                "    return {",
+                "        \"branch\": branch.code,",
+                "        \"movement\": float_movement(branch),",
+                "        \"currency\": HEAD_OFFICE_CURRENCY,",
+                "    }"
+              ]
+            },
+            {
+              "ref": "acme/treasury:treasury/settings.py#HEAD_OFFICE_CURRENCY",
+              "path": "treasury/settings.py",
+              "start_line": 3,
+              "lines": [
+                "HEAD_OFFICE_CURRENCY = \"GBP\""
+              ]
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "systems": [
+          "code:acme/treasury"
+        ],
+        "drafts": {
+          "code:acme/treasury": "code"
+        },
+        "no_database": true,
+        "per_record_currency": true
+      }
+    },
+    {
+      "id": "live-what-if-impact",
+      "request": "What if we set the Reorder Buffer in the Store Replenishment module to a fixed quantity? What would be impacted? Don't change the plan yet.",
+      "card": {
+        "understood": "See what a fixed Reorder Buffer would affect, without changing the plan.",
+        "slots": [
+          {
+            "slot": "change.from",
+            "value": "The Reorder Buffer is calculated from the weekly demand spread"
+          },
+          {
+            "slot": "change.to",
+            "value": "A candidate Reorder Buffer is entered directly, to see what it would affect"
+          },
+          {
+            "slot": "applies_to",
+            "value": "Every store"
+          },
+          {
+            "slot": "requested_by",
+            "value": "Store operations"
+          },
+          {
+            "slot": "why",
+            "value": "To see what a larger buffer would affect before deciding"
+          },
+          {
+            "slot": "effective_from",
+            "value": "Today's plan"
+          },
+          {
+            "slot": "in_flight",
+            "value": "Nothing already ordered changes"
+          },
+          {
+            "slot": "constraints",
+            "value": "Nothing in the plan is changed yet"
+          },
+          {
+            "slot": "examples",
+            "value": "A store whose buffer goes from the calculated quantity to 40 units"
+          },
+          {
+            "slot": "exceptions",
+            "value": "None stated"
+          },
+          {
+            "slot": "success_measure",
+            "value": "The affected order quantities are listed"
+          },
+          {
+            "slot": "out_of_scope",
+            "value": "Changing the plan itself"
+          }
+        ],
+        "decisions": [
+          {
+            "key": "request.intent",
+            "value": "Only analyze what would be impacted; don't change anything yet."
+          },
+          {
+            "key": "rules.buffer.candidate_units",
+            "value": "40 units"
+          },
+          {
+            "key": "rules.buffer.method",
+            "value": "Enter the candidate quantity directly in place of the calculation"
+          },
+          {
+            "key": "applies_to",
+            "value": "Every store"
+          },
+          {
+            "key": "effective_from",
+            "value": "Today's plan"
+          }
+        ],
+        "questions": []
+      },
+      "decisions": [
+        {
+          "label": "D1",
+          "key": "request.intent",
+          "question": "Do you want only an assessment of what a change to the Reorder Buffer would affect, or do you want the change made?",
+          "value": "Only analyze what would be impacted; don't change anything yet.",
+          "options": {
+            "assess": "Only analyze what would be impacted; don't change anything yet.",
+            "change": "Make the change"
+          }
+        },
+        {
+          "label": "D2",
+          "key": "rules.buffer.candidate_units",
+          "question": "Which Reorder Buffer should the what-if try?",
+          "value": "40 units",
+          "options": {
+            "40": "40 units",
+            "60": "60 units"
+          },
+          "bound": 40
+        },
+        {
+          "label": "D3",
+          "key": "rules.buffer.method",
+          "question": "How should the what-if set the Reorder Buffer?",
+          "value": "Enter the candidate quantity directly in place of the calculation",
+          "options": {
+            "direct": "Enter the candidate quantity directly in place of the calculation",
+            "scale": "Scale the calculated buffer"
+          }
+        },
+        {
+          "label": "D4",
+          "key": "applies_to",
+          "question": "Which stores does the what-if cover?",
+          "value": "Every store",
+          "options": {
+            "all": "Every store",
+            "pilot": "Only the pilot stores"
+          }
+        },
+        {
+          "label": "D5",
+          "key": "effective_from",
+          "question": "From when?",
+          "value": "Today's plan",
+          "options": {
+            "today": "Today's plan",
+            "next": "Next week's plan"
+          }
+        }
+      ],
+      "systems": [
+        {
+          "id": "plan:ws/store-replenish",
+          "kind": "planning",
+          "label": "Store Replenishment Plan",
+          "commit": "rev-207",
+          "pieces": [
+            {
+              "ref": "ws/store-replenish:Store Replenishment.Reorder Buffer",
+              "path": "Store Replenishment / Reorder Buffer",
+              "start_line": 1,
+              "lines": [
+                "ROUND(Buffer Factor * Weekly Demand Spread, 0, UP)"
+              ],
+              "module": "Store Replenishment",
+              "name": "Reorder Buffer",
+              "format": "number",
+              "applies_to": [
+                "Stores"
+              ],
+              "model": "ws/store-replenish"
+            },
+            {
+              "ref": "ws/store-replenish:Store Replenishment.Order Quantity",
+              "path": "Store Replenishment / Order Quantity",
+              "start_line": 1,
+              "lines": [
+                "MAX(Forecast Demand + Reorder Buffer - On Hand, 0)"
+              ],
+              "module": "Store Replenishment",
+              "name": "Order Quantity",
+              "format": "number",
+              "applies_to": [
+                "Stores"
+              ],
+              "model": "ws/store-replenish"
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "systems": [],
+        "drafts": {
+          "plan:ws/store-replenish": null
+        },
+        "no_database": true,
+        "no_change": true
+      }
+    }
+  ]
+}

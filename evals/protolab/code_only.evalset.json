@@ -1,0 +1,59 @@
+{
+  "eval_set_id": "protolab_code_only",
+  "cases": [
+    {
+      "id": "code-only-lyrics-ranking",
+      "request": "Listeners should find lyrics in their own language first: when someone searches, show the songs sung in the main language of the listener's country ahead of the others.",
+      "card": {
+        "intent": "Rank lyrics search results by the listener's language"
+      },
+      "systems": [
+        {
+          "id": "code:acme/lyrics",
+          "kind": "code",
+          "label": "acme/lyrics",
+          "commit": "5be1f0c27a9d4e83b6c0f2a1d7e9c3b4a8f6e201",
+          "pieces": [
+            {
+              "ref": "acme/lyrics:lyrics/lyrics.py#SongLyrics::handle_search",
+              "path": "lyrics/lyrics.py",
+              "start_line": 24,
+              "lines": [
+                "    def handle_search(self, results):",
+                "        \"\"\"Rank a search's lyrics results, the closest match first.\"\"\"",
+                "        ranked = sorted(results, key=lambda r: r[\"match\"], reverse=True)",
+                "        return [r[\"result_url\"] for r in ranked][:RESULTS_PER_PAGE]"
+              ]
+            },
+            {
+              "ref": "acme/lyrics:lyrics/lyrics.py#SongLyrics::get_lyrics",
+              "path": "lyrics/lyrics.py",
+              "start_line": 10,
+              "lines": [
+                "    def get_lyrics(self, song_name):",
+                "        \"\"\"Find a song's lyrics on the web.\"\"\"",
+                "        results = self.search(song_name)",
+                "        return self.handle_search(results)"
+              ]
+            },
+            {
+              "ref": "acme/lyrics:lyrics/settings.py",
+              "path": "lyrics/settings.py",
+              "start_line": 1,
+              "lines": [
+                "API_KEY = None",
+                "RESULTS_PER_PAGE = 10"
+              ]
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "systems": [
+          "code:acme/lyrics"
+        ],
+        "no_database": true
+      }
+    }
+  ]
+}

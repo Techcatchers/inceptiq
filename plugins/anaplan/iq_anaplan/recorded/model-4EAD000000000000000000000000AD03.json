@@ -1,0 +1,389 @@
+{
+ "model": {
+  "id": "4EAD000000000000000000000000AD03",
+  "name": "IQ Headcount",
+  "activeState": "UNLOCKED",
+  "currentWorkspaceId": "8A80DA9C7D5E4F0A9B1C2D3E4F5A1000",
+  "currentWorkspaceName": "Kestrel Planning",
+  "modelUrl": "https://us1a.app.anaplan.com/core/model?modelId=4EAD000000000000000000000000AD03",
+  "categoryValues": [],
+  "lastSavedSerialNumber": 2000300,
+  "memoryUsage": 3145728,
+  "lastModified": "2026-11-05T16:45:00.000+0000"
+ },
+ "modules": [
+  {
+   "id": "102300000001",
+   "name": "SYS Roles"
+  },
+  {
+   "id": "102300000002",
+   "name": "DAT Headcount"
+  },
+  {
+   "id": "102300000003",
+   "name": "CALC Headcount"
+  }
+ ],
+ "lineItems": [
+  {
+   "moduleId": "102300000001",
+   "moduleName": "SYS Roles",
+   "id": "203001000001",
+   "name": "Avg Salary",
+   "formula": "",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101300000002",
+     "name": "Roles"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "203003000007",
+     "name": "CALC Headcount.Salary Cost"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Not Applicable",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102300000001",
+   "moduleName": "SYS Roles",
+   "id": "203001000002",
+   "name": "Variable Pay %",
+   "formula": "",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101300000002",
+     "name": "Roles"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "203003000008",
+     "name": "CALC Headcount.Variable Pay"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Not Applicable",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102300000002",
+   "moduleName": "DAT Headcount",
+   "id": "203002000003",
+   "name": "Opening HC",
+   "formula": "",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101300000001",
+     "name": "Departments"
+    },
+    {
+     "id": "101300000002",
+     "name": "Roles"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "203003000006",
+     "name": "CALC Headcount.Closing HC"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102300000002",
+   "moduleName": "DAT Headcount",
+   "id": "203002000004",
+   "name": "Hires",
+   "formula": "",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101300000001",
+     "name": "Departments"
+    },
+    {
+     "id": "101300000002",
+     "name": "Roles"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "203003000006",
+     "name": "CALC Headcount.Closing HC"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102300000002",
+   "moduleName": "DAT Headcount",
+   "id": "203002000005",
+   "name": "Leavers",
+   "formula": "",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101300000001",
+     "name": "Departments"
+    },
+    {
+     "id": "101300000002",
+     "name": "Roles"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "203003000006",
+     "name": "CALC Headcount.Closing HC"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102300000003",
+   "moduleName": "CALC Headcount",
+   "id": "203003000006",
+   "name": "Closing HC",
+   "formula": "DAT Headcount.Opening HC + DAT Headcount.Hires - DAT Headcount.Leavers",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101300000001",
+     "name": "Departments"
+    },
+    {
+     "id": "101300000002",
+     "name": "Roles"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "203003000007",
+     "name": "CALC Headcount.Salary Cost"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102300000003",
+   "moduleName": "CALC Headcount",
+   "id": "203003000007",
+   "name": "Salary Cost",
+   "formula": "Closing HC * SYS Roles.Avg Salary",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101300000001",
+     "name": "Departments"
+    },
+    {
+     "id": "101300000002",
+     "name": "Roles"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "203003000008",
+     "name": "CALC Headcount.Variable Pay"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102300000003",
+   "moduleName": "CALC Headcount",
+   "id": "203003000008",
+   "name": "Variable Pay",
+   "formula": "Salary Cost * SYS Roles.'Variable Pay %'",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101300000001",
+     "name": "Departments"
+    },
+    {
+     "id": "101300000002",
+     "name": "Roles"
+    }
+   ],
+   "referencedBy": [],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  }
+ ],
+ "lists": [
+  {
+   "id": "101300000001",
+   "name": "Departments",
+   "properties": [],
+   "parent": {
+    "id": "",
+    "name": ""
+   },
+   "itemCount": 6,
+   "numberedList": false,
+   "hasSelectiveAccess": false,
+   "productionData": false,
+   "topLevelItem": "",
+   "managedBy": ""
+  },
+  {
+   "id": "101300000002",
+   "name": "Roles",
+   "properties": [],
+   "parent": {
+    "id": "",
+    "name": ""
+   },
+   "itemCount": 14,
+   "numberedList": false,
+   "hasSelectiveAccess": false,
+   "productionData": false,
+   "topLevelItem": "",
+   "managedBy": ""
+  }
+ ],
+ "actions": [],
+ "imports": [],
+ "exports": [],
+ "processes": [],
+ "versions": [
+  {
+   "id": "107300000001",
+   "name": "Actual",
+   "isCurrent": true,
+   "isActual": true,
+   "switchover": null,
+   "formula": null
+  }
+ ],
+ "calendar": {
+  "calendarType": "Calendar Months/Quarters/Years",
+  "fiscalYear": {
+   "year": "FY26",
+   "startDate": "2026-01-01",
+   "endDate": "2026-12-31"
+  },
+  "pastYearsCount": 0,
+  "currentPeriod": {
+   "periodText": "Nov 26",
+   "lastDay": "2026-11-30",
+   "calendarType": "Calendar Months/Quarters/Years"
+  }
+ }
+}

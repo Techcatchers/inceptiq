@@ -1,0 +1,308 @@
+# Root of the uv workspace. Tool config lives here so the CLI, pre-commit, CI and VS Code
+# (ruff extension + Pylance reading [tool.pyright]) all use the SAME settings.
+[project]
+name = "inceptiq"
+version = "0.1.0.dev1"  # product version, Python spelling (PRD 15 §10)
+requires-python = ">=3.14,<3.15"
+# Every member, so a plain `uv sync` (make setup, CI) installs the whole workspace.
+dependencies = [
+  "inceptiq-core",
+  "inceptiq-sdk",
+  "iq-github",
+  "iq-azure-devops",
+  "iq-jira",
+  "iq-anaplan",
+  "iq-database",
+  "inceptiq-evals",
+  "inceptiq-synthetic",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+inceptiq-core = { workspace = true }
+inceptiq-sdk = { workspace = true }
+iq-github = { workspace = true }
+iq-azure-devops = { workspace = true }
+iq-jira = { workspace = true }
+iq-anaplan = { workspace = true }
+iq-database = { workspace = true }
+inceptiq-evals = { workspace = true }
+inceptiq-synthetic = { workspace = true }
+
+[tool.uv.workspace]
+members = ["core", "core/integrations/sdk", "plugins/*", "evals", "synthetic"]
+
+[dependency-groups]
+# Exact pins for the gate tools (verified 7 Nov 2026); the rest are locked by uv.lock.
+dev = [
+  "ruff==0.17.4",
+  "pyright==1.1.414",
+  "pre-commit>=4.7",
+  "import-linter",
+  "pytest>=9.2",
+  "pytest-cov",
+  "hypothesis",
+  "asgi-lifespan",
+  "anyio",
+  "pytest-recording",
+  "time-machine",
+]
+
+[tool.fastapi]
+entrypoint = "core.api.main:app"
+
+# ---------------------------------------------------------------- ruff (lint + format + isort)
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+src = [".", "core/integrations/sdk"]
+extend-exclude = ["web", "docs", "**/node_modules", "**/migrations/versions"]
+
+[tool.ruff.lint]
+select = [
+  "E", "W", "F", "I", "N", "UP", "B", "C4", "C90", "SIM", "PL", "RUF",
+  "S", "ASYNC", "DTZ", "T20", "PT", "PTH", "BLE", "ERA", "TID", "PIE", "RET",
+]
+ignore = [
+  "E501",    # the formatter owns wrapping
+  "PLR2004", # magic-value comparisons: too noisy for domain constants
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-args = 6
+max-branches = 12
+max-statements = 50
+max-returns = 6
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "parents"
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "S105", "S106", "PLR0913"] # asserts, fake secrets, fixture-heavy helpers
+"scripts/**" = ["T20"]
+"evals/test_*.py" = ["S101"]                         # eval tests assert ADK's verdict (PRD 08 §3)
+"core/integrations/sdk/inceptiq_sdk/errors.py" = ["N818"]  # the error names are fixed by ADR 0001 §2
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+
+# ---------------------------------------------------------------- pyright (CI gate == Pylance in VS Code)
+[tool.pyright]
+pythonVersion = "3.14"
+include = ["core", "plugins", "evals", "synthetic", "scripts", "sandbox"]
+exclude = ["**/node_modules", "**/__pycache__", "**/.venv", "web", "**/migrations/versions"]
+typeCheckingMode = "standard"
+strict = ["core", "core/integrations/sdk"]
+venvPath = "."
+venv = ".venv"
+reportMissingTypeStubs = false
+reportUnnecessaryTypeIgnoreComment = "error"
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["core", "plugins", "evals"]
+# importlib: every plugin has a tests/test_contract.py, and the basenames would collide
+# (ADR 0001). It no longer puts the repo root on sys.path, so pythonpath does.
+addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib", "-m", "not integration and not contract and not live and not slow and not eval"]
+pythonpath = ["."]
+markers = [
+  "integration: needs PostgreSQL (docker compose / CI service)",
+  "contract: plugin contract tests against recorded fixtures",
+  "live: hits real test accounts; opt-in only",
+  "slow: long-running",
+  "eval: an ADK eval run with live models; `make eval` only (PRD 08)",
+]
+filterwarnings = [
+  "error",
+  # google-adk 2.14.0's own eval loop passes `plugins=` to its Runner; nothing of ours does.
+  "ignore:The `plugins` argument is deprecated:DeprecationWarning:google.adk.runners",
+  # saq 0.26.5 calls asyncio.iscoroutinefunction, deprecated on 3.14 (removal in 3.16).
+  "ignore:'asyncio.iscoroutinefunction' is deprecated:DeprecationWarning:saq",
+  # litellm 1.109.5's typed thinking blocks mark TypedDict items ReadOnly, which Pydantic warns it
+  # can't enforce: LiteLLM's own type hints, no behaviour of ours.
+  "ignore:Items? '.*' on TypedDict class '.*' (is|are) using the `ReadOnly` qualifier:UserWarning",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["core", "plugins"]
+omit = ["**/tests/**", "**/migrations/**"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+skip_covered = true
+
+# ---------------------------------------------------------------- import-linter (PRD 13 §5)
+# Verify on the Day-0 skeleton: `uv run lint-imports` must pass before feature work.
+[tool.importlinter]
+root_packages = [
+  "core", "inceptiq_sdk",
+  "iq_github", "iq_azure_devops", "iq_jira", "iq_anaplan", "iq_database",
+]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Plugins depend only on the SDK"
+type = "forbidden"
+source_modules = ["iq_github", "iq_azure_devops", "iq_jira", "iq_anaplan", "iq_database"]
+forbidden_modules = ["core"]
+
+[[tool.importlinter.contracts]]
+name = "Plugins make HTTP calls through the SDK"  # inceptiq_sdk.http (ADR 0002 §5)
+type = "forbidden"
+source_modules = ["iq_github", "iq_azure_devops", "iq_jira", "iq_anaplan", "iq_database"]
+forbidden_modules = ["httpx", "tenacity"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Plugins reach databases through the SDK"  # inceptiq_sdk.sql (ADR 0013 §1)
+type = "forbidden"
+source_modules = ["iq_github", "iq_azure_devops", "iq_jira", "iq_anaplan", "iq_database"]
+forbidden_modules = ["sqlalchemy", "psycopg", "pymysql"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "SQLAlchemy in the SDK only in inceptiq_sdk.sql"  # ADR 0013 §1
+type = "forbidden"
+source_modules = ["inceptiq_sdk"]
+forbidden_modules = ["sqlalchemy"]
+ignore_imports = ["inceptiq_sdk.sql -> sqlalchemy"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "SQLAlchemy, Alembic and psycopg only in core.db"  # ADR 0002 §1
+type = "forbidden"
+source_modules = ["core"]
+forbidden_modules = ["sqlalchemy", "alembic", "psycopg"]
+ignore_imports = ["core.db.** -> sqlalchemy", "core.db.** -> alembic"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "redis only in core.redis, saq only in core.queue"  # ADR 0004 §4
+type = "forbidden"
+source_modules = ["core"]
+forbidden_modules = ["redis", "saq"]
+ignore_imports = ["core.redis -> redis", "core.queue -> saq"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "The SDK stands alone"  # a plugin installs without core (ADR 0001)
+type = "forbidden"
+source_modules = ["inceptiq_sdk"]
+forbidden_modules = ["core", "iq_github", "iq_azure_devops", "iq_jira", "iq_anaplan", "iq_database"]
+
+[[tool.importlinter.contracts]]
+name = "Core does not import plugins"
+type = "forbidden"
+source_modules = ["core"]
+forbidden_modules = ["iq_github", "iq_azure_devops", "iq_jira", "iq_anaplan", "iq_database"]
+
+[[tool.importlinter.contracts]]
+name = "Domain code uses facades, never wrapped libraries"
+type = "forbidden"
+source_modules = [
+  "core.cr", "core.lifecycle", "core.engine", "core.risk", "core.knowledge", "core.integrations",
+  "core.agents.logiq", "core.agents.protolab", "core.agents.pactiq",
+  "core.workspace", "core.indexer", "core.codetext", "core.facts",  # ADR 0005 §6: none of the wrapped libraries below
+  "core.index_store",  # ADR 0018 §2: storage only through core.blobs
+]
+forbidden_modules = [
+  # "google" covers google.adk, google.genai and google.cloud; the contract below says
+  # which facade may import which.
+  "litellm", "google", "anthropic", "sqlalchemy", "alembic", "httpx", "tenacity",
+  "structlog", "opentelemetry", "cachetools", "fastapi",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "google only in core.agents.runtime (ADK) and core.blobs (storage)"  # ADR 0018 §1
+type = "forbidden"
+source_modules = ["core"]
+forbidden_modules = ["google"]
+ignore_imports = ["core.agents.runtime.** -> google", "core.agents.runtime -> google", "core.blobs -> google"]
+allow_indirect_imports = true  # core.cr reaches google through the two facades, as intended
+
+[[tool.importlinter.contracts]]
+name = "FastAPI only in core.api"
+type = "forbidden"
+source_modules = ["core.cr", "core.lifecycle", "core.engine", "core.risk", "core.knowledge", "core.agents", "core.db", "core.llm"]
+forbidden_modules = ["fastapi", "starlette"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+# ADR 0012 §8.3: core.cr.prototype (a package: its modules too), then core.cr.rederive and core.cr.guess as each
+# lands (import-linter refuses a module that doesn't exist yet). core.tests holds the facade's tests.
+name = "Only PROTOLAB's runs call the sandbox"
+type = "protected"
+protected_modules = ["core.sandbox"]
+allowed_importers = ["core.cr.prototype", "core.cr.rederive", "core.tests"]
+
+[[tool.importlinter.contracts]]
+# ADR 0012 §8.3: conformance reads row types only, so the CR loop's close can call it;
+# act 6's pure half (detection, structure, merging) too.
+name = "Conformance is pure"
+type = "forbidden"
+source_modules = ["core.cr.conformance", "core.cr.rederive_checks"]
+forbidden_modules = [
+  "core.cr.loop", "core.cr.contract", "core.cr.contract_view", "core.cr.views",
+  "core.db.repos", "core.sandbox", "core.llm", "core.queue",
+]
+
+[[tool.importlinter.contracts]]
+# ADR 0015 §3: coverage reads row types only, so the loop, the views and the jobs share it.
+name = "Coverage is pure"
+type = "forbidden"
+source_modules = ["core.cr.coverage"]
+forbidden_modules = [
+  "core.cr.loop", "core.cr.contract", "core.cr.contract_view", "core.cr.views",
+  "core.cr.bundle", "core.db.repos", "core.sandbox", "core.llm", "core.queue",
+]
+
+[[tool.importlinter.contracts]]
+# ADR 0012 §8.3: the change flow is derived from row types only, as conformance.
+name = "The flow is pure"
+type = "forbidden"
+source_modules = ["core.cr.flow", "core.cr.flow_path", "core.cr.flow_trace"]
+forbidden_modules = [
+  "core.cr.loop", "core.cr.contract", "core.cr.contract_view", "core.cr.views",
+  "core.db.repos", "core.sandbox", "core.llm", "core.queue",
+]
+
+[[tool.importlinter.contracts]]
+# ADR 0012 §8.3: the loop's close calls contract.finalize; approve lives in
+# core.cr.approval, which imports both, so the contract never imports the loop.
+name = "The contract doesn't import the loop"
+type = "forbidden"
+source_modules = ["core.cr.contract", "core.cr.contract_sign"]
+forbidden_modules = ["core.cr.loop"]
+
+[[tool.importlinter.contracts]]
+name = "Agents are independent of each other"
+type = "independence"
+modules = ["core.agents.logiq", "core.agents.protolab", "core.agents.pactiq"]
+
+[[tool.importlinter.contracts]]
+name = "Layers"
+type = "layers"
+layers = [
+  "core.api",
+  "core.cr",  # the CR loop sits above the agents and the three siblings (ADR 0004 §1)
+  "core.agents",
+  "core.lifecycle | core.risk | core.knowledge | core.integrations",
+  "core.engine",
+  # ADR 0005 §6: the code-index facades sit with core.db. The text index and the risk
+  # facts read the indexer's records (the facts also the git log), and a layer can't
+  # mix | and :, so they sit just above them.
+  "core.codetext | core.facts | core.index_store",  # ADR 0018 §2: index_store reuses workspace.repo_dir
+  "core.db | core.queue | core.workspace | core.indexer",
+  "core.redis | core.blobs",
+]

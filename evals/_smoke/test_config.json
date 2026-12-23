@@ -1,0 +1,7 @@
+{
+  "criteria": { "smoke_replied": 1.0 },
+  "custom_metrics": {
+    "smoke_replied": { "code_config": { "name": "evals._smoke.smoke.smoke_replied" } }
+  },
+  "user_simulator_config": { "max_allowed_invocations": 2 }
+}

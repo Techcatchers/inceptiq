@@ -1,0 +1,591 @@
+{
+  "_generated": "From synthetic/cr1042.py and core.engine.payout.compute; do not edit. See test/cr1042-engine.ts.",
+  "examples": [
+    {
+      "id": "EX-2",
+      "kind": "exception",
+      "title": "A credit posted after the payout",
+      "inputs": {
+        "deal": {
+          "id": "EX-2",
+          "rep_id": "R-031",
+          "booked_on": "2027-01-12",
+          "closed_on": "2027-02-18",
+          "amount_cents": 30000000,
+          "amended_on": null,
+          "amended_amount_cents": null,
+          "credits": [
+            {
+              "id": "CM-2291",
+              "amount_cents": 5000000,
+              "kind": "on_account",
+              "tagged_to_deal": true,
+              "posted_on": "2027-05-06"
+            }
+          ]
+        },
+        "policies": [
+          {
+            "version": "v1",
+            "effective_from": "2026-01-01",
+            "rate_bp": 600
+          },
+          {
+            "version": "v2",
+            "effective_from": "2027-01-01",
+            "rate_bp": 800
+          }
+        ],
+        "rep_quarter": {
+          "quota_cents": 50000000,
+          "attained_before_cents": 0
+        },
+        "paid_on": "2027-04-15"
+      },
+      "readings": [],
+      "exercises": ["finance.credits.reduce_basis", "finance.credits.on_account"],
+      "today": null,
+      "source": "synthetic/cr1042.py",
+      "computed_at": "2026-11-13T10:31:00Z"
+    }
+  ],
+  "runs": {
+    "EX-2": {
+      "behaviour": {
+        "policy_version": "v2",
+        "basis_cents": 30000000,
+        "rate_bp": 800,
+        "payout_cents": 2400000,
+        "steps": [
+          {
+            "name": "policy",
+            "cents": null,
+            "bp": 800,
+            "effect_cents": null,
+            "refs": ["v2"]
+          },
+          {
+            "name": "amount",
+            "cents": 30000000,
+            "bp": null,
+            "effect_cents": null,
+            "refs": ["EX-2"]
+          },
+          {
+            "name": "basis",
+            "cents": 30000000,
+            "bp": null,
+            "effect_cents": null,
+            "refs": []
+          },
+          {
+            "name": "commission",
+            "cents": 2400000,
+            "bp": 800,
+            "effect_cents": null,
+            "refs": []
+          },
+          {
+            "name": "threshold",
+            "cents": 0,
+            "bp": 15000,
+            "effect_cents": 0,
+            "refs": ["accelerator"]
+          },
+          {
+            "name": "flag",
+            "cents": 400000,
+            "bp": null,
+            "effect_cents": null,
+            "refs": ["credit_after_payout", "CM-2291"]
+          }
+        ],
+        "flags": ["credit_after_payout"],
+        "variance_cents": 400000
+      },
+      "asIs": {
+        "policy_version": "v2",
+        "basis_cents": 30000000,
+        "rate_bp": 800,
+        "payout_cents": 2400000,
+        "steps": [
+          {
+            "name": "policy",
+            "cents": null,
+            "bp": 800,
+            "effect_cents": null,
+            "refs": ["v2"]
+          },
+          {
+            "name": "amount",
+            "cents": 30000000,
+            "bp": null,
+            "effect_cents": null,
+            "refs": ["EX-2"]
+          },
+          {
+            "name": "basis",
+            "cents": 30000000,
+            "bp": null,
+            "effect_cents": null,
+            "refs": []
+          },
+          {
+            "name": "commission",
+            "cents": 2400000,
+            "bp": 800,
+            "effect_cents": null,
+            "refs": []
+          }
+        ],
+        "flags": [],
+        "variance_cents": 0
+      },
+      "threshold105": {
+        "policy_version": "v2",
+        "basis_cents": 30000000,
+        "rate_bp": 800,
+        "payout_cents": 2400000,
+        "steps": [
+          {
+            "name": "policy",
+            "cents": null,
+            "bp": 800,
+            "effect_cents": null,
+            "refs": ["v2"]
+          },
+          {
+            "name": "amount",
+            "cents": 30000000,
+            "bp": null,
+            "effect_cents": null,
+            "refs": ["EX-2"]
+          },
+          {
+            "name": "basis",
+            "cents": 30000000,
+            "bp": null,
+            "effect_cents": null,
+            "refs": []
+          },
+          {
+            "name": "commission",
+            "cents": 2400000,
+            "bp": 800,
+            "effect_cents": null,
+            "refs": []
+          },
+          {
+            "name": "threshold",
+            "cents": 0,
+            "bp": 15000,
+            "effect_cents": 0,
+            "refs": ["accelerator"]
+          },
+          {
+            "name": "flag",
+            "cents": 400000,
+            "bp": null,
+            "effect_cents": null,
+            "refs": ["credit_after_payout", "CM-2291"]
+          }
+        ],
+        "flags": ["credit_after_payout"],
+        "variance_cents": 400000
+      },
+      "cap": {
+        "policy_version": "v2",
+        "basis_cents": 30000000,
+        "rate_bp": 800,
+        "payout_cents": 2400000,
+        "steps": [
+          {
+            "name": "policy",
+            "cents": null,
+            "bp": 800,
+            "effect_cents": null,
+            "refs": ["v2"]
+          },
+          {
+            "name": "amount",
+            "cents": 30000000,
+            "bp": null,
+            "effect_cents": null,
+            "refs": ["EX-2"]
+          },
+          {
+            "name": "basis",
+            "cents": 30000000,
+            "bp": null,
+            "effect_cents": null,
+            "refs": []
+          },
+          {
+            "name": "commission",
+            "cents": 2400000,
+            "bp": 800,
+            "effect_cents": null,
+            "refs": []
+          },
+          {
+            "name": "threshold",
+            "cents": 0,
+            "bp": 0,
+            "effect_cents": 0,
+            "refs": ["cap"]
+          },
+          {
+            "name": "flag",
+            "cents": 400000,
+            "bp": null,
+            "effect_cents": null,
+            "refs": ["credit_after_payout", "CM-2291"]
+          }
+        ],
+        "flags": ["credit_after_payout"],
+        "variance_cents": 400000
+      },
+      "noThreshold": {
+        "policy_version": "v2",
+        "basis_cents": 30000000,
+        "rate_bp": 800,
+        "payout_cents": 2400000,
+        "steps": [
+          {
+            "name": "policy",
+            "cents": null,
+            "bp": 800,
+            "effect_cents": null,
+            "refs": ["v2"]
+          },
+          {
+            "name": "amount",
+            "cents": 30000000,
+            "bp": null,
+            "effect_cents": null,
+            "refs": ["EX-2"]
+          },
+          {
+            "name": "basis",
+            "cents": 30000000,
+            "bp": null,
+            "effect_cents": null,
+            "refs": []
+          },
+          {
+            "name": "commission",
+            "cents": 2400000,
+            "bp": 800,
+            "effect_cents": null,
+            "refs": []
+          },
+          {
+            "name": "flag",
+            "cents": 400000,
+            "bp": null,
+            "effect_cents": null,
+            "refs": ["credit_after_payout", "CM-2291"]
+          }
+        ],
+        "flags": ["credit_after_payout"],
+        "variance_cents": 400000
+      }
+    }
+  },
+  "expense": {
+    "today_rules": {
+      "policy_by": "close",
+      "amount": "original",
+      "credits": "none",
+      "threshold": "none",
+      "threshold_bp": 10000,
+      "multiplier_bp": 15000
+    },
+    "lines": [
+      {
+        "example_id": "DL-4471",
+        "title": "Booked in Q4, closed in Q1, amended in February",
+        "today": {
+          "policy_version": "v2",
+          "basis_cents": 30000000,
+          "rate_bp": 800,
+          "payout_cents": 2400000,
+          "steps": [
+            {
+              "name": "policy",
+              "cents": null,
+              "bp": 800,
+              "effect_cents": null,
+              "refs": ["v2"]
+            },
+            {
+              "name": "amount",
+              "cents": 30000000,
+              "bp": null,
+              "effect_cents": null,
+              "refs": ["DL-4471"]
+            },
+            {
+              "name": "basis",
+              "cents": 30000000,
+              "bp": null,
+              "effect_cents": null,
+              "refs": []
+            },
+            {
+              "name": "commission",
+              "cents": 2400000,
+              "bp": 800,
+              "effect_cents": null,
+              "refs": []
+            },
+            {
+              "name": "flag",
+              "cents": null,
+              "bp": null,
+              "effect_cents": null,
+              "refs": ["amended_after_close"]
+            }
+          ],
+          "flags": ["amended_after_close"],
+          "variance_cents": 0
+        },
+        "behaviour": {
+          "policy_version": "v2",
+          "basis_cents": 22500000,
+          "rate_bp": 800,
+          "payout_cents": 1800000,
+          "steps": [
+            {
+              "name": "policy",
+              "cents": null,
+              "bp": 800,
+              "effect_cents": null,
+              "refs": ["v2"]
+            },
+            {
+              "name": "amount",
+              "cents": 22500000,
+              "bp": null,
+              "effect_cents": null,
+              "refs": ["DL-4471"]
+            },
+            {
+              "name": "basis",
+              "cents": 22500000,
+              "bp": null,
+              "effect_cents": null,
+              "refs": []
+            },
+            {
+              "name": "commission",
+              "cents": 1800000,
+              "bp": 800,
+              "effect_cents": null,
+              "refs": []
+            },
+            {
+              "name": "threshold",
+              "cents": 0,
+              "bp": 15000,
+              "effect_cents": 0,
+              "refs": ["accelerator"]
+            },
+            {
+              "name": "flag",
+              "cents": null,
+              "bp": null,
+              "effect_cents": null,
+              "refs": ["amended_after_close"]
+            }
+          ],
+          "flags": ["amended_after_close"],
+          "variance_cents": 0
+        },
+        "error": null,
+        "delta_cents": -600000
+      },
+      {
+        "example_id": "DL-4502",
+        "title": "Closed in Q1, with a $50,000 on-account credit tagged to the deal",
+        "today": {
+          "policy_version": "v2",
+          "basis_cents": 30000000,
+          "rate_bp": 800,
+          "payout_cents": 2400000,
+          "steps": [
+            {
+              "name": "policy",
+              "cents": null,
+              "bp": 800,
+              "effect_cents": null,
+              "refs": ["v2"]
+            },
+            {
+              "name": "amount",
+              "cents": 30000000,
+              "bp": null,
+              "effect_cents": null,
+              "refs": ["DL-4502"]
+            },
+            {
+              "name": "basis",
+              "cents": 30000000,
+              "bp": null,
+              "effect_cents": null,
+              "refs": []
+            },
+            {
+              "name": "commission",
+              "cents": 2400000,
+              "bp": 800,
+              "effect_cents": null,
+              "refs": []
+            }
+          ],
+          "flags": [],
+          "variance_cents": 0
+        },
+        "behaviour": {
+          "policy_version": "v2",
+          "basis_cents": 25000000,
+          "rate_bp": 800,
+          "payout_cents": 2000000,
+          "steps": [
+            {
+              "name": "policy",
+              "cents": null,
+              "bp": 800,
+              "effect_cents": null,
+              "refs": ["v2"]
+            },
+            {
+              "name": "amount",
+              "cents": 30000000,
+              "bp": null,
+              "effect_cents": null,
+              "refs": ["DL-4502"]
+            },
+            {
+              "name": "basis",
+              "cents": 25000000,
+              "bp": null,
+              "effect_cents": null,
+              "refs": ["CM-2207"]
+            },
+            {
+              "name": "commission",
+              "cents": 2000000,
+              "bp": 800,
+              "effect_cents": null,
+              "refs": []
+            },
+            {
+              "name": "threshold",
+              "cents": 0,
+              "bp": 15000,
+              "effect_cents": 0,
+              "refs": ["accelerator"]
+            }
+          ],
+          "flags": [],
+          "variance_cents": 0
+        },
+        "error": null,
+        "delta_cents": -400000
+      },
+      {
+        "example_id": "DL-4520",
+        "title": "Booked and closed in Q1",
+        "today": {
+          "policy_version": "v2",
+          "basis_cents": 30000000,
+          "rate_bp": 800,
+          "payout_cents": 2400000,
+          "steps": [
+            {
+              "name": "policy",
+              "cents": null,
+              "bp": 800,
+              "effect_cents": null,
+              "refs": ["v2"]
+            },
+            {
+              "name": "amount",
+              "cents": 30000000,
+              "bp": null,
+              "effect_cents": null,
+              "refs": ["DL-4520"]
+            },
+            {
+              "name": "basis",
+              "cents": 30000000,
+              "bp": null,
+              "effect_cents": null,
+              "refs": []
+            },
+            {
+              "name": "commission",
+              "cents": 2400000,
+              "bp": 800,
+              "effect_cents": null,
+              "refs": []
+            }
+          ],
+          "flags": [],
+          "variance_cents": 0
+        },
+        "behaviour": {
+          "policy_version": "v2",
+          "basis_cents": 30000000,
+          "rate_bp": 800,
+          "payout_cents": 2600000,
+          "steps": [
+            {
+              "name": "policy",
+              "cents": null,
+              "bp": 800,
+              "effect_cents": null,
+              "refs": ["v2"]
+            },
+            {
+              "name": "amount",
+              "cents": 30000000,
+              "bp": null,
+              "effect_cents": null,
+              "refs": ["DL-4520"]
+            },
+            {
+              "name": "basis",
+              "cents": 30000000,
+              "bp": null,
+              "effect_cents": null,
+              "refs": []
+            },
+            {
+              "name": "commission",
+              "cents": 2400000,
+              "bp": 800,
+              "effect_cents": null,
+              "refs": []
+            },
+            {
+              "name": "threshold",
+              "cents": 5000000,
+              "bp": 15000,
+              "effect_cents": 200000,
+              "refs": ["accelerator"]
+            }
+          ],
+          "flags": [],
+          "variance_cents": 0
+        },
+        "error": null,
+        "delta_cents": 200000
+      }
+    ],
+    "today_cents": 7200000,
+    "behaviour_cents": 6400000,
+    "delta_cents": -800000
+  }
+}

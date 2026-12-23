@@ -1,0 +1,35 @@
+# The Anaplan plugin (PRD 04 §3, ADR 0003 §5): our own tenant's OAuth 2.0 client,
+# authorization code grant. The authorizing user's models, and the structure of those in
+# scope (ADR 0006). Read-only: only GET requests, on an allow-list, reach the Integration
+# API; never cell data or list items.
+id = "anaplan"
+name = "Anaplan"
+version = "0.2.0.dev1"
+publisher = "INCEPTIQ"
+description = "The Anaplan models in scope: modules, line items and their formulas, lists, actions, and what each formula reads."
+icon = "anaplan.svg"
+homepage = "https://help.anaplan.com/create-an-oauth-20-client-0984a799-a667-4e70-8759-a134be32f48c"
+category = "planning"
+capabilities = ["export_config"]
+auth = "oauth2"
+freshness = "per_cr"
+data_classes = ["pii"]
+min_core_version = "0.1.0"
+
+[scopes]
+required = ["openid", "profile", "email", "offline_access"]
+
+[config_schema]
+type = "object"
+
+[config_schema.properties.app_url]
+type = "string"
+description = "The region's OAuth host (IQ_PLUGIN_ANAPLAN_APP_URL), such as https://us1a.app.anaplan.com."
+
+[config_schema.properties.api_url]
+type = "string"
+description = "The region's Integration API host (IQ_PLUGIN_ANAPLAN_API_URL), such as https://api.anaplan.com."
+
+[config_schema.properties.client_id]
+type = "string"
+description = "The OAuth client's ID (IQ_PLUGIN_ANAPLAN_CLIENT_ID)."

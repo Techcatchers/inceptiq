@@ -1,0 +1,20 @@
+# A toy plugin for the SDK's and the registry's own tests. Synthetic data only.
+id = "toy"
+name = "Toy"
+version = "0.1.0"
+publisher = "INCEPTIQ tests"
+description = "A toy CRM with two accounts, one deal and one recorded probe."
+icon = "toy.svg"
+homepage = "https://example.com/toy"
+category = "crm"
+capabilities = ["export_config", "export_transactions", "probe"]
+auth = "api_key"
+freshness = "per_cr"
+data_classes = ["financial"]
+min_core_version = "0.1.0"
+
+[scopes]
+required = ["accounts.read"]
+
+[config_schema]
+type = "object"

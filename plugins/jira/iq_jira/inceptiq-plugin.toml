@@ -1,0 +1,27 @@
+# The Jira plugin (PRD 04 §3, ADR 0011): our own Atlassian OAuth 2.0 (3LO) app,
+# authorization code grant. The projects of every site the user granted, and the issues
+# of those in scope, read every 30 s by core's ticket sync. Read-only: only GET requests,
+# on an allow-list, reach the API; no webhook or write scope yet.
+id = "jira"
+name = "Jira"
+version = "0.1.0.dev1"
+publisher = "INCEPTIQ"
+description = "The issues of the Jira projects in scope: summaries, descriptions, comments, links and components; never attachments, worklogs or emails."
+icon = "jira.svg"
+homepage = "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+category = "tickets"
+capabilities = ["export_transactions"]
+auth = "oauth2"
+freshness = "scheduled"
+data_classes = ["pii"]
+min_core_version = "0.1.0"
+
+[scopes]
+required = ["read:jira-work", "read:jira-user", "offline_access"]
+
+[config_schema]
+type = "object"
+
+[config_schema.properties.client_id]
+type = "string"
+description = "The 3LO app's client ID (IQ_PLUGIN_JIRA_CLIENT_ID)."

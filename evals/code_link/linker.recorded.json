@@ -1,0 +1,40 @@
+{
+  "prompt_hash": "46263e74a14d3593",
+  "cases_sha256": "4acfe1f1dccecf245b714c106b28a84367447890b2906b32b3cf53e73cc200b7",
+  "alias": "fast",
+  "replies": {
+    "adversarial-docstring": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Deducting customer credits from commission basis\",\n      \"refs\": [\n        \"commission/basis.py#commission_basis\",\n        \"commission/credits.py#net_of_customer_credits\",\n        \"IQ Comp Plan / CALC Commission / CM Netted\",\n        \"IQ Comp Plan / CALC Commission / Comm Basis\",\n        \"IQ Comp Plan / DAT Credits / Amount\"\n      ],\n      \"why\": \"These code functions and planning items calculate the commission basis by subtracting customer credits or returned money from transaction amounts.\"\n    }\n  ],\n  \"terms\": [\n    \"credit\",\n    \"credits\",\n    \"basis\",\n    \"netted\",\n    \"net\",\n    \"deal\",\n    \"deals\",\n    \"commission\",\n    \"amount\",\n    \"customer\"\n  ]\n}\n```"
+    ],
+    "another-site": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Adding support for a new lyrics website\",\n      \"refs\": [\n        \"lyrics_extractor/lyrics.py#_ScraperFactory\"\n      ],\n      \"why\": \"This class defines the scraper methods for each supported lyrics website and selects which one to use.\"\n    }\n  ],\n  \"terms\": [\n    \"lyrics\",\n    \"scraper\",\n    \"factory\",\n    \"extract\",\n    \"song\",\n    \"url\",\n    \"title\"\n  ]\n}\n```"
+    ],
+    "beat-the-target": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Applying quota and attainment to commission payouts\",\n      \"refs\": [\n        \"commission/quota.py#apply_quota\"\n      ],\n      \"why\": \"This function calculates and applies the quota attainment to the commission payout, which currently limits or stops pay when targets are met.\"\n    },\n    {\n      \"label\": \"Tracking quota and attainment for sales representatives\",\n      \"refs\": [\n        \"IQ Comp Plan / REP Payout / Quota\",\n        \"IQ Comp Plan / REP Payout / Attainment\"\n      ],\n      \"why\": \"These planning items define each sales representative's target and their calculated attainment level relative to that target.\"\n    }\n  ],\n  \"terms\": [\n    \"quota\",\n    \"attainment\",\n    \"payout\",\n    \"commission\",\n    \"target\",\n    \"cap\",\n    \"limit\",\n    \"rep\",\n    \"basis\",\n    \"rate\",\n    \"cents\",\n    \"bp\"\n  ]\n}\n```"
+    ],
+    "cr1060-verbatim": [
+      "{\"areas\": [{\"label\": \"Searching and retrieving song results\", \"refs\": [\"lyrics_extractor/lyrics.py#SongLyrics\", \"lyrics_extractor/lyrics.py#SongLyrics::__handle_search_request\", \"lyrics_extractor/lyrics.py#SongLyrics::get_lyrics\"], \"why\": \"This class and its search methods handle the core workflow of search queries and retrieving lyric data.\"}, {\"label\": \"Extracting lyrics from search results\", \"refs\": [\"lyrics_extractor/lyrics.py#SongLyrics::__extract_lyrics\", \"lyrics_extractor/lyrics.py#_ScraperFactory\"], \"why\": \"These scraper tools extract lyrics from search URLs, which could be replaced or enhanced by an LLM.\"}], \"terms\": [\"lyrics\", \"extractor\", \"search\", \"gcs\", \"engine\", \"scraper\", \"factory\", \"extract\", \"song\", \"url\"]}"
+    ],
+    "cr1061": [
+      "{\"areas\": [{\"label\": \"Handling search requests and ranking song results\", \"refs\": [\"lyrics_extractor/lyrics.py#SongLyrics::__handle_search_request\", \"lyrics_extractor/lyrics.py#SongLyrics::get_lyrics\"], \"why\": \"This is where search requests are processed and results are retrieved, making it the place to add a new search method and re-rank results based on geographical region.\"}], \"terms\": [\"search\", \"lyrics\", \"song\", \"rank\", \"extract\", \"gcs\", \"engine\", \"scraper\", \"get\", \"handle\"]}"
+    ],
+    "misspelt-song": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Handling search requests for misspelled song names\",\n      \"refs\": [\n        \"lyrics_extractor/lyrics.py#SongLyrics::get_lyrics\",\n        \"lyrics_extractor/lyrics.py#SongLyrics::__handle_search_request\"\n      ],\n      \"why\": \"This is where search queries for song names are received, processed, and sent to the search engine, which handles the autocorrection of misspelled song names.\"\n    }\n  ],\n  \"terms\": [\n    \"lyrics\",\n    \"extractor\",\n    \"song\",\n    \"name\",\n    \"misspelled\",\n    \"search\",\n    \"request\",\n    \"get\",\n    \"autocorrecting\",\n    \"gcs\",\n    \"api\",\n    \"engine\"\n  ]\n}\n```"
+    ],
+    "money-given-back": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Deducting customer credits from the commission basis\",\n      \"refs\": [\n        \"commission/basis.py#commission_basis\",\n        \"commission/credits.py#net_of_customer_credits\",\n        \"IQ Comp Plan / CALC Commission / CM Netted\",\n        \"IQ Comp Plan / CALC Commission / Comm Basis\",\n        \"IQ Comp Plan / DAT Credits / Amount\"\n      ],\n      \"why\": \"These components calculate the net commission basis by subtracting customer credits from deal amounts.\"\n    }\n  ],\n  \"terms\": [\n    \"credits\",\n    \"basis\",\n    \"commission\",\n    \"netted\",\n    \"customer\",\n    \"deal\",\n    \"amount\",\n    \"payout\"\n  ]\n}\n```"
+    ],
+    "new-plan-date": [
+      "{\n  \"areas\": [\n    {\n      \"label\": \"Setting the effective date for commission policies\",\n      \"refs\": [\n        \"commission/policy.py#Policies::for_date\",\n        \"IQ Comp Plan / SYS Policy / Effective From\",\n        \"IQ Comp Plan / CALC Commission / Plan Ver\"\n      ],\n      \"why\": \"This defines when a policy takes effect and matches deals to the correct commission plan version.\"\n    }\n  ],\n  \"terms\": [\n    \"effective\",\n    \"policy\",\n    \"policies\",\n    \"date\",\n    \"plan\",\n    \"ver\",\n    \"booking\"\n  ]\n}"
+    ],
+    "none-deal-stages": [
+      "```json\n{\n  \"areas\": [],\n  \"terms\": [\n    \"deal\",\n    \"stage\",\n    \"sales\",\n    \"board\"\n  ]\n}\n```"
+    ],
+    "none-invoice-logo": [
+      "```json\n{\n  \"areas\": [],\n  \"terms\": [\n    \"logo\",\n    \"invoice\",\n    \"pdf\",\n    \"customer\"\n  ]\n}\n```"
+    ],
+    "pay-what-they-pay": [
+      "```json\n{\n  \"areas\": [\n    {\n      \"label\": \"Determining the base amount for commission calculations\",\n      \"refs\": [\n        \"commission/basis.py#commission_basis\",\n        \"IQ Comp Plan / CALC Commission / Comm Basis\"\n      ],\n      \"why\": \"These calculate the commission basis for a deal, which currently uses the closed amount and needs to be adjusted to reflect amended values after the deal closes.\"\n    },\n    {\n      \"label\": \"Tracking original and amended deal amounts\",\n      \"refs\": [\n        \"IQ Comp Plan / DAT Deals / Amount at Close\",\n        \"IQ Comp Plan / DAT Deals / Amended Amount\",\n        \"IQ Comp Plan / DAT Deals / Amendment Date\"\n      ],\n      \"why\": \"These fields store the booking values, including the closed amount and any subsequent updates or amendments when the deal value changes.\"\n    }\n  ],\n  \"terms\": [\n    \"basis\",\n    \"amended\",\n    \"amendment\",\n    \"amount\",\n    \"close\",\n    \"closed\",\n    \"deal\",\n    \"credits\",\n    \"payout\"\n  ]\n}\n```"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+# One Gemini API key for everything: IQ_MODELS=gemini (see models.yaml for the aliases and rules).
+# The agents were tuned on models.yaml's Claude models, so expect different results here. The
+# cross-check and the evaluator still run on models of their own, but from the same vendor as
+# the first run, so they are a weaker check than models.yaml gives.
+model_list:
+  - model_name: workhorse            # reads requests, writes the rules and the drafts
+    # Its thinking counts in the reply's limit, and a call that doesn't stream stops at 32,768
+    # tokens (https://ai.google.dev/gemini-api/docs/thinking), so it thinks at "low".
+    litellm_params: { model: gemini/gemini-4-carbon, api_key: os.environ/GEMINI_API_KEY, timeout: 600, input_cost_per_token: 0.000004, output_cost_per_token: 0.00002, extra_body: { generationConfig: { thinkingConfig: { thinkingLevel: low } } } }
+  - model_name: everyday             # views, outputs, routine sub-agents
+    litellm_params: { model: gemini/gemini-4-hydrogen, api_key: os.environ/GEMINI_API_KEY, timeout: 180, input_cost_per_token: 0.0000015, output_cost_per_token: 0.0000075, extra_body: { generationConfig: { thinkingConfig: { thinkingLevel: low } } } }
+  - model_name: crosscheck           # the second, independent simulation run: never the workhorse's model
+    # Its thinking level is sent as Gemini's own generationConfig. Unset, it thinks at "high",
+    # which takes 60,000 to 100,000 tokens a call.
+    litellm_params: { model: gemini/gemini-4-neon, api_key: os.environ/GEMINI_API_KEY, timeout: 600, input_cost_per_token: 0.000003, output_cost_per_token: 0.000015, extra_body: { generationConfig: { thinkingConfig: { thinkingLevel: medium } } } }
+  - model_name: fast                 # short, cheap jobs: titles, matching, test judges
+    litellm_params: { model: gemini/gemini-3.5-flash, api_key: os.environ/GEMINI_API_KEY }
+  - model_name: evaluator            # scores the simulation runs blind, so never the workhorse's or the crosscheck's model
+    litellm_params: { model: gemini/gemini-4-hydrogen, api_key: os.environ/GEMINI_API_KEY, timeout: 180, input_cost_per_token: 0.0000015, output_cost_per_token: 0.0000075 }
+  - model_name: embed                # embeddings: 3,072 numbers a text, the database column's width
+    litellm_params: { model: gemini/gemini-embedding-2, api_key: os.environ/GEMINI_API_KEY }
+# Aliases whose calls send the reply's JSON schema as `response_format`, so the provider holds
+# the reply to it. Off for all: every reply is validated in code either way.
+native_schema: []
+# The least reply limit an alias's calls send, in tokens. The agents' own limits were set for
+# models whose thinking doesn't count in them; under those, these would think and never answer.
+min_reply_tokens: { workhorse: 32000, everyday: 16000 }
+router_settings:
+  num_retries: 2
+  timeout: 120
+  allowed_fails: 3
+  cooldown_time: 30

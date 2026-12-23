@@ -1,0 +1,38 @@
+{
+  "tables": [
+    {
+      "table": {
+        "schema": "erp_demo",
+        "name": "invoice",
+        "view": false,
+        "comment": "Synthetic invoices",
+        "primary_key": [],
+        "columns": [
+          {
+            "name": "name",
+            "type": "str",
+            "db_type": "STRING",
+            "nullable": false,
+            "comment": null,
+            "references": null,
+            "enum": null,
+            "values": null
+          },
+          {
+            "name": "grand total",
+            "type": "decimal",
+            "db_type": "NUMERIC",
+            "nullable": false,
+            "comment": null,
+            "references": null,
+            "enum": null,
+            "values": null
+          }
+        ]
+      },
+      "rows_estimate": null,
+      "columns": ["name", "grand total"],
+      "head": [["SINV-4471", "300000.00"], ["SINV-4471-RET", "-75000.00"]]
+    }
+  ]
+}

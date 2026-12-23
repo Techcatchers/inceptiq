@@ -1,0 +1,7 @@
+.next
+out
+coverage
+playwright-report
+test-results
+lib/api/schema.d.ts
+package-lock.json

@@ -1,0 +1,21 @@
+[
+ {
+  "id": "5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11",
+  "url": "https://kestrel-sandbox.atlassian.net",
+  "name": "kestrel-sandbox",
+  "scopes": [
+   "read:jira-work",
+   "read:jira-user"
+  ],
+  "avatarUrl": "https://site-admin-avatar-cdn.prod.public.atl-paas.net/avatars/240/rocket.png"
+ },
+ {
+  "id": "9d2e4b6a-1c3f-4a5b-8e7d-0f1a2b3c4d5e",
+  "url": "https://kestrel-wiki.atlassian.net",
+  "name": "kestrel-wiki",
+  "scopes": [
+   "read:confluence-content.summary"
+  ],
+  "avatarUrl": "https://site-admin-avatar-cdn.prod.public.atl-paas.net/avatars/240/flag.png"
+ }
+]

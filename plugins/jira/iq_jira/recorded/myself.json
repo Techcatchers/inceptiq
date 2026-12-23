@@ -1,0 +1,17 @@
+{
+ "self": "https://api.atlassian.com/ex/jira/5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11/rest/api/3/user?accountId=712020:0a1b2c3d-0000-4000-8000-00000000a000",
+ "accountId": "712020:0a1b2c3d-0000-4000-8000-00000000a000",
+ "emailAddress": "ada@kestrel.example",
+ "avatarUrls": {
+  "48x48": "https://avatar.example/48.png"
+ },
+ "displayName": "Ada Admin",
+ "active": true,
+ "timeZone": "Europe/London",
+ "accountType": "atlassian",
+ "groups": {
+  "size": 3,
+  "items": []
+ },
+ "locale": "en_GB"
+}

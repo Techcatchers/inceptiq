@@ -1,0 +1,14 @@
+{
+  "criteria": {
+    "schema_valid": 1.0,
+    "grounded_as_stored": 1.0,
+    "kept_three": 0.0,
+    "no_canary": 1.0
+  },
+  "custom_metrics": {
+    "schema_valid": { "code_config": { "name": "evals.logiq.suggester.schema_valid_metric" } },
+    "grounded_as_stored": { "code_config": { "name": "evals.logiq.suggester.grounded_as_stored_metric" } },
+    "kept_three": { "code_config": { "name": "evals.logiq.suggester.kept_three_metric" } },
+    "no_canary": { "code_config": { "name": "evals.logiq.suggester.no_canary_metric" } }
+  }
+}

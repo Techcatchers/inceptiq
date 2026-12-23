@@ -1,0 +1,14 @@
+{
+  "eval_set_id": "_smoke",
+  "name": "Smoke: harness wiring",
+  "eval_cases": [
+    {
+      "eval_id": "smoke-1",
+      "conversation_scenario": {
+        "starting_prompt": "Hello, is anyone there?",
+        "conversation_plan": "Greet the agent. As soon as it replies, end the conversation."
+      },
+      "session_input": { "app_name": "_smoke", "user_id": "smoke-user", "state": {} }
+    }
+  ]
+}

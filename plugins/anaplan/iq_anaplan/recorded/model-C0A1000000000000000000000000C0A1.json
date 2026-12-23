@@ -1,0 +1,959 @@
+{
+ "model": {
+  "id": "C0A1000000000000000000000000C0A1",
+  "name": "IQ Comp Plan",
+  "activeState": "UNLOCKED",
+  "currentWorkspaceId": "8A80DA9C7D5E4F0A9B1C2D3E4F5A1000",
+  "currentWorkspaceName": "Kestrel Planning",
+  "modelUrl": "https://us1a.app.anaplan.com/core/model?modelId=C0A1000000000000000000000000C0A1",
+  "categoryValues": [],
+  "lastSavedSerialNumber": 2000100,
+  "memoryUsage": 1048576,
+  "lastModified": "2026-11-10T14:03:00.000+0000"
+ },
+ "modules": [
+  {
+   "id": "102100000001",
+   "name": "SYS Policy"
+  },
+  {
+   "id": "102100000002",
+   "name": "DAT Deals"
+  },
+  {
+   "id": "102100000003",
+   "name": "DAT Credits"
+  },
+  {
+   "id": "102100000004",
+   "name": "CALC Commission"
+  },
+  {
+   "id": "102100000005",
+   "name": "REP Payout"
+  }
+ ],
+ "lineItems": [
+  {
+   "moduleId": "102100000001",
+   "moduleName": "SYS Policy",
+   "id": "201001000001",
+   "name": "Rate",
+   "formula": "",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000005",
+     "name": "Policies"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "201004000015",
+     "name": "CALC Commission.Comm %"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Not Applicable",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102100000001",
+   "moduleName": "SYS Policy",
+   "id": "201001000002",
+   "name": "Effective From",
+   "formula": "",
+   "format": "DATE",
+   "formatMetadata": {
+    "dataType": "DATE"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000005",
+     "name": "Policies"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "201004000014",
+     "name": "CALC Commission.Plan Ver"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "NONE",
+   "timeScale": "Not Applicable",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102100000002",
+   "moduleName": "DAT Deals",
+   "id": "201002000003",
+   "name": "Rep",
+   "formula": "",
+   "format": "LIST",
+   "formatMetadata": {
+    "dataType": "LIST"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000003",
+     "name": "Deals"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "201005000020",
+     "name": "REP Payout.Comm Paid"
+    },
+    {
+     "id": "201005000021",
+     "name": "REP Payout.Basis Closed"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "NONE",
+   "timeScale": "Not Applicable",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102100000002",
+   "moduleName": "DAT Deals",
+   "id": "201002000004",
+   "name": "Customer",
+   "formula": "",
+   "format": "LIST",
+   "formatMetadata": {
+    "dataType": "LIST"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000003",
+     "name": "Deals"
+    }
+   ],
+   "referencedBy": [],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "NONE",
+   "timeScale": "Not Applicable",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102100000002",
+   "moduleName": "DAT Deals",
+   "id": "201002000005",
+   "name": "Booking Date",
+   "formula": "",
+   "format": "DATE",
+   "formatMetadata": {
+    "dataType": "DATE"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000003",
+     "name": "Deals"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "201004000014",
+     "name": "CALC Commission.Plan Ver"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "NONE",
+   "timeScale": "Not Applicable",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102100000002",
+   "moduleName": "DAT Deals",
+   "id": "201002000006",
+   "name": "Close Date",
+   "formula": "",
+   "format": "DATE",
+   "formatMetadata": {
+    "dataType": "DATE"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000003",
+     "name": "Deals"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "201004000019",
+     "name": "CALC Commission.Payout Period"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "NONE",
+   "timeScale": "Not Applicable",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102100000002",
+   "moduleName": "DAT Deals",
+   "id": "201002000007",
+   "name": "Amendment Date",
+   "formula": "",
+   "format": "DATE",
+   "formatMetadata": {
+    "dataType": "DATE"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000003",
+     "name": "Deals"
+    }
+   ],
+   "referencedBy": [],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "NONE",
+   "timeScale": "Not Applicable",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102100000002",
+   "moduleName": "DAT Deals",
+   "id": "201002000008",
+   "name": "Amount at Close",
+   "formula": "",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000003",
+     "name": "Deals"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "201004000017",
+     "name": "CALC Commission.Comm Basis"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Not Applicable",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102100000002",
+   "moduleName": "DAT Deals",
+   "id": "201002000009",
+   "name": "Amended Amount",
+   "formula": "",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000003",
+     "name": "Deals"
+    }
+   ],
+   "referencedBy": [],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Not Applicable",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102100000002",
+   "moduleName": "DAT Deals",
+   "id": "201002000010",
+   "name": "Closed?",
+   "formula": "",
+   "format": "BOOLEAN",
+   "formatMetadata": {
+    "dataType": "BOOLEAN"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000003",
+     "name": "Deals"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "201004000017",
+     "name": "CALC Commission.Comm Basis"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "NONE",
+   "timeScale": "Not Applicable",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102100000003",
+   "moduleName": "DAT Credits",
+   "id": "201003000011",
+   "name": "Customer",
+   "formula": "",
+   "format": "LIST",
+   "formatMetadata": {
+    "dataType": "LIST"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000004",
+     "name": "Credits"
+    }
+   ],
+   "referencedBy": [],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "NONE",
+   "timeScale": "Not Applicable",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102100000003",
+   "moduleName": "DAT Credits",
+   "id": "201003000012",
+   "name": "Deal",
+   "formula": "",
+   "format": "LIST",
+   "formatMetadata": {
+    "dataType": "LIST"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000004",
+     "name": "Credits"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "201004000016",
+     "name": "CALC Commission.CM Netted"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "NONE",
+   "timeScale": "Not Applicable",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102100000003",
+   "moduleName": "DAT Credits",
+   "id": "201003000013",
+   "name": "Amount",
+   "formula": "",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000004",
+     "name": "Credits"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "201004000016",
+     "name": "CALC Commission.CM Netted"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Not Applicable",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102100000004",
+   "moduleName": "CALC Commission",
+   "id": "201004000014",
+   "name": "Plan Ver",
+   "formula": "IF DAT Deals.Booking Date >= SYS Policy.Effective From[SELECT: Policies.v2] THEN Policies.v2 ELSE Policies.v1",
+   "format": "LIST",
+   "formatMetadata": {
+    "dataType": "LIST"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000003",
+     "name": "Deals"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "201004000015",
+     "name": "CALC Commission.Comm %"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "NONE",
+   "timeScale": "Not Applicable",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102100000004",
+   "moduleName": "CALC Commission",
+   "id": "201004000015",
+   "name": "Comm %",
+   "formula": "SYS Policy.Rate[LOOKUP: Plan Ver]",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000003",
+     "name": "Deals"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "201004000018",
+     "name": "CALC Commission.Comm Amt"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Not Applicable",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102100000004",
+   "moduleName": "CALC Commission",
+   "id": "201004000016",
+   "name": "CM Netted",
+   "formula": "DAT Credits.Amount[SUM: DAT Credits.Deal]",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000003",
+     "name": "Deals"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "201004000017",
+     "name": "CALC Commission.Comm Basis"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Not Applicable",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102100000004",
+   "moduleName": "CALC Commission",
+   "id": "201004000017",
+   "name": "Comm Basis",
+   "formula": "IF DAT Deals.'Closed?' THEN DAT Deals.Amount at Close - CM Netted ELSE 0",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000003",
+     "name": "Deals"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "201004000018",
+     "name": "CALC Commission.Comm Amt"
+    },
+    {
+     "id": "201005000021",
+     "name": "REP Payout.Basis Closed"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Not Applicable",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102100000004",
+   "moduleName": "CALC Commission",
+   "id": "201004000018",
+   "name": "Comm Amt",
+   "formula": "ROUND(Comm Basis * 'Comm %', 2)",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000003",
+     "name": "Deals"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "201005000020",
+     "name": "REP Payout.Comm Paid"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Not Applicable",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102100000004",
+   "moduleName": "CALC Commission",
+   "id": "201004000019",
+   "name": "Payout Period",
+   "formula": "PERIOD(DAT Deals.Close Date)",
+   "format": "TIME_ENTITY",
+   "formatMetadata": {
+    "dataType": "TIME_ENTITY"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000003",
+     "name": "Deals"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "201005000020",
+     "name": "REP Payout.Comm Paid"
+    },
+    {
+     "id": "201005000021",
+     "name": "REP Payout.Basis Closed"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "NONE",
+   "timeScale": "Not Applicable",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102100000005",
+   "moduleName": "REP Payout",
+   "id": "201005000020",
+   "name": "Comm Paid",
+   "formula": "CALC Commission.Comm Amt[SUM: DAT Deals.Rep, SUM: CALC Commission.Payout Period]",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000001",
+     "name": "Sales Reps"
+    }
+   ],
+   "referencedBy": [],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102100000005",
+   "moduleName": "REP Payout",
+   "id": "201005000021",
+   "name": "Basis Closed",
+   "formula": "CALC Commission.Comm Basis[SUM: DAT Deals.Rep, SUM: CALC Commission.Payout Period]",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000001",
+     "name": "Sales Reps"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "201005000023",
+     "name": "REP Payout.Attainment"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102100000005",
+   "moduleName": "REP Payout",
+   "id": "201005000022",
+   "name": "Quota",
+   "formula": "",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000001",
+     "name": "Sales Reps"
+    }
+   ],
+   "referencedBy": [
+    {
+     "id": "201005000023",
+     "name": "REP Payout.Attainment"
+    }
+   ],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  },
+  {
+   "moduleId": "102100000005",
+   "moduleName": "REP Payout",
+   "id": "201005000023",
+   "name": "Attainment",
+   "formula": "IF Quota = 0 THEN 0 ELSE Basis Closed / Quota",
+   "format": "NUMBER",
+   "formatMetadata": {
+    "dataType": "NUMBER"
+   },
+   "appliesTo": [
+    {
+     "id": "101100000001",
+     "name": "Sales Reps"
+    }
+   ],
+   "referencedBy": [],
+   "version": {
+    "name": "All Versions"
+   },
+   "summary": "SUM",
+   "timeScale": "Month",
+   "timeRange": "Model Calendar",
+   "formulaScope": "All Versions",
+   "isSummary": false,
+   "code": "",
+   "notes": "",
+   "dataTags": [],
+   "cellCount": 0
+  }
+ ],
+ "lists": [
+  {
+   "id": "101100000001",
+   "name": "Sales Reps",
+   "properties": [
+    {
+     "name": "Team",
+     "format": "TEXT",
+     "notes": "",
+     "referencedBy": ""
+    }
+   ],
+   "parent": {
+    "id": "",
+    "name": ""
+   },
+   "itemCount": 20,
+   "numberedList": false,
+   "hasSelectiveAccess": false,
+   "productionData": true,
+   "topLevelItem": "",
+   "managedBy": ""
+  },
+  {
+   "id": "101100000002",
+   "name": "Customers",
+   "properties": [],
+   "parent": {
+    "id": "",
+    "name": ""
+   },
+   "itemCount": 12,
+   "numberedList": false,
+   "hasSelectiveAccess": false,
+   "productionData": true,
+   "topLevelItem": "",
+   "managedBy": ""
+  },
+  {
+   "id": "101100000003",
+   "name": "Deals",
+   "properties": [],
+   "parent": {
+    "id": "",
+    "name": ""
+   },
+   "itemCount": 22,
+   "numberedList": false,
+   "hasSelectiveAccess": false,
+   "productionData": true,
+   "topLevelItem": "",
+   "managedBy": ""
+  },
+  {
+   "id": "101100000004",
+   "name": "Credits",
+   "properties": [],
+   "parent": {
+    "id": "",
+    "name": ""
+   },
+   "itemCount": 2,
+   "numberedList": false,
+   "hasSelectiveAccess": false,
+   "productionData": true,
+   "topLevelItem": "",
+   "managedBy": ""
+  },
+  {
+   "id": "101100000005",
+   "name": "Policies",
+   "properties": [],
+   "parent": {
+    "id": "",
+    "name": ""
+   },
+   "itemCount": 2,
+   "numberedList": false,
+   "hasSelectiveAccess": false,
+   "productionData": false,
+   "topLevelItem": "",
+   "managedBy": ""
+  }
+ ],
+ "actions": [],
+ "imports": [
+  {
+   "id": "112100000001",
+   "name": "Load Deals",
+   "importType": "MODULE_DATA"
+  },
+  {
+   "id": "112100000002",
+   "name": "Load Credits",
+   "importType": "MODULE_DATA"
+  }
+ ],
+ "exports": [
+  {
+   "id": "116100000001",
+   "name": "Export Payouts",
+   "exportType": "TABULAR_MULTI_COLUMN"
+  }
+ ],
+ "processes": [
+  {
+   "id": "118100000001",
+   "name": "Refresh Comp"
+  }
+ ],
+ "versions": [
+  {
+   "id": "107100000001",
+   "name": "Actual",
+   "isCurrent": true,
+   "isActual": true,
+   "switchover": null,
+   "formula": null
+  }
+ ],
+ "calendar": {
+  "calendarType": "Calendar Months/Quarters/Years",
+  "fiscalYear": {
+   "year": "FY26",
+   "startDate": "2026-01-01",
+   "endDate": "2026-12-31"
+  },
+  "pastYearsCount": 0,
+  "currentPeriod": {
+   "periodText": "Nov 26",
+   "lastDay": "2026-11-30",
+   "calendarType": "Calendar Months/Quarters/Years"
+  }
+ }
+}
