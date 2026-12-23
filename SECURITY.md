@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please **don't open a public issue** for a security problem. Use GitHub's private reporting instead: on this repository, open **Security → Report a vulnerability**. Include what you found, how to reproduce it, and what it could let someone do.
+Please **don't open a public issue** for a security problem. Use GitHub's private reporting instead: [report a vulnerability](https://github.com/Techcatchers/inceptiq/security/advisories/new). Include what you found, how to reproduce it, and what it could let someone do.
 
 Reports are read as soon as a maintainer can. Fixes are released on `main` and described in a security advisory, with credit to you if you'd like it.
 

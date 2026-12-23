@@ -24,7 +24,9 @@ READS = frozenset({"USAGE", "SELECT", "SHOW VIEW", "SHOW DATABASES"})
 ``TRIGGER``, ``CREATE ROUTINE``, a dynamic one…) refuses it. An allow-list, so a
 privilege MySQL adds later is refused until it's known to read only."""
 _GRANT = re.compile(r"^GRANT (?P<privs>.+?) ON .+? TO ", re.IGNORECASE)
-_ROLE = re.compile(r"^GRANT (?P<roles>[^ ]+(?:, ?[^ ]+)*) TO ", re.IGNORECASE)
+_ROLE = re.compile(r"^GRANT (?P<roles>.+) TO ", re.IGNORECASE)
+"""What is granted without an ``ON``: a role, by any name, so one we can't read
+(``_ROLE_NAME``) refuses the user and is never skipped."""
 _ROLE_NAME = re.compile(r"^`[^`]+`(@`[^`]*`)?$")
 """A role as the server prints it, quoted: the only text read back into a statement."""
 ESTIMATES = """
