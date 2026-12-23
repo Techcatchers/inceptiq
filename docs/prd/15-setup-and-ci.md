@@ -29,8 +29,9 @@ The config is `.pre-commit-config.yaml`.
 - **On commit:** whitespace, YAML, TOML and JSON checks, the large-file guard, gitleaks, ruff, pyright, the import contracts, module length, ESLint, Prettier and `tsc`.
 - **On the commit message:** the subject is a Conventional Commit (§10).
 - **On push:** `make test-unit`.
+- **Your own private names, optional:** put names that must never be published, one a line, in `.git/info/vendor-denylist`. A commit that adds a file holding one is refused. Git never commits that file, so the list stays on your machine, and CI can't check it.
 
-CI runs the same checks, so `--no-verify` only moves the failure. Hook revisions change only through `pre-commit autoupdate`, in their own PR.
+CI runs the other checks too, so `--no-verify` only moves the failure. Hook revisions change only through `pre-commit autoupdate`, in their own PR.
 
 ## 5. Instructions for coding agents
 

@@ -33,6 +33,13 @@ repos:
       - id: ruff-format
   - repo: local
     hooks:
+      # Names that must never be published live untracked in .git/info, so the list itself is never
+      # committed. No list, no check (PRD 15 §4).
+      - id: private-names
+        name: no private names (.git/info/vendor-denylist)
+        entry: sh -c 'f=$(git rev-parse --git-path info/vendor-denylist); p=$(grep -v "^[[:space:]]*$" "$f" 2>/dev/null) || exit 0; grep -n -i -I -F -e "$p" -- "$@"; [ $? -eq 1 ]' --
+        language: system
+        types: [text]
       - id: pyright
         name: pyright (same config as Pylance)
         entry: uv run pyright
