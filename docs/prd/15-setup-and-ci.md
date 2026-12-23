@@ -48,6 +48,7 @@ CI runs the other checks too, so `--no-verify` only moves the failure. Hook revi
 
 | Job | What it runs |
 |---|---|
+| `changes` | Whether only the docs changed (`scripts/docs_only.py`). If so, every job below `workflows` is skipped, and a skipped job counts as passed |
 | `commits` | Pull requests only: every subject is a Conventional Commit (§10) |
 | `workflows` | actionlint and zizmor over the workflows themselves |
 | `python` | ruff, format check, pyright, import contracts, module length, unit tests with coverage, the critical-coverage gate |
