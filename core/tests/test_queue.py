@@ -3,6 +3,7 @@ and runs a job, refuses a key that is queued, and fails at boot without Redis.""
 
 import asyncio
 import os
+import signal
 import uuid
 from collections.abc import AsyncIterator
 
@@ -166,3 +167,18 @@ async def test_a_job_that_ended_before_its_abort_was_seen_frees_its_key(
     assert found is not None
     await opened.redis.setex(found.abort_id, 5, "aborted")  # pyright: ignore[reportAttributeAccessIssue, reportUnknownMemberType]
     assert await queue.enqueue(add, key=key, slot=key, a=2, b=2) is True
+
+
+async def test_a_worker_leaves_the_process_its_stop_signal(connected: None) -> None:
+    """saq's own handler would replace ours: SIGTERM then stopped one queue of the
+    four, and the process waited until it was killed."""
+    stop = asyncio.Event()
+    loop = asyncio.get_running_loop()
+    loop.add_signal_handler(signal.SIGTERM, stop.set)
+    try:
+        async with queue.worker([add]), queue.worker([add], queue="trial"):
+            await asyncio.sleep(0.2)  # both have started
+            os.kill(os.getpid(), signal.SIGTERM)
+            await asyncio.wait_for(stop.wait(), 2)
+    finally:
+        loop.remove_signal_handler(signal.SIGTERM)

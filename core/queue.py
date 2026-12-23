@@ -172,6 +172,12 @@ async def enqueue(
     return queued is not None
 
 
+class _Worker(Worker[Context]):
+    SIGNALS = ()
+    """None: ``start`` would replace the process's own SIGTERM handler with one that
+    stops this queue alone."""
+
+
 async def _beat(job: SaqJob) -> None:
     """Stamp ``touched`` (the sweep's sign of life) every ``heartbeat / 2`` until
     cancelled. A failed stamp (a Redis blip) is logged and the loop goes on: dying here
@@ -232,7 +238,7 @@ async def worker(
     crons = [
         CronJob(_adapt(job)[1], cron=spec, timeout=JOB_TIMEOUT_S) for job, spec in cron
     ]
-    running = Worker(
+    running = _Worker(
         opened,
         functions=[_adapt(job) for job in jobs],
         concurrency=concurrency,
