@@ -116,7 +116,7 @@ A PR that imports a wrapped library outside its facade fails CI.
    - `before_tool_callback` blocks writes outside the scopes granted and enforces the per-run token cap;
    - `after_model_callback` validates the schema and strips PII.
 6. **Built-in Google tools** (Search, Code Execution) allow only one per agent and mostly can't sit in sub-agents. Where needed, wrap one in a small Gemini sub-agent behind `AgentTool`.
-7. **Tracing:** `--otel_to_cloud` sends traces to Cloud Trace. Each `agent_run` row stores its `trace_id`. `adk web` is for local debugging and for showing an agent's trajectory.
+7. **Tracing** is ours, not ADK's (16 §6, [ADR 0020](../adr/0020-tracing.md)): a job, its agent runs and their model calls are one trace, and each `agent_run` row stores its `trace_id`. ADK's own spans can quote a prompt, so they go nowhere.
 
 **Models.** Every model goes through **LiteLLM** (`core/llm`):
 - Agents and code ask for a **model alias**, never a provider model ID.

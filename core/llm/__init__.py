@@ -13,13 +13,10 @@ Note: routing and metering only. Token caps and budgets land with the second age
 
 import asyncio
 import os
-from collections.abc import Awaitable, Generator, Iterator, Sequence
-from contextlib import contextmanager
-from contextvars import ContextVar
-from dataclasses import dataclass, field
+from collections.abc import Awaitable, Iterator, Sequence
 from functools import cache
 from pathlib import Path
-from typing import Any, TypedDict, cast
+from typing import Any, cast
 
 import yaml
 from litellm.exceptions import AuthenticationError
@@ -28,94 +25,15 @@ from litellm.litellm_core_utils.logging_worker import (  # pyright: ignore[repor
 )
 from litellm.router import Router
 
+from core.llm.meter import Meter as Meter
+from core.llm.meter import Spent as Spent
+from core.llm.meter import metered as metered
+from core.llm.meter import record, traced, tried
+from core.llm.meter import refused as refused
 from core.llm.tries import DeadlineError, counting, watch
 
 CONFIG_DIR = Path(__file__).resolve().parents[2] / "config"
 _ENV_REF = "os.environ/"
-
-
-class Spent(TypedDict):
-    tokens_in: int
-    tokens_out: int
-    cost_microusd: int
-    tries: int
-    refusals: int
-    refused: list[str] | None
-
-
-@dataclass
-class Meter:
-    """What the completions inside one ``metered()`` block used. Cost is in millionths of
-    a dollar, an integer like all money here."""
-
-    calls: int = 0
-    tokens_in: int = 0
-    tokens_out: int = 0
-    cost_microusd: int = 0
-    tries: int = 1
-    """The most tries the Router took on any one call inside: 1 when none failed. A
-    failed call counts too, so a run that ended on a provider error says how often."""
-    refusals: int = 0
-    """Replies refused and asked again inside (``core.agents.runtime``'s retry)."""
-    problems: list[str] = field(default_factory=list[str])
-    """Why each reply inside was refused, the last one's too: our checks' and the
-    schema's words, which can quote the reply. Stored for admins
-    (``agent_run.refused``), never logged."""
-
-    def spent(self) -> Spent:
-        """The ``agent_run`` columns this meter fills."""
-        return Spent(
-            tokens_in=self.tokens_in,
-            tokens_out=self.tokens_out,
-            cost_microusd=self.cost_microusd,
-            tries=self.tries,
-            refusals=self.refusals,
-            refused=list(self.problems) or None,  # capped where it's stored
-        )
-
-
-_meters: ContextVar[tuple[Meter, ...]] = ContextVar("llm_meters", default=())
-
-
-@contextmanager
-def metered() -> Generator[Meter]:
-    """Add up every completion made inside the block, in this task and its children.
-    Blocks nest: a completion counts on every enclosing meter, so an eval's meter
-    around a pipeline sees the calls each agent run meters on its own."""
-    meter = Meter()
-    token = _meters.set((*_meters.get(), meter))
-    try:
-        yield meter
-    finally:
-        _meters.reset(token)
-
-
-def refused(problem: str, *, again: bool = True) -> None:
-    """One reply refused, with why, on every enclosing meter; ``again`` when it was
-    asked again (``refusals``), false for a last reply whose problems are only kept.
-    Never logged: ``problem`` can quote the reply."""
-    for meter in _meters.get():
-        meter.refusals += again
-        meter.problems.append(problem)
-
-
-def _tried(tries: int) -> None:
-    for meter in _meters.get():
-        meter.tries = max(meter.tries, tries)
-
-
-def _record(response: Any) -> None:  # Any: LiteLLM's ModelResponse
-    usage: object = getattr(response, "usage", None)
-    hidden = cast("dict[str, object]", getattr(response, "_hidden_params", None) or {})
-    cost = hidden.get("response_cost")
-    tokens_in = int(cast("int", getattr(usage, "prompt_tokens", 0) or 0))
-    tokens_out = int(cast("int", getattr(usage, "completion_tokens", 0) or 0))
-    for meter in _meters.get():
-        meter.calls += 1
-        meter.tokens_in += tokens_in
-        meter.tokens_out += tokens_out
-        if isinstance(cost, (int, float)):
-            meter.cost_microusd += round(cost * 1_000_000)
 
 
 class ModelConfigError(Exception):
@@ -395,6 +313,10 @@ async def _bounded[T](alias: str, call: Awaitable[T]) -> T:
         raise
 
 
+def _reply(response: Any) -> str | None:  # Any: LiteLLM's ModelResponse
+    return response.choices[0].message.content if response.choices else None
+
+
 async def acompletion(alias: str, **kwargs: Any) -> Any:
     """One chat completion on ``alias``; ``kwargs`` are LiteLLM's (messages, tools and so on).
 
@@ -405,16 +327,18 @@ async def acompletion(alias: str, **kwargs: Any) -> Any:
         raise ModelConfigError(
             f"unknown model alias {alias!r}; aliases live in {MODELS_YAML.name}"
         )
-    # LiteLLM leaves its **kwargs untyped, so the overloads are partly unknown to pyright.
-    with counting(alias) as count:
-        call = router().acompletion(model=alias, **kwargs)  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
-        try:
-            response = await _bounded(alias, call)  # pyright: ignore[reportUnknownArgumentType, reportUnknownVariableType]
-        except Exception as error:  # LiteLLM's hook counted each failed try
-            _tried(max(count.tries + isinstance(error, DeadlineError), 1))
-            raise
-    _tried(count.tries + 1)
-    _record(response)
+    with traced("chat", alias, kwargs.get("messages")) as span:
+        # LiteLLM leaves its **kwargs untyped, so the overloads are partly unknown to pyright.
+        with counting(alias) as count:
+            call = router().acompletion(model=alias, **kwargs)  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
+            try:
+                response = await _bounded(alias, call)  # pyright: ignore[reportUnknownArgumentType, reportUnknownVariableType]
+            except Exception as error:  # LiteLLM's hook counted each failed try
+                tried(max(count.tries + isinstance(error, DeadlineError), 1))
+                raise
+        tried(count.tries + 1)
+        record(response)
+        span.text("output", _reply(response))
     return response  # pyright: ignore[reportUnknownVariableType]
 
 
@@ -468,7 +392,7 @@ async def _embed_one(text: str, gate: asyncio.Semaphore) -> list[float]:
         with counting(EMBED):
             call = _embed_router().aembedding(model=EMBED, input=[text])  # pyright: ignore[reportUnknownMemberType]
             response = await _bounded(EMBED, call)
-    _record(response)
+    record(response)
     data = cast("list[Any]", response.data)  # pyright: ignore[reportUnknownMemberType] - LiteLLM's Embedding objects
     (item,) = data  # one text in, one vector out, or it isn't what was asked
     return [float(x) for x in cast("list[float]", item.embedding)]
@@ -486,13 +410,14 @@ async def embed(texts: Sequence[str]) -> list[list[float]]:
             Nothing is retried here beyond the Router's own ``num_retries``.
     """
     gate = asyncio.Semaphore(_EMBED_AT_ONCE)
-    try:  # the first failure cancels the rest
-        async with asyncio.TaskGroup() as group:
-            tasks = [group.create_task(_embed_one(t, gate)) for t in texts]
-    except ExceptionGroup as failed:
-        first = failed.exceptions[0]
-        msg = f"embedding failed ({type(first).__name__})"
-        raise EmbedError(msg) from first
+    with traced("embeddings", EMBED, texts):
+        try:  # the first failure cancels the rest
+            async with asyncio.TaskGroup() as group:
+                tasks = [group.create_task(_embed_one(t, gate)) for t in texts]
+        except ExceptionGroup as failed:
+            first = failed.exceptions[0]
+            msg = f"embedding failed ({type(first).__name__})"
+            raise EmbedError(msg) from first
     return [task.result() for task in tasks]
 
 

@@ -23,12 +23,11 @@ Every figure is a sandbox result (rule 3); refused logic is recorded, and its ce
 read ``not_run`` (``refused``). Logs carry counts only, never code, records or text.
 """
 
-import uuid
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 
-from core import queue
+from core import queue, tracing
 from core.agents.protolab import agent, cells
 from core.agents.protolab.accept import reads
 from core.agents.protolab.pick import Pick
@@ -352,8 +351,10 @@ async def rederive(
     contract superseded or unsigned, or a system with no connection is left alone. A
     failed sync, a code index missing or unreadable, the sandbox down or provider errors
     store nothing, so Run checks queues it again."""
-    trace = traceparent.split("-")[1] if traceparent else uuid.uuid4().hex
-    with bound(cr_id=cr_id, request_id=request_id, trace_id=trace):
+    with (
+        tracing.job("rederive", traceparent, cr_id=cr_id) as trace,
+        bound(cr_id=cr_id, request_id=request_id, trace_id=trace),
+    ):
         started = await _start(cr_id, system, commit)
         if isinstance(started, str):
             log.info("contract.rederived", outcome="skipped", attrs={"reason": started})

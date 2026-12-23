@@ -96,6 +96,7 @@ Logs are JSON lines, kept to 50 MB a service. [PRD 16](prd/16-logging-and-debugg
   ```
 
 - **The network inside Docker** is `192.168.213.0/24`. If your own network uses that range, set `IQ_DOCKER_SUBNET` to a free one.
+- **To see where time and money go,** send traces to an OpenTelemetry backend you run or trust: set `OTEL_EXPORTER_OTLP_ENDPOINT` in `.env`, and `OTEL_EXPORTER_OTLP_HEADERS` for its key. They hold names, IDs, counts and timings, never a prompt or a reply.
 
 ## Before you rely on it
 

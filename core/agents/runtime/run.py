@@ -13,7 +13,7 @@ from google.adk.runners import InMemoryRunner
 from google.genai import types
 from pydantic import BaseModel, ValidationError
 
-from core import llm
+from core import llm, tracing
 from core.agents.clip import CLIPPED
 from core.agents.runtime import AliasLlm
 from core.logging import get_logger
@@ -217,7 +217,7 @@ async def run[T: BaseModel](
         SchemaInvalidError: the reply and its one retry both failed.
         Exception: the model call failed (the router has already retried it).
     """
-    with llm.metered() as meter:
+    with tracing.agent(spec.name, spec.version), llm.metered() as meter:
         reply, shape = await _reply(spec, instruction, message)  # pyright: ignore[reportArgumentType]
         first = _parse(spec, reply, context, check)
         if not isinstance(first, str):

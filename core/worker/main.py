@@ -27,7 +27,7 @@ import tempfile
 from contextlib import closing
 from pathlib import Path
 
-from core import blobs, index_store, llm, queue
+from core import blobs, index_store, llm, queue, tracing
 from core.agents.logiq import linker
 from core.cr import explore_map, intake, prototype, rederive, suggest
 from core.cr.explore import explore
@@ -160,6 +160,7 @@ async def run(stop: asyncio.Event) -> None:
     configure_logging(
         json_format=settings.log_format == "json", level=settings.log_level
     )
+    traces = tracing.configure()  # a malformed setting stops the worker here
     registry: Registry | None = None
     try:
         registry = Registry.load(
@@ -213,7 +214,7 @@ async def run(stop: asyncio.Event) -> None:
             ),
         ):
             jobs = len(JOBS) + len(INDEX_JOBS) + len(sync_queue.TICKET_JOBS) + 1
-            log.info("app.started", service="worker", jobs=jobs)
+            log.info("app.started", service="worker", jobs=jobs, tracing=traces)
             await stop.wait()
     finally:
         await queue.disconnect()
