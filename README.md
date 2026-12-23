@@ -6,7 +6,7 @@ See what a change to your pricing, commission or planning rules really does, bef
 <p align="center">
 <a href="https://github.com/Techcatchers/inceptiq/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Techcatchers/inceptiq/actions/workflows/ci.yml/badge.svg?branch=main"></a>
 <a href="https://github.com/Techcatchers/inceptiq/actions/workflows/security.yml"><img alt="Security" src="https://github.com/Techcatchers/inceptiq/actions/workflows/security.yml/badge.svg?branch=main"></a>
-<a href="https://scorecard.dev/viewer/?uri=github.com/Techcatchers/inceptiq"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/Techcatchers/inceptiq/badge"></a>
+<a href="https://scorecard.dev/viewer/?uri=github.com/Techcatchers/inceptiq"><img alt="OpenSSF Scorecard" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.scorecard.dev%2Fprojects%2Fgithub.com%2FTechcatchers%2Finceptiq%2F&query=%24.score&label=openssf%20scorecard&color=blue"></a>
 <a href="LICENSE"><img alt="Apache 2.0 licence" src="https://img.shields.io/badge/licence-Apache--2.0-blue"></a>
 <img alt="Python 3.14" src="https://img.shields.io/badge/python-3.14-3776AB?logo=python&logoColor=white">
 <img alt="Node 24" src="https://img.shields.io/badge/node-24-5FA04E?logo=nodedotjs&logoColor=white">
