@@ -112,11 +112,12 @@ export function useSyncNow(projectId: string, connectionId: string) {
   });
 }
 
+type StartConnect = { plugin: string; returnTo?: string };
+
 /** Leaves for the vendor's sign-in. A reconnect remembers where it started, to come back there. */
 export function useStartConnect(projectId: string) {
   return useMutation({
-    mutationFn: ({ plugin }: { plugin: string; returnTo?: string }) =>
-      startConnect(projectId, plugin),
+    mutationFn: ({ plugin }: StartConnect) => startConnect(projectId, plugin),
     onSuccess: ({ redirect_url }, { returnTo }) => {
       if (returnTo) rememberReturn(returnTo);
       leaveFor(redirect_url);

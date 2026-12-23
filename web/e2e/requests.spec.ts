@@ -191,7 +191,7 @@ test("Simulate shows readings A–D from the engine, and a threshold what-if ask
   ] as const) {
     await expect(
       readings.getByRole("row", {
-        name: new RegExp(`^${reading} ·.*${payout.replace("$", "\\$")}`),
+        name: new RegExp(`^${reading} ·.*${payout.replaceAll("$", "\\$")}`),
       }),
     ).toBeVisible();
   }
