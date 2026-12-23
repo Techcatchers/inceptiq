@@ -94,8 +94,8 @@ function replacedWords(notice: Extract<LineageNotice, { kind: "part" | "whole" }
   if (notice.kind === "whole")
     return (
       <p>
-        <strong className="font-semibold">Replaced by {contractLinks(groups)}</strong>
-        , <When at={notice.replaced.at} />. {andList(groups.flatMap((g) => g.labels))}{" "}
+        <strong className="font-semibold">Replaced by {contractLinks(groups)}</strong>,{" "}
+        <When at={notice.replaced.at} />. {andList(groups.flatMap((g) => g.labels))}{" "}
         {groups.flatMap((g) => g.labels).length === 1 ? "is" : "are"} checked against{" "}
         <WithIds text={now} />
         &apos;s contract now. {own} stays as it was signed, on the Contract tab. To change this

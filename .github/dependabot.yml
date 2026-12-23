@@ -18,6 +18,10 @@ updates:
     ignore: # Node majors move by hand, together, to the next LTS
       - dependency-name: "@types/node"
         update-types: [version-update:semver-major]
+      - dependency-name: typescript # until typescript-eslint supports TypeScript 7
+        update-types: [version-update:semver-major]
+      - dependency-name: jsdom # Vitest 5.1 can't read this one's Blobs
+        versions: ["31.3.0"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
