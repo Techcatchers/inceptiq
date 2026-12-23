@@ -18,7 +18,7 @@ dependencies = [
   "sqlalchemy[asyncio]>=2.1.10",  # ADR 0002 §1: only core/db imports it
   "psycopg[binary]>=3.3.10",
   "alembic>=1.20",
-  "saq[redis]>=0.26",  # ADR 0004 §4: the queue; only core/queue imports saq, only core/redis imports redis
+  "saq[redis]>=0.26.5",  # ADR 0004 §4: the queue; only core/queue imports saq, only core/redis imports redis
   "google-cloud-storage>=3.17",  # ADR 0018: only core/blobs imports it
   "requests>=2.32",  # ADR 0018: the storage library's transport; only core/blobs imports it
 ]
