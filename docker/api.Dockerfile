@@ -9,7 +9,7 @@
 FROM scratch AS uv-seed
 
 # uv as CI pins it (UV_VERSION), so the seeded cache's format is the one this uv reads.
-FROM ghcr.io/astral-sh/uv:0.9.21-python3.14-trixie-slim AS build
+FROM ghcr.io/astral-sh/uv:0.14.0-python3.14-trixie-slim AS build
 WORKDIR /app
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=0
 # What is still downloaded waits longer and retries more than uv's 30 s and 3.
