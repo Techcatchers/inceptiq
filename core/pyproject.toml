@@ -5,7 +5,7 @@ name = "inceptiq-core"
 version = "0.1.0.dev1"
 requires-python = ">=3.14,<3.15"
 dependencies = [
-  "fastapi>=0.162",
+  "fastapi>=0.168.1",
   "uvicorn[standard]>=0.54",
   "pydantic>=2.14",
   "pydantic-settings>=2.16",

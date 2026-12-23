@@ -37,7 +37,7 @@ members = ["core", "core/integrations/sdk", "plugins/*", "evals", "synthetic"]
 [dependency-groups]
 # Exact pins for the gate tools (verified 7 Nov 2026); the rest are locked by uv.lock.
 dev = [
-  "ruff==0.17.4",
+  "ruff==0.17.7",
   "pyright==1.1.414",
   "pre-commit>=4.7",
   "import-linter",
