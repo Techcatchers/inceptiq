@@ -44,7 +44,7 @@ make e2e            # browser tests, if you changed web/; needs `make up`
 - Go through [`docs/SELF_REVIEW.md`](docs/SELF_REVIEW.md). It's the list reviewers use.
 - **Changing an agent, a prompt or a model** needs its eval run: `make eval AGENT=logiq SUBSET=5`. That calls real models and costs money, so if you can't run it, say so and a maintainer will.
 
-CI has to be green before a merge, and a maintainer reviews every pull request.
+CI has to be green before a merge (a change to the docs alone skips the long checks), and a maintainer reviews every pull request.
 
 ## What never goes in
 

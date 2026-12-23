@@ -1,5 +1,7 @@
 # Every pull request and main (PRD 15 §6). No job needs a secret, so a fork's pull request
-# runs them all. Actions are pinned by commit; Dependabot moves the pins.
+# runs them all. A change to the docs alone skips the long ones: a job skipped by its `if`
+# counts as passed, so a required check never waits for it. Actions are pinned by commit;
+# Dependabot moves the pins.
 name: CI
 
 on:
@@ -23,6 +25,19 @@ env:
   UV_HTTP_TIMEOUT: "120"
 
 jobs:
+  changes:
+    name: What changed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      docs-only: ${{ steps.changes.outputs.docs-only }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0, persist-credentials: false }
+      - id: changes # a pull request's HEAD is its merge into the base, HEAD^1
+        env: { BASE: "${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}" }
+        run: echo "docs-only=$(python3 scripts/docs_only.py "$BASE")" | tee -a "$GITHUB_OUTPUT"
+
   commits:
     name: Conventional Commits
     if: github.event_name == 'pull_request'
@@ -57,6 +72,8 @@ jobs:
 
   python:
     name: Python (lint, types, contracts, tests)
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.docs-only != 'true' }} # runs if `changes` failed
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -76,6 +93,8 @@ jobs:
 
   python-integration:
     name: Python (Postgres, Redis, storage, plugins)
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.docs-only != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     services:
@@ -107,6 +126,8 @@ jobs:
 
   web:
     name: Web (lint, types, tests, build)
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.docs-only != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     defaults: { run: { working-directory: web } }
@@ -121,6 +142,8 @@ jobs:
 
   openapi-drift:
     name: API types are up to date
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.docs-only != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -137,6 +160,8 @@ jobs:
 
   terraform:
     name: Terraform (format and validate)
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.docs-only != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -148,6 +173,8 @@ jobs:
 
   images:
     name: Images (build and scan)
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.docs-only != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -159,6 +186,8 @@ jobs:
 
   quickstart:
     name: Quickstart, as the README says
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.docs-only != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -177,6 +206,8 @@ jobs:
 
   production:
     name: Production stack
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.docs-only != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
