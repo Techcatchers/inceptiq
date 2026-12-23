@@ -2,6 +2,7 @@
 the duration and the try number, and never the prompt (PRD 16 §3). Offline."""
 
 import asyncio
+import time
 from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -101,29 +102,32 @@ def test_the_hook_is_registered_once() -> None:
     assert len(tries.hooks()) == 1
 
 
-@pytest.mark.skip(
-    reason="timing-dependent: duration_ms can read 2 against its floor of 40, since "
-    "something before the try uses up the 0.05 s timeout. Fix the floor, then restore."
-)
 @pytest.mark.anyio
 async def test_a_try_cancelled_from_outside_logs_cancelled_and_still_raises() -> None:
     """A job's timeout or Stop cancels the try, so LiteLLM's hook never runs."""
-    llm.aliases()  # warm: a cold config read would eat the timeout
-    with captured() as lines, pytest.raises(TimeoutError):
-        async with asyncio.timeout(0.05):
-            await llm.acompletion(
+    with captured() as lines:
+        call = asyncio.create_task(
+            llm.acompletion(
                 "fast",
                 messages=[{"role": "user", "content": PROMPT}],
                 mock_response="late",
                 mock_delay=5,
             )
+        )
+        await asyncio.sleep(0)  # runs the call to its first wait: its try is under way
+        began = time.monotonic()
+        await asyncio.sleep(0.05)
+        waited_ms = (time.monotonic() - began) * 1000
+        call.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await call
     (line,) = [line for line in lines if line["event"] == "model.call_failed"]
     assert (line["error"], line["attrs"]) == (
         {"kind": "cancelled"},
         {"model": "fast", "try": 1},
     )
     assert isinstance(line["duration_ms"], int)
-    assert 40 <= line["duration_ms"] < 5000
+    assert int(waited_ms) <= line["duration_ms"] < 5000
     assert PROMPT not in str(lines)
 
 
