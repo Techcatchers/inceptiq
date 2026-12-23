@@ -16,7 +16,7 @@ dependencies = [
   "litellm==1.109.5",    # PRD 13 §1: exact pin; past the known vulnerabilities (pip-audit, 4 Dec), the first to allow filelock 4 (its fix), within aiplatform[evaluation] 2.11's >=1.106.5,<1.110
   "pyyaml>=6.0.2",       # config/models.yaml
   "sqlalchemy[asyncio]>=2.1",  # ADR 0002 §1: only core/db imports it
-  "psycopg[binary]>=3.2",
+  "psycopg[binary]>=3.3.10",
   "alembic>=1.20",
   "saq[redis]>=0.26",  # ADR 0004 §4: the queue; only core/queue imports saq, only core/redis imports redis
   "google-cloud-storage>=3.17",  # ADR 0018: only core/blobs imports it
