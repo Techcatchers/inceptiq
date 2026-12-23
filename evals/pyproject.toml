@@ -6,7 +6,7 @@ version = "0.1.0.dev1"
 requires-python = ">=3.14,<3.15"
 dependencies = [
   "google-adk[eval]==2.14.0",     # AgentEvaluator and the user simulator (PRD 08 §3); pinned as in core
-  "google-cloud-bigquery>=3.47",  # upload_results.py is its only importer
+  "google-cloud-bigquery>=3.47.2",  # upload_results.py is its only importer
 ]
 
 [tool.uv]

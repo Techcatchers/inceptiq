@@ -13,7 +13,7 @@ dependencies = [
     "pymysql>=1.2",
     # Google's maintained dialect keeps BigQuery behind the SDK's SQLAlchemy facade;
     # application default credentials avoid storing a service-account key in INCEPTIQ.
-    "sqlalchemy-bigquery>=1.18,<2",
+    "sqlalchemy-bigquery>=1.19.0,<2",
 ]
 
 [project.entry-points."inceptiq.integrations"]
