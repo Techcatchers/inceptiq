@@ -6,7 +6,7 @@ version = "0.2.0.dev1"
 description = "INCEPTIQ plugin SDK"
 requires-python = ">=3.14,<3.15"
 dependencies = [
-  "pydantic>=2.14",  # ADR 0001 §1
+  "pydantic>=2.14.4",  # ADR 0001 §1
   "httpx>=0.28",     # ADR 0002 §5: inceptiq_sdk.http, the plugins' only HTTP client
   "tenacity>=9.1",
   "sqlalchemy>=2.1",  # ADR 0013 §1: inceptiq_sdk.sql, the plugins' only way to a database
@@ -16,7 +16,7 @@ dependencies = [
 testkit = ["pytest>=9.2", "anyio>=4.16"]  # inceptiq_sdk.testkit (ADR 0001 §5)
 
 [build-system]
-requires = ["uv_build>=0.13.7,<0.14"]
+requires = ["uv_build>=0.13.16,<0.14"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
