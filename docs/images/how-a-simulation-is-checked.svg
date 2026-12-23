@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 268" width="920" height="268" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">How a simulation is checked</title>
+  <desc id="d">Model 1 writes the frame, its cases and a program. Model 2, given the frame, adds its own edge cases and writes its own program. The sandbox runs both programs on every case, with no network. A third model judges both blind, twice, with the order swapped. Code picks the better one from the scores, or asks you when it's close.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8A837A"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="919" height="267" rx="12" fill="#FFFDFB" stroke="#E8E2D8"/>
+  <rect x="28" y="28" width="212" height="88" rx="10" fill="#EAF1F2" stroke="#3D6670"/>
+  <text x="42" y="56" font-size="16" font-weight="600" fill="#1C1A17">Model 1</text>
+  <text x="42" y="81" font-size="14" fill="#57514A">writes the frame, its cases</text>
+  <text x="42" y="101" font-size="14" fill="#57514A">and a program</text>
+  <rect x="28" y="152" width="212" height="88" rx="10" fill="#F1EFF6" stroke="#5E5485"/>
+  <text x="42" y="180" font-size="16" font-weight="600" fill="#1C1A17">Model 2</text>
+  <text x="42" y="205" font-size="14" fill="#57514A">adds its own edge cases,</text>
+  <text x="42" y="225" font-size="14" fill="#57514A">and its own program</text>
+  <path d="M134 116V149" fill="none" stroke="#8A837A" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="146" y="139" font-size="14" fill="#57514A">the frame</text>
+  <rect x="292" y="82" width="178" height="104" rx="10" fill="#FAF7F3" stroke="#E8E2D8"/>
+  <text x="306" y="110" font-size="16" font-weight="600" fill="#1C1A17">Sandbox</text>
+  <text x="306" y="135" font-size="14" fill="#57514A">runs both programs on</text>
+  <text x="306" y="155" font-size="14" fill="#57514A">every case, with no</text>
+  <text x="306" y="175" font-size="14" fill="#57514A">network</text>
+  <path d="M240 72H266V120H289" fill="none" stroke="#8A837A" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M240 196H266V148H289" fill="none" stroke="#8A837A" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="506" y="82" width="184" height="104" rx="10" fill="#F4ECF1" stroke="#7A4D6E"/>
+  <text x="520" y="110" font-size="16" font-weight="600" fill="#1C1A17">Blind judge</text>
+  <text x="520" y="135" font-size="14" fill="#57514A">a third model scores</text>
+  <text x="520" y="155" font-size="14" fill="#57514A">both, twice, with the</text>
+  <text x="520" y="175" font-size="14" fill="#57514A">order swapped</text>
+  <path d="M473 134H503" fill="none" stroke="#8A837A" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="726" y="82" width="166" height="104" rx="10" fill="#E9F4F0" stroke="#17584A"/>
+  <text x="740" y="110" font-size="16" font-weight="600" fill="#1C1A17">Code picks</text>
+  <text x="740" y="135" font-size="14" fill="#57514A">the better one, or</text>
+  <text x="740" y="155" font-size="14" fill="#57514A">asks you when it’s</text>
+  <text x="740" y="175" font-size="14" fill="#57514A">close</text>
+  <path d="M693 134H723" fill="none" stroke="#8A837A" stroke-width="1.5" marker-end="url(#a)"/>
+</svg>

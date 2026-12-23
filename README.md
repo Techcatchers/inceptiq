@@ -53,8 +53,6 @@ INCEPTIQ brings those rules together, gets each department's answer and signatur
 7. **Check.** The new code or planning model is tested against the contract, so you know that what was built is what was signed.
 8. **Learn.** Every question, answer and signature is kept, with who and when. A later request reuses those decisions, and is checked against the contracts already signed.
 
-**No AI model ever states a figure.** Models write small programs from the sources they cite, a locked-down sandbox with no network runs them, and code compares the results. Two models work independently, and a third, which can't tell whose work is whose, judges the differences. When they disagree on something that matters, you're asked.
-
 It's built with FastAPI, Postgres, Redis, Google ADK, LiteLLM and Next.js. [The architecture](docs/prd/06-architecture.md) has the detail.
 
 <details>
@@ -63,6 +61,20 @@ It's built with FastAPI, Postgres, Redis, Google ADK, LiteLLM and Next.js. [The 
 ![The functions a commission change touches, what each one does, the lines cited, who worked on it, and whether it has tests](docs/images/impact.png)
 
 </details>
+
+### How a simulation is checked
+
+**No AI model ever states a figure.** Every number comes from running code, which can be run again without a model. And no model marks its own work:
+
+![Model 1 writes the frame, its cases and a program. Model 2, given the frame, adds its own edge cases and its own program. The sandbox runs both programs on every case, with no network. A third model judges both blind, twice, with the order swapped. Code picks the better one, or asks you when it's close](docs/images/how-a-simulation-is-checked.svg)
+
+1. **Two models work apart.** The first writes the frame: what a record holds, the rules with their sources, and the first cases. The second adds edge cases of its own. Then each writes its own program for how things work today and after the change, without seeing the other's.
+2. **Every case runs through both programs,** in a locked-down sandbox with no network. Code checks each program and marks every result where the two differ.
+3. **A third model judges them blind.** It isn't told which model wrote which, or shown their code. It judges twice, with the order swapped, so coming first is no advantage.
+4. **It scores fixed categories, from 0 to 4:** faithful to the request and its sources, uses the decided rules, handles the edge cases, explains itself clearly, and suggests the right change.
+5. **Code picks the winner** on the first three. If the results differ in a way that matters and the scores are close, it doesn't guess: you're asked.
+
+We test the judge too. On 29 pairs of programs where we know the right answer, it judged the logic correctly 97% to 100% of the time, over three runs.
 
 ## Try it
 
