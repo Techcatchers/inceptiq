@@ -30,8 +30,8 @@ def title_of(text: str) -> str:
     if len(first) <= TITLE_MAX:
         return first
     head = first[:TITLE_MAX]  # its last token is dropped: partial, or no room for "…"
-    cut = re.sub(r"\s+\S*$", "", head).rstrip(" ,;:-")
-    if cut == head or not any(c.isalnum() for c in cut):  # one token, or punctuation
+    cut = head.rpartition(" ")[0].rstrip(" ,;:-")
+    if not any(c.isalnum() for c in cut):  # one token, or punctuation
         cut = head[: TITLE_MAX - 1]  # nothing whole to keep: cut at the limit
     return cut + "…"
 

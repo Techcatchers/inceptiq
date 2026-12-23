@@ -31,8 +31,7 @@ from iq_anaplan.oauth import anaplan_url
 )
 def test_valid_anaplan_origins_are_accepted(url: str) -> None:
     result = anaplan_url(url)
-    assert result.startswith("https://")
-    assert "anaplan.com" in result
+    assert result == url.rstrip("/")
 
 
 # ---------------------------------------------------------------------------

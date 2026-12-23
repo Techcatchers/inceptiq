@@ -4,6 +4,7 @@ lists."""
 
 import os
 import ssl
+import time
 from pathlib import Path
 
 import certifi
@@ -110,12 +111,29 @@ def test_bad_fields_never_validate(bad: dict[str, object]) -> None:
             [],
             ["`writers`@`%`", "`r2`@`%`"],
         ),
+        (  # a space in a role's name: found, so its own grants are read too
+            ["GRANT `erp writers`@`%` TO `iq_reader`@`%`"],
+            [],
+            ["`erp writers`@`%`"],
+        ),
+        (  # a comma: two halves no one can read, which refuses the user
+            ["GRANT `erp,writers`@`%` TO `iq_reader`@`%`"],
+            [],
+            ["`erp", "writers`@`%`"],
+        ),
     ],
 )
 def test_the_grants_parser_finds_writes_and_roles(
     grants: list[str], writes: list[str], roles: list[str]
 ) -> None:
     assert privileges(grants) == (writes, roles)
+
+
+def test_a_hostile_server_cant_stall_the_grants_parser() -> None:
+    line = "GRANT " + "!," * 20_000
+    started = time.perf_counter()
+    assert privileges([line]) == ([], [])
+    assert time.perf_counter() - started < 1
 
 
 def test_the_product_names_mariadb() -> None:
