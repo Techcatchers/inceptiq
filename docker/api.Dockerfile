@@ -9,7 +9,7 @@
 FROM scratch AS uv-seed
 
 # uv as CI pins it (UV_VERSION), so the seeded cache's format is the one this uv reads.
-FROM ghcr.io/astral-sh/uv:0.9.21-python3.14-trixie-slim AS build
+FROM ghcr.io/astral-sh/uv:0.9.21-python3.14-trixie-slim@sha256:8e600cad355d840b3f396afccef5b1765a64555b2b5130f6361e75378cccd2bc AS build
 WORKDIR /app
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=0
 # What is still downloaded waits longer and retries more than uv's 30 s and 3.
@@ -19,7 +19,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,from=uv-seed,target=/uv-seed \
     cp -a /uv-seed/. /root/.cache/uv/ && uv sync --frozen --no-dev --all-packages
 
-FROM python:3.14-slim-trixie AS runtime
+FROM python:3.14-slim-trixie@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76 AS runtime
 # The code index (ADR 0005 §7): git (no git-lfs) and CodeGraph's Linux bundle, pinned by
 # version and SHA-256 (the release's SHA256SUMS), telemetry off. Only the worker runs them.
 ARG CODEGRAPH_VERSION=1.2.0
