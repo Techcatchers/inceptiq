@@ -14,9 +14,9 @@ See what a change to your pricing, commission or planning rules really does, bef
 </p>
 
 <p align="center">
+<a href="#how-it-works"><b>How it works</b></a> ·
 <a href="#try-it"><b>Try it</b></a> ·
 <a href="#what-it-connects-to"><b>Connectors</b></a> ·
-<a href="#how-it-works"><b>How it works</b></a> ·
 <a href="#test-results"><b>Test results</b></a> ·
 <a href="#put-it-on-a-server"><b>Deploy</b></a> ·
 <a href="#documentation"><b>Documentation</b></a> ·
@@ -32,20 +32,30 @@ See what a change to your pricing, commission or planning rules really does, bef
 
 ## Why
 
-"Pay commission on the amended deal amount" sounds clear. Then Sales, Finance and the comp team each read it differently, the rule turns out to live in a planning model *and* a sync job, and the difference shows up in someone's pay.
+A business rule rarely lives in one place. Part of it is in a planning model, part in the code, part in a database, and the reason behind it is in someone's head.
 
-## What it does
+So *"pay commission on the amended deal amount"* sounds clear, until Sales, Finance and the comp team each read it differently. Nobody is sure who has to approve it, and the difference shows up in someone's pay.
 
-INCEPTIQ sits between the request and the build. You describe a change in plain words, and it:
+Then people move on. Someone works out a rule in March and leaves. In October a colleague needs the same change, and starts again from nothing.
 
-1. **Reads the systems you already run:** your code, planning models and databases.
-2. **Asks only what it can't find out,** and asks the person who owns the answer.
-3. **Shows where the change lands,** down to the function and the formula, with the risk.
-4. **Simulates it** on example records, so you see today's result beside the new one.
-5. **Turns the approved behaviour into a contract:** decisions, scenarios, checks and sign-offs that developers build against.
-6. **Remembers it,** so the next request starts from what was already decided.
+INCEPTIQ brings those rules together, gets each department's answer and signature on a change before it's built, and keeps the whole story for whoever comes next.
 
-It only ever reads from your systems. It never writes to them.
+## How it works
+
+![Eight steps, fed by your systems as one knowledge graph and every decision so far. Ask for a change in plain words. LOGIQ clarifies it: finds the rules, then asks what only people know. PROTOLAB simulates today beside after. The business decides, or adds a case or changes a rule and goes round again. Each department involved signs PACTIQ's contract. Developers build it. The contract's checks run on what was built. The next change starts from what was decided](docs/images/how-it-works.svg)
+
+1. **Ask.** Describe the change in plain words. You don't need to know which system holds the rule.
+2. **Clarify.** LOGIQ reads your systems, shows what the change touches, down to the function and the formula, and asks people only what it can't find out.
+3. **Simulate.** PROTOLAB shows today's result beside the new one, on everyday records and the edge cases it found.
+4. **Decide.** Approve the behaviour, add a case of your own, or change an answer. Then it goes round again: more questions if they're needed, and a new simulation.
+5. **Sign.** PACTIQ turns the approved behaviour into a contract: the decisions, the scenarios, the risk and the checks. Every department involved signs it.
+6. **Build.** Developers make the change in your own systems. INCEPTIQ only ever reads from them.
+7. **Check.** The new code or planning model is tested against the contract, so you know that what was built is what was signed.
+8. **Learn.** Every question, answer and signature is kept, with who and when. A later request reuses those decisions, and is checked against the contracts already signed.
+
+**No AI model ever states a figure.** Models write small programs from the sources they cite, a locked-down sandbox with no network runs them, and code compares the results. Two models work independently, and a third, which can't tell whose work is whose, judges the differences. When they disagree on something that matters, you're asked.
+
+It's built with FastAPI, Postgres, Redis, Google ADK, LiteLLM and Next.js. [The architecture](docs/prd/06-architecture.md) has the detail.
 
 <details>
 <summary><b>See where a change lands</b></summary>
@@ -84,17 +94,7 @@ A simulation costs roughly $1 in model use with the recommended setup. Our [test
 
 ## What it connects to
 
-Databases (Postgres, MySQL, SQLite, BigQuery), Azure DevOps Repos, GitHub, Jira and Anaplan. [The connector guide](docs/connectors.md) has the steps for each. Anything else is a small Python package: [add a connector](CONTRIBUTING.md#adding-a-connector).
-
-## How it works
-
-![You ask for a change. LOGIQ reads your systems, finds the logic and asks what it can't find out. PROTOLAB simulates today's result beside the new one: two programs, written apart, run in a locked sandbox and are compared. PACTIQ gets it agreed in a contract, with its risk and sign-offs. Developers build to it, and what was decided is remembered for next time](docs/images/how-it-works.svg)
-
-**No AI model ever states a figure.** Models write small programs from the sources they cite, a locked-down sandbox runs them, and code compares the results. Two models work independently, and a third, which can't tell whose work is whose, judges the differences. When they disagree on something that matters, you're asked.
-
-Every step is recorded: who asked, who answered, what was decided, and on what evidence.
-
-It's built with FastAPI, Postgres, Redis, Google ADK, LiteLLM and Next.js. [The architecture](docs/prd/06-architecture.md) has the detail.
+Databases (Postgres, MySQL, SQLite, BigQuery), Azure DevOps Repos, GitHub, Jira and Anaplan. A CRM or an ERP connects through its database or its code. [The connector guide](docs/connectors.md) has the steps for each. Anything else is a small Python package: [add a connector](CONTRIBUTING.md#adding-a-connector).
 
 ## Test results
 
