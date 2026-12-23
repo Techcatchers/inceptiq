@@ -10,22 +10,31 @@ See what a change to your pricing, commission or planning rules really does, bef
 <a href="LICENSE"><img alt="Apache 2.0 licence" src="https://img.shields.io/badge/licence-Apache--2.0-blue"></a>
 <img alt="Python 3.14" src="https://img.shields.io/badge/python-3.14-3776AB?logo=python&logoColor=white">
 <img alt="Node 24" src="https://img.shields.io/badge/node-24-5FA04E?logo=nodedotjs&logoColor=white">
+<a href="CONTRIBUTING.md"><img alt="Pull requests welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen"></a>
 </p>
 
 <p align="center">
 <a href="#try-it"><b>Try it</b></a> ·
 <a href="#what-it-connects-to"><b>Connectors</b></a> ·
 <a href="#how-it-works"><b>How it works</b></a> ·
+<a href="#test-results"><b>Test results</b></a> ·
 <a href="#put-it-on-a-server"><b>Deploy</b></a> ·
 <a href="#documentation"><b>Documentation</b></a> ·
 <a href="#contributing"><b>Contributing</b></a>
 </p>
 
+> [!TIP]
+> **See it for yourself:** with Docker running, `make quickstart` starts everything and `make demo` adds a sample project. [Here's how](#try-it).
+
 ![Eight example orders, each with today's total, the total after the change, and whether two independent runs agree](docs/images/simulate.png)
 
 <p align="center"><sub>"Apply a 5% loyalty discount to repeat customers, capped at $500 per order". An illustration: the company, the orders and the figures are invented.</sub></p>
 
+## Why
+
 "Pay commission on the amended deal amount" sounds clear. Then Sales, Finance and the comp team each read it differently, the rule turns out to live in a planning model *and* a sync job, and the difference shows up in someone's pay.
+
+## What it does
 
 INCEPTIQ sits between the request and the build. You describe a change in plain words, and it:
 
@@ -69,7 +78,7 @@ Then open **http://localhost:3000** and sign in as `admin`, with the password th
 | Gemini alone | a [Gemini key](https://aistudio.google.com/apikey) |
 | Google Cloud | a project with Vertex AI, and `gcloud` signed in |
 
-A simulation costs roughly $1 in model use with the recommended setup. Our [test results](#how-it-works) were measured with Claude and Gemini on Google Cloud; Gemini alone hasn't been measured yet.
+A simulation costs roughly $1 in model use with the recommended setup. Our [test results](#test-results) were measured with Claude and Gemini on Google Cloud; Gemini alone hasn't been measured yet.
 
 `docker compose down` stops it and keeps your data. Add `-v` to delete the data too.
 
@@ -79,22 +88,23 @@ Databases (Postgres, MySQL, SQLite, BigQuery), Azure DevOps Repos, GitHub, Jira 
 
 ## How it works
 
-```mermaid
-flowchart LR
-    R["A change request"] --> L["<b>LOGIQ</b><br>understands, asks,<br>finds the logic"]
-    S[("Your code, plans<br>and databases")] -. read only .-> L
-    L --> P["<b>PROTOLAB</b><br>simulates today<br>and after"]
-    P <--> X["Sandbox<br>no network, no secrets"]
-    P --> C["<b>PACTIQ</b><br>contract, risk<br>and sign-offs"]
-    C --> D["Developers build to it"]
-    C -. remembered .-> L
-```
+![You ask for a change. LOGIQ reads your systems, finds the logic and asks what it can't find out. PROTOLAB simulates today's result beside the new one: two programs, written apart, run in a locked sandbox and are compared. PACTIQ gets it agreed in a contract, with its risk and sign-offs. Developers build to it, and what was decided is remembered for next time](docs/images/how-it-works.svg)
 
 **No AI model ever states a figure.** Models write small programs from the sources they cite, a locked-down sandbox runs them, and code compares the results. Two models work independently, and a third, which can't tell whose work is whose, judges the differences. When they disagree on something that matters, you're asked.
 
-Every step is recorded: who asked, who answered, what was decided, and on what evidence. The agents are [tested against fixed cases](docs/prd/08-evals.md), and their latest results, including what they still miss, are in [LOGIQ's](core/agents/logiq/README.md#eval-results) and [PROTOLAB's](core/agents/protolab/README.md#eval-results) notes.
+Every step is recorded: who asked, who answered, what was decided, and on what evidence.
 
 It's built with FastAPI, Postgres, Redis, Google ADK, LiteLLM and Next.js. [The architecture](docs/prd/06-architecture.md) has the detail.
+
+## Test results
+
+| **97%** | **78%** | **94%** | **$1** |
+|:---:|:---:|:---:|:---:|
+| of the gaps in a request found, in each of three runs over 24 cases | of the files a real fix changed, found from 10 ERPNext issues (plain text search: 65%) | agreement between the two simulations in the worst of 12 cases | in model use for a simulation, roughly |
+
+<sub>Measured in November 2026 with Claude and Gemini on Google Cloud, on small sets of cases we put together.</sub>
+
+**What it still misses:** when a request is wrong about how things work today, INCEPTIQ catches it in 5 of our 6 cases, short of the 90% we aim for. Every result is in [LOGIQ's](core/agents/logiq/README.md#eval-results) and [PROTOLAB's](core/agents/protolab/README.md#eval-results) notes, and [how we test](docs/prd/08-evals.md) has the method.
 
 ## Put it on a server
 
@@ -111,6 +121,12 @@ docker compose -f docker-compose.prod.yml up -d --build --wait
 
 INCEPTIQ is **pre-1.0**. It works end to end, and interfaces and data formats can still change between versions. The [commit history](https://github.com/Techcatchers/inceptiq/commits/main) is the change log, and a commit you need to act on says so under `Deploy notes:`.
 
+**Planned, not built yet:**
+- replaying past records, to prove that the simulation of today's logic is right;
+- attaching the contract's checks to the Jira ticket and the pull request;
+- watching the results after a change goes live;
+- tuning the risk levels from what happened after release.
+
 **Your model provider receives parts of what you connect,** such as code and formulas, but never database rows: [what is sent](docs/deployment.md#before-you-rely-on-it).
 
 ## Documentation
@@ -125,7 +141,9 @@ INCEPTIQ is **pre-1.0**. It works end to end, and interfaces and data formats ca
 
 ## Contributing
 
-Issues and pull requests are welcome: start with [CONTRIBUTING.md](CONTRIBUTING.md). Taking part means following the [code of conduct](CODE_OF_CONDUCT.md). To report a security problem, follow [SECURITY.md](SECURITY.md) instead of opening an issue.
+Issues and pull requests are welcome: [fork the repo](https://github.com/Techcatchers/inceptiq/fork) and start with [CONTRIBUTING.md](CONTRIBUTING.md). Questions and ideas go in [Discussions](https://github.com/Techcatchers/inceptiq/discussions). Taking part means following the [code of conduct](CODE_OF_CONDUCT.md). To report a security problem, follow [SECURITY.md](SECURITY.md) instead of opening an issue.
+
+If INCEPTIQ is useful to you, a ⭐ helps other people find it.
 
 ## Licence
 

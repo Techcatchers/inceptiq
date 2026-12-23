@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 384" width="880" height="384" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">How INCEPTIQ works</title>
+  <desc id="d">You ask for a change in plain words. LOGIQ reads your code, planning models and databases, read only, finds the logic and asks what it can't find out. PROTOLAB simulates today's result beside the new one: two programs, written independently, run in a sandbox with no network and no secrets, and code compares them. PACTIQ turns the approved behaviour into a contract with its risk and sign-offs, and developers build to it. What was decided is remembered, so the next request starts from it.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8A837A"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="879" height="383" rx="12" fill="#FFFDFB" stroke="#E8E2D8"/>
+
+  <!-- What was decided goes back to LOGIQ -->
+  <path d="M760 81V44H316V78" fill="none" stroke="#8A837A" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <rect x="446" y="32" width="184" height="24" fill="#FFFDFB"/>
+  <text x="538" y="49" font-size="14" text-anchor="middle" fill="#57514A">remembered for next time</text>
+
+  <!-- The request -->
+  <rect x="28" y="82" width="160" height="124" rx="10" fill="#FAF7F3" stroke="#E8E2D8"/>
+  <text x="44" y="110" font-size="16" font-weight="600" fill="#1C1A17">You ask</text>
+  <text x="44" y="138" font-size="14" fill="#57514A">“Pay commission</text>
+  <text x="44" y="158" font-size="14" fill="#57514A">on the amended</text>
+  <text x="44" y="178" font-size="14" fill="#57514A">deal amount”</text>
+  <path d="M191 144H217" fill="none" stroke="#8A837A" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- LOGIQ -->
+  <rect x="220" y="82" width="192" height="124" rx="10" fill="#F1EFF6" stroke="#5E5485"/>
+  <text x="236" y="110" font-size="16" font-weight="700" fill="#5E5485">LOGIQ</text>
+  <text x="236" y="138" font-size="15" font-weight="600" fill="#1C1A17">Understands it</text>
+  <text x="236" y="160" font-size="14" fill="#57514A">finds the logic, and asks</text>
+  <text x="236" y="180" font-size="14" fill="#57514A">what it can’t find out</text>
+  <path d="M415 144H441" fill="none" stroke="#8A837A" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- PROTOLAB -->
+  <rect x="444" y="82" width="192" height="124" rx="10" fill="#EAF1F2" stroke="#3D6670"/>
+  <text x="460" y="110" font-size="16" font-weight="700" fill="#3D6670">PROTOLAB</text>
+  <text x="460" y="138" font-size="15" font-weight="600" fill="#1C1A17">Simulates it</text>
+  <text x="460" y="160" font-size="14" fill="#57514A">today’s result beside</text>
+  <text x="460" y="180" font-size="14" fill="#57514A">the new one</text>
+  <path d="M639 144H665" fill="none" stroke="#8A837A" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- PACTIQ -->
+  <rect x="668" y="82" width="184" height="124" rx="10" fill="#F4ECF1" stroke="#7A4D6E"/>
+  <text x="684" y="110" font-size="16" font-weight="700" fill="#7A4D6E">PACTIQ</text>
+  <text x="684" y="138" font-size="15" font-weight="600" fill="#1C1A17">Gets it agreed</text>
+  <text x="684" y="160" font-size="14" fill="#57514A">a contract, its risk</text>
+  <text x="684" y="180" font-size="14" fill="#57514A">and the sign-offs</text>
+
+  <!-- Your systems, read only -->
+  <path d="M316 264V209" fill="none" stroke="#8A837A" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="328" y="241" font-size="14" fill="#57514A">read only</text>
+  <rect x="220" y="264" width="192" height="92" rx="10" fill="#FAF7F3" stroke="#E8E2D8"/>
+  <text x="236" y="292" font-size="15" font-weight="600" fill="#1C1A17">Your systems</text>
+  <text x="236" y="316" font-size="14" fill="#57514A">code, planning models</text>
+  <text x="236" y="336" font-size="14" fill="#57514A">and databases</text>
+
+  <!-- The sandbox -->
+  <path d="M540 261V209" fill="none" stroke="#8A837A" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="552" y="241" font-size="14" fill="#57514A">no network</text>
+  <rect x="444" y="264" width="192" height="92" rx="10" fill="#FAF7F3" stroke="#E8E2D8"/>
+  <text x="460" y="292" font-size="15" font-weight="600" fill="#1C1A17">Locked sandbox</text>
+  <text x="460" y="316" font-size="14" fill="#57514A">two programs, written</text>
+  <text x="460" y="336" font-size="14" fill="#57514A">apart, then compared</text>
+
+  <!-- Developers -->
+  <path d="M760 209V261" fill="none" stroke="#8A837A" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="668" y="264" width="184" height="92" rx="10" fill="#E9F4F0" stroke="#1F6F5C"/>
+  <text x="684" y="292" font-size="15" font-weight="600" fill="#17584A">Developers</text>
+  <text x="684" y="316" font-size="14" fill="#57514A">build to what</text>
+  <text x="684" y="336" font-size="14" fill="#57514A">was agreed</text>
+</svg>

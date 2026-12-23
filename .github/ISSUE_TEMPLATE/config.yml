@@ -3,3 +3,6 @@ contact_links:
   - name: Report a vulnerability
     url: https://github.com/Techcatchers/inceptiq/security/advisories/new
     about: Privately, never in a public issue (SECURITY.md).
+  - name: Ask a question or share an idea
+    url: https://github.com/Techcatchers/inceptiq/discussions
+    about: For anything that isn't a bug or a feature request.
