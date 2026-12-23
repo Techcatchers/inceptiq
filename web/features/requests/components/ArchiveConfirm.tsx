@@ -6,7 +6,7 @@
 // the trigger. On phones the buttons stack, the commit on top. While it works the commit says
 // "Archiving…" and is aria-disabled; a refusal shows inline (role="alert") and the dialog stays open.
 // On success it closes and focus moves to the stage's new action.
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { messageOf } from "@/lib/api/client";
 import { Button } from "@/ui/button";
 import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/ui/modal";
@@ -17,11 +17,9 @@ import type { Cr } from "../schemas";
 export const STAGE_ACTIONS_ID = "stage-actions";
 
 const focusStage = () => {
-  requestAnimationFrame(() => {
-    document
-      .querySelector<HTMLElement>(`#${STAGE_ACTIONS_ID} button, #${STAGE_ACTIONS_ID} a`)
-      ?.focus();
-  });
+  document
+    .querySelector<HTMLElement>(`#${STAGE_ACTIONS_ID} button, #${STAGE_ACTIONS_ID} a`)
+    ?.focus();
 };
 
 export function ArchiveConfirm({
@@ -41,6 +39,15 @@ export function ArchiveConfirm({
 }) {
   const archive = useArchive(cr.id, cr.project_id, undo);
   const verb = undo ? "Unarchive" : "Archive";
+  const done = useRef(false);
+  const landed = undo ? !cr.archived : Boolean(cr.archived);
+  useEffect(() => {
+    // Two things to wait for, in either order: the open dialog makes the page behind it inert, where
+    // focus() does nothing, and until the CR has changed the stage still shows its old buttons.
+    if (isOpen || !landed || !done.current) return;
+    done.current = false;
+    focusStage();
+  }, [isOpen, landed]);
   const close = (open: boolean) => {
     if (!open) archive.reset();
     onOpenChange(open);
@@ -72,8 +79,8 @@ export function ArchiveConfirm({
           onPress={() => {
             archive.mutate(undefined, {
               onSuccess: () => {
+                done.current = true;
                 close(false);
-                focusStage();
               },
             });
           }}

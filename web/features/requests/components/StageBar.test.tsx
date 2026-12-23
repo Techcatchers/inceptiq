@@ -244,10 +244,7 @@ describe("Try again", () => {
 });
 
 describe("Archive and Unarchive", () => {
-  // Quarantined 26 Nov: failed twice under make check's load (toHaveFocus after the
-  // dialog closes, 3.3 s), passing 13 of 13 alone; on main too. Fix the focus wait (a
-  // findBy or waitFor on the focus), then restore.
-  it.skip("archives from More through a dialog, then unarchives the same way", async () => {
+  it("archives from More through a dialog, then unarchives the same way", async () => {
     const world = serveCr({});
     at(CR);
     const user = userEvent.setup();
