@@ -176,6 +176,28 @@ describe("PersonDialog: Add", () => {
     ).toBeInTheDocument();
   });
 
+  it("focuses a created department even when a frame comes before it is drawn", async () => {
+    const { user, dialog } = await openAdd();
+    await user.click(within(dialog).getByRole("button", { name: "Create department" }));
+    await user.type(
+      within(dialog).getByRole("textbox", { name: "New department" }),
+      "Revenue Operations",
+    );
+    // A busy computer: the next frame is due before React has drawn the API's answer.
+    const frame = vi.spyOn(window, "requestAnimationFrame").mockImplementation((draw) => {
+      queueMicrotask(() => {
+        draw(performance.now());
+      });
+      return 0;
+    });
+    await user.keyboard("{Enter}");
+    const made = await within(dialog).findByRole("checkbox", { name: /^Revenue Operations/ });
+    frame.mockRestore();
+    await waitFor(() => {
+      expect(made).toHaveFocus();
+    });
+  });
+
   it("closes the create box with Esc before the dialog", async () => {
     const { user, dialog } = await openAdd();
     await user.click(within(dialog).getByRole("button", { name: "Create department" }));
