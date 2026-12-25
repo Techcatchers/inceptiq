@@ -13,7 +13,7 @@ Exact versions are locked in `uv.lock`. These were current on 7 Nov 2026.
 | Data | **SQLAlchemy 2.1** (async) with psycopg 3, **Alembic 1.20**, pgvector |
 | Background work | **saq** on **Redis** (`core/queue`, `core/redis`). No Pub/Sub or Cloud Tasks (ADR 0002). |
 | Agents and models | **google-adk == 2.14.0** (pinned) and **LiteLLM** (pinned exactly to a known-good version, never 1.82.7 or 1.82.8) |
-| I/O | httpx and tenacity (through `core/http`), structlog (`core/logging`); OpenTelemetry is planned |
+| I/O | httpx and tenacity (through `core/http`), structlog (`core/logging`), OpenTelemetry (`core/tracing`) |
 | Lint and format | **ruff 0.17** (lint, format, import sort) |
 | Types | **pyright 1.1.414** as the CI gate. VS Code's Pylance uses the same engine and the same `[tool.pyright]` config, so the editor matches CI. `ty` is beta: optional in the editor, never a gate. |
 | Architecture | **import-linter** contracts (§5) |
@@ -51,7 +51,8 @@ Domain code imports only the standard library, pydantic and `core.*` facades. Ev
 | Data | Repositories through `core/db` | Raw SQL in services; ORM objects leaking out of repositories |
 | HTTP | `core/http` in core, and `inceptiq_sdk.http` in plugins: timeouts, tenacity retries with jitter, `Retry-After` honoured | A bare `httpx` or `requests`; hand-written retry loops |
 | A connected database, in a plugin | `inceptiq_sdk.sql` (SQLAlchemy Core; it names no engine): reflection, and reads built from a validated `RowQuery` with bound values (ADR 0013 §1) | Importing `sqlalchemy` or a driver (`psycopg`, `pymysql`) in a plugin; SQL text from a caller or a model |
-| Logs and traces | `core/logging.get_logger` | `print`, `logging.getLogger`, a direct OTel import |
+| Logs | `core/logging.get_logger` | `print`, `logging.getLogger` |
+| Traces | `core/tracing`: `job` around a queue job that runs agents. Agent runs and model calls trace themselves (16 §6) | A direct `opentelemetry` import; OpenTelemetry's global tracer, which ADK's spans go to |
 | Background work and timers | `core/queue` (saq on Redis, through `core/redis`; `REDIS_URL` is required at boot) | Importing `saq` or `redis` elsewhere; `asyncio.create_task` or `BackgroundTasks` for real work |
 | Git, code indexing and code text search | `core/workspace`, `core/indexer`, `core/codetext` | Running `git` or the indexer's CLI anywhere else; reading a clone's files outside `core/workspace` |
 | Storage, secrets, cache | `core/blobs` (the code index through `core/index_store`; ADR 0018), `core/secrets`, `core/cache` | Google Cloud client libraries in domain code |

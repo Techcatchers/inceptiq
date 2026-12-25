@@ -29,7 +29,7 @@ from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 
-from core import llm, queue
+from core import llm, queue, tracing
 from core.agents.logiq import suggester
 from core.agents.logiq.agent import VERSION
 from core.agents.logiq.schemas import Suggestion
@@ -330,8 +330,10 @@ async def suggest(
 ) -> None:
     """The queue job. Safe to run twice: an unchanged graph makes no model call."""
     pid = uuid.UUID(project_id)
-    trace_id = traceparent.split("-")[1] if traceparent else uuid.uuid4().hex
-    with bound(project_id=project_id, request_id=request_id, trace_id=trace_id):
+    with (
+        tracing.job("suggest", traceparent) as trace_id,
+        bound(project_id=project_id, request_id=request_id, trace_id=trace_id),
+    ):
         for _ in range(PASSES):
             snapshot = await wait(pid)
             if snapshot is None:

@@ -195,6 +195,14 @@ ignore_imports = ["core.redis -> redis", "core.queue -> saq"]
 allow_indirect_imports = true
 
 [[tool.importlinter.contracts]]
+name = "OpenTelemetry only in core.tracing"  # PRD 16 §6
+type = "forbidden"
+source_modules = ["core"]
+forbidden_modules = ["opentelemetry"]
+ignore_imports = ["core.tracing -> opentelemetry"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
 name = "The SDK stands alone"  # a plugin installs without core (ADR 0001)
 type = "forbidden"
 source_modules = ["inceptiq_sdk"]

@@ -212,9 +212,9 @@ def low_level(path):
                             "knowledge: ledger · graph · retrieval · repo, model and system maps",
                             "integrations: registry (entry points) + inceptiq_sdk", "engine (integer cents, half-up)"])
     # Row 5: facades
-    s.panel(40, 1090, 1720, 120, "core facades · each wraps exactly one library (import-linter enforced)", note="tracing · secrets come with the deploy")
+    s.panel(40, 1090, 1720, 120, "core facades · each wraps exactly one library (import-linter enforced)", note="secrets come with the deploy")
     s.chips(56, 1132, 1690, ["llm → LiteLLM Router (config/models.yaml)", "agents/runtime → Google ADK", "db → SQLAlchemy 2 · Alembic · pgvector",
-                             "http → httpx + tenacity", "queue → saq", "redis → redis-py", "logging → structlog", "sandbox → the sandbox service",
+                             "http → httpx + tenacity", "queue → saq", "redis → redis-py", "logging → structlog", "tracing → OpenTelemetry", "sandbox → the sandbox service",
                              "indexer → CodeGraph CLI", "codetext → SQLite FTS5", "workspace → git", "blobs → Cloud Storage (fake-gcs locally)", "cache → cachetools",
                              "sdk.http · sdk.sql → httpx · SQLAlchemy Core"])
     # Row 6: plugins, data, observability

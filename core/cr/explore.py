@@ -29,12 +29,11 @@ key per attempt; one demo project with one repo never reaches it.
 """
 
 import asyncio
-import uuid
 from dataclasses import dataclass
 
 from pydantic import JsonValue
 
-from core import llm, queue
+from core import llm, queue, tracing
 from core.agents.logiq import agent as logiq
 from core.cr import (
     areas,
@@ -429,9 +428,11 @@ async def explore(
 ) -> None:
     """The queue job. Safe to run twice: a CR outside the stage's statuses is left
     alone. Its logs carry the CR and the request that queued it (PRD 16)."""
-    trace_id = traceparent.split("-")[1] if traceparent else uuid.uuid4().hex
     trace = {"request_id": request_id, "traceparent": traceparent}
-    with bound(cr_id=cr_id, request_id=request_id, trace_id=trace_id):
+    with (
+        tracing.job("explore", traceparent, cr_id=cr_id) as trace_id,
+        bound(cr_id=cr_id, request_id=request_id, trace_id=trace_id),
+    ):
         run = await _start(cr_id, trace_id)
         if run is None:
             return

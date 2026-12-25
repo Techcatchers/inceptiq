@@ -88,6 +88,18 @@ services:
       timeout: 5s
       retries: 30
 
+  # The worker's traces, at http://localhost:6006, once .env turns them on (.env.example,
+  # Traces). Arize Phoenix is source-available (Elastic License 2.0): free to run, not to
+  # offer as a service.
+  phoenix:
+    image: arizephoenix/phoenix:version-23.2.0-nonroot
+    profiles: [traces]
+    environment:
+      PHOENIX_ENABLE_AUTH: "false"  # the worker has no token for it, and only this machine can open it
+      PHOENIX_ALLOW_EXTERNAL_RESOURCES: "false"  # its page loads analytics that record the screen otherwise
+    ports: ["127.0.0.1:6006:6006"]
+    volumes: [phoenix-data:/home/nonroot]
+
   # Cloud Storage's emulator: the code index's bucket (ADR 0018 §5). Its objects live on a
   # volume, so `make up` keeps them and `docker compose down -v` drops them. No -external-url:
   # 1.56.1 builds a resumable upload's Location from the request itself
@@ -186,3 +198,4 @@ volumes:
   postgres-data:
   index-cache:  # the worker's cache of the code index (ADR 0018 §4)
   fake-gcs:  # the emulator's objects: the code index's bucket
+  phoenix-data:

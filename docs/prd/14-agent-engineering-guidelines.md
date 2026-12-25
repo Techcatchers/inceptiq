@@ -75,7 +75,7 @@ evals/logiq/  evals/protolab/  evals/pactiq/                                   #
 - [ ] Its eval set has at least 10 cases, including adversarial ones.
 - [ ] The ADK eval and the custom metrics meet their thresholds, with no regression beyond tolerance against the last recorded run.
 - [ ] The prompt hash is recorded and the version bumped (patch for wording, minor for tools or prompts, major for schema).
-- [ ] Traces show every tool call with its arguments (redacted).
+- [ ] Its runs and model calls show in a trace, with no text on them (16 §6).
 - [ ] Cost per run is measured and inside its budget.
 - [ ] Unit tests cover the tools and callbacks it adds, using fakes rather than live models.
 
@@ -83,11 +83,15 @@ evals/logiq/  evals/protolab/  evals/pactiq/                                   #
 
 **Each run writes an `agent_run` row:** agent, version, model, `prompt_hash`, tokens in and out, `cost_usd`, `trace_id`, start and end, and outcome.
 
-**Span attributes:**
-- `iq.cr_id`, `iq.project_id`, `iq.agent`, `iq.agent_version`, `iq.prompt_hash`;
-- the OTel GenAI conventions: `gen_ai.request.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`;
-- `iq.cost_usd`;
-- for tools, `iq.tool.name` and `iq.plugin.id`.
+**Each run is also a span** ([ADR 0020](../adr/0020-tracing.md)), with one inside it per model call. They use the OTel GenAI conventions:
+
+| Span | Attributes |
+|---|---|
+| The job: `understand`, `explore`, `simulate`, `rederive`, `suggest` | `gen_ai.conversation.id` (the CR), so a viewer groups all of a CR's traces |
+| `invoke_agent <name>` | `gen_ai.agent.name`, `gen_ai.agent.version` |
+| `chat <alias>`, `embeddings <alias>` | `gen_ai.request.model` (the alias), `gen_ai.response.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, `iq.cost_usd`, `iq.tries` |
+
+A failed span has `error.type`, the error's class. A retry shows as a second `chat` in the run.
 
 **Dashboards** (Cloud Monitoring and Looker):
 - tokens and cost per agent per day;

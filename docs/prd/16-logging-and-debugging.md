@@ -97,6 +97,7 @@
   - bodies from the auth, connect and OAuth-callback routes;
   - credentials;
   - contact names or emails from the CRM.
+- **Traces follow the same rule:** names, IDs, counts and timings. An error leaves its class, never its text, which can quote a prompt. `IQ_TRACE_CONTENT=true` adds prompts and replies, and boot refuses it outside `ENVIRONMENT=development`.
 - **Prompts and model output** go into run artifacts in Cloud Storage, with access control. Logs carry only `prompt_hash`, `bytes_in` and `bytes_out`.
 
 ## 6. Implementation
@@ -106,12 +107,18 @@
 - Locally, a pretty console renderer.
 - Standard library and ADK logging are bridged into structlog, so third-party logs share the schema.
 
+**Traces** ([ADR 0020](../adr/0020-tracing.md)):
+- `core/tracing` is the only module that imports OpenTelemetry. The worker sends spans to any OTLP backend over HTTP, named by OpenTelemetry's own variables: `OTEL_EXPORTER_OTLP_ENDPOINT`, and `OTEL_EXPORTER_OTLP_HEADERS` for its key. With no endpoint, tracing is off.
+- **Locally:** two lines in `.env` (see `.env.example`, Traces) and `make up` start Phoenix at `http://localhost:6006`.
+- **What gets one:** each agents' job, agent run and model call (14 §7). Tool calls, syncs and API requests don't yet.
+- `make eval` sends its model calls too, when the variable is set.
+
 **Web:**
 - **Client errors** go through `web/lib/log.ts` to FastAPI's `POST /api/client-logs`. That endpoint is rate-limited and sampled, and it logs them as `ui.client_error` with `service: web`.
 
 **Correlation:**
-- The web adds `X-Request-ID` and W3C `traceparent` to every API call.
-- The API passes both to workers in each queued job's arguments.
+- The API takes a caller's `X-Request-ID` (or makes one) and W3C `traceparent`, and passes both to workers in each queued job's arguments. The web app sends neither yet.
+- A job's trace has the caller's trace ID when there was a `traceparent`, else a new one. Its log lines (`trace_id`) and `agent_run` rows carry the same ID, tracing on or off.
 - Plugins receive the trace context in their tool calls.
 - `cr_id` and `run_id` are bound at the start of any CR-scoped or agent operation.
 
@@ -123,7 +130,7 @@
 
 ### Start from the CR, not from the logs
 1. Open the CR's **Timeline** tab. Every event has its actor, reason and evidence, including `run_id`s. Each agent step shows its time and outcome; an admin opens a step's calls (`agent_run`'s `purpose`, `run`, `tries`, `refusals`, `timed`) and one call's input, by reference, and its stored output.
-2. From a `run_id`, open the **trace** (Cloud Trace) to see each model call and tool call, with timings and redacted arguments.
+2. From the run's `trace_id`, open the **trace** to see each model call with its timing, tokens, cost and tries.
 3. From the trace, jump to the **logs** for that trace.
 4. For agent behaviour, open the run's **artifacts** (prompt and output) if you have access, and compare `prompt_hash` between a good run and a bad one.
 

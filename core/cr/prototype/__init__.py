@@ -25,7 +25,7 @@ from typing import Literal
 
 from pydantic import JsonValue, TypeAdapter
 
-from core import llm, queue
+from core import llm, queue, tracing
 from core.agents.protolab import agent, scoring
 from core.agents.protolab.schemas import Cell, Scalar
 from core.blobs import BlobError
@@ -279,8 +279,10 @@ async def simulate(
 ) -> None:
     """The queue job. Safe to run twice: a CR that moved on is left alone. Its logs
     carry counts and kinds only, never code, records, text or a figure (PRD 16)."""
-    trace = traceparent.split("-")[1] if traceparent else uuid.uuid4().hex
-    with bound(cr_id=cr_id, request_id=request_id, trace_id=trace):
+    with (
+        tracing.job("simulate", traceparent, cr_id=cr_id) as trace,
+        bound(cr_id=cr_id, request_id=request_id, trace_id=trace),
+    ):
         env = _env()
         started = await store.start(cr_id, fingerprint)
         if started is None:

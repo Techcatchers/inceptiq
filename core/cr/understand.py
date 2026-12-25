@@ -22,7 +22,7 @@ from dataclasses import dataclass, replace
 
 from pydantic import JsonValue
 
-from core import llm
+from core import llm, tracing
 from core.agents.logiq import agent as logiq
 from core.agents.logiq.agent import Asked, Reply
 from core.agents.logiq.schemas import ClarifierOutput
@@ -351,11 +351,6 @@ async def _apply(
     return cr.status
 
 
-def _trace_id(traceparent: str | None) -> str:
-    """The W3C trace ID when the request carried one, else a new one."""
-    return traceparent.split("-")[1] if traceparent else uuid.uuid4().hex
-
-
 async def understand(
     *, cr_id: str, request_id: str | None = None, traceparent: str | None = None
 ) -> None:
@@ -364,12 +359,15 @@ async def understand(
     status: str | None = None
     cr: CrRow | None = None
     started = _clock()
-    with bound(cr_id=cr_id, request_id=request_id):
+    with (
+        tracing.job("understand", traceparent, cr_id=cr_id) as trace_id,
+        bound(cr_id=cr_id, request_id=request_id),
+    ):
         for n in range(reread.MAX_PASSES):  # past it, recover takes the open run
             left = reread.JOB_TIMEOUT_S - (_clock() - started)
             if n and left < reread.PASS_S:
                 break  # too little time for another pass: recover takes the open run
-            context = await _begin(cr_id, _trace_id(traceparent))
+            context = await _begin(cr_id, trace_id)
             if context is None:
                 break
             cr = context.cr
