@@ -13,7 +13,7 @@ make quickstart   # writes .env and starts everything at http://localhost:3000
 make demo         # adds a sample project
 ```
 
-The API and the worker reload when you change `core/` or `plugins/`, and the web app when you change `web/`. You don't need a model key to work on most of the code: the tests use stand-ins.
+The API reloads when you change `core/` or `plugins/`, and the web app when you change `web/`. The worker, which runs the agents, doesn't: `docker compose restart worker`. To see each agent run and model call as a timeline, turn on [Traces in `.env`](.env.example). You don't need a model key to work on most of the code: the tests use stand-ins.
 
 ## Where things are
 
