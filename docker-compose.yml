@@ -96,7 +96,7 @@ services:
     profiles: [traces]
     environment:
       PHOENIX_ENABLE_AUTH: "false"  # the worker has no token for it, and only this machine can open it
-      PHOENIX_ALLOW_EXTERNAL_RESOURCES: "false"  # its page loads analytics that record the screen otherwise
+      PHOENIX_ALLOW_EXTERNAL_RESOURCES: "false"  # its page loads two usage trackers otherwise
     ports: ["127.0.0.1:6006:6006"]
     volumes: [phoenix-data:/home/nonroot]
 

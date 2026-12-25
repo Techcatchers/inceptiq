@@ -18,7 +18,7 @@
 5. **One trace ID.** The job's span gives the ID that its log lines and `agent_run` rows carry. With tracing off, the ID is still made.
 6. **The backend is configuration.** OpenTelemetry's own variables name any OTLP backend over HTTP. With none set, tracing is off. An address that isn't a URL, or a protocol that isn't installed, stops the worker at boot.
 7. **Attributes follow the GenAI conventions.** The change request is the conversation, so a viewer groups all of its traces. `llm.model_name` is the one extra: Phoenix prices a call by it.
-8. **Phoenix is the local viewer,** in the `traces` Compose profile and not in the default stack: its image is 1.4 GB, and a first run doesn't need it. Sign-in is off, because only the machine itself can open the port. Its outside requests are off too: by default its page loads analytics, and one of them records the screen.
+8. **Phoenix is the local viewer,** in the `traces` Compose profile and not in the default stack: its image is 1.4 GB, and a first run doesn't need it. Sign-in is off, because only the machine itself can open the port. Its outside requests are off too: by default its page loads two usage trackers (Scarf and Reo.dev), Google's fonts, and Phoenix's version and star count.
 
 ## Options rejected
 
