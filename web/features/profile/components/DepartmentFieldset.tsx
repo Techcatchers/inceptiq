@@ -5,6 +5,7 @@
 // project. A chosen row is on the accent tint, with the "Signs off" switch on its right (under the
 // name below 40rem). Turning off a department's last sign-off warns inside its row; it never blocks.
 // Create department follows the list.
+import { useEffect, useState } from "react";
 import { cn } from "@/ui/cn";
 import { CircleX } from "@/ui/icons";
 import type { BusinessUser, Department } from "../api";
@@ -23,9 +24,22 @@ interface Props {
   org: string;
 }
 
+/** Focus a department's checkbox once it's drawn. One created here is listed only after the API
+ * answers, so waiting a frame isn't enough: on a busy computer the frame comes first. */
+function useFocusChosen() {
+  const [chosen, setChosen] = useState<{ id: string } | null>(null);
+  useEffect(() => {
+    if (chosen) document.getElementById(departmentBoxId(chosen.id))?.focus();
+  }, [chosen]);
+  return (id: string) => {
+    setChosen({ id });
+  };
+}
+
 export function DepartmentFieldset(props: Props) {
   const { form, users, project } = props;
   const { picks, editing, departmentsError: error, pending: isReadOnly } = form;
+  const focusChosen = useFocusChosen();
   const newIds = form.created.map((c) => c.id);
   const known = new Set(props.departments.map((d) => d.id));
   const departments = [...props.departments, ...form.created.filter((c) => !known.has(c.id))];
@@ -70,10 +84,7 @@ export function DepartmentFieldset(props: Props) {
         isReadOnly={isReadOnly}
         onChoose={(department, isNew) => {
           form.choose(department, isNew);
-          // Focus moves to its checkbox once it's listed and chosen.
-          requestAnimationFrame(() =>
-            document.getElementById(departmentBoxId(department.id))?.focus(),
-          );
+          focusChosen(department.id);
         }}
       />
     </fieldset>
