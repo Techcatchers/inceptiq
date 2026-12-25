@@ -1,7 +1,7 @@
 <h1 align="center">INCEPTIQ</h1>
 
 <p align="center"><b>Change management for business logic.</b><br>
-See what a change to your pricing, commission or planning rules really does, before anyone builds it.</p>
+Turn any business rule change into a signed contract, and check that what gets built matches it.</p>
 
 <p align="center">
 <a href="https://github.com/Techcatchers/inceptiq/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Techcatchers/inceptiq/actions/workflows/ci.yml/badge.svg?branch=main"></a>
