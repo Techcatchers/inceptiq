@@ -210,6 +210,9 @@ jobs:
     if: ${{ !cancelled() && needs.changes.outputs.docs-only != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    # Loopback, not every address: on some runners GitHub's own proxy holds 127.0.0.2:443, and
+    # then 0.0.0.0:443 is "already in use" (actions/runner-images#15496).
+    env: { IQ_HTTP_PORT: "127.0.0.1:80", IQ_HTTPS_PORT: "127.0.0.1:443" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
@@ -217,4 +220,7 @@ jobs:
       - run: docker compose -f docker-compose.prod.yml up -d --build --wait
       - run: python3 scripts/smoke_prod.py
       - if: failure()
-        run: docker compose -f docker-compose.prod.yml ps -a; docker compose -f docker-compose.prod.yml logs --no-color --tail 80
+        run: |
+          sudo ss -tuanp 'sport = :80 or sport = :443'  # who holds the site's ports
+          docker compose -f docker-compose.prod.yml ps -a
+          docker compose -f docker-compose.prod.yml logs --no-color --tail 80
