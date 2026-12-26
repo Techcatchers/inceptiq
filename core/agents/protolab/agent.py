@@ -44,7 +44,7 @@ from core.agents.protolab.schemas import (
 from core.agents.protolab.structure import MAX_LABEL
 from core.agents.runtime.run import AgentSpec
 
-VERSION = "0.7.5"
+VERSION = "0.7.6"
 TWO_RUNS = True
 """ADR 0012 §12's switch: two generators and their own cases in place of k = 3, on
 since 0.6.0 (§12.14 row 7). The eval
