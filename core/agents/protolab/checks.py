@@ -11,7 +11,13 @@ from collections import Counter
 from decimal import Decimal
 
 from core.agents.protolab import rounding
-from core.agents.protolab.figures import Sources, displayed, figures_in, money_in
+from core.agents.protolab.figures import (
+    Sources,
+    dates_in,
+    displayed,
+    figures_in,
+    money_in,
+)
 from core.agents.protolab.schemas import (
     MAX_GENERATED,
     Assumed,
@@ -106,13 +112,16 @@ def same(a: Scalar, b: Scalar) -> bool:
 def value_in(value: Scalar, text: str, codes: frozenset[str] | None = None) -> bool:
     """Whether ``value`` appears in ``text``: a figure (a percentage as its fraction),
     or words. ``codes`` (prose only, never a cited line): an amount of money there may
-    also be written as its whole cents (``figures.money_in``)."""
+    also be written as its whole cents (``figures.money_in``), and a date in words as
+    ``YYYY-MM-DD`` (``figures.dates_in``)."""
     if isinstance(value, bool) or value is None:
         return True  # a flag or a null states no literal
     figure = displayed(value)
     if figure is not None:
         money: set[str] = money_in(text, codes) if codes is not None else set()
         return figure in figures_in(text) | money
+    if codes is not None and value in dates_in(text):
+        return True
     return " ".join(str(value).split()).casefold() in " ".join(text.split()).casefold()
 
 

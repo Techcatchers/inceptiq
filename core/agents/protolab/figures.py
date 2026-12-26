@@ -9,6 +9,7 @@ request or a decision's text. Code converts units: ``8%`` holds ``0.08``. Signs 
 import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
+from datetime import date
 from decimal import Decimal, InvalidOperation
 
 from core.agents.number_words import words
@@ -80,6 +81,45 @@ def money_in(text: str, codes: frozenset[str]) -> set[str]:
         pattern = rf"\b{code}\s?{amount}|{amount}\s?{code}\b"
         found += [(m[1] or m[2], False) for m in re.finditer(pattern, text)]
     return {c for figure, neg in found if figure and (c := _cents(figure, neg))}
+
+
+_MONTHS = [
+    "jan",
+    "feb",
+    "mar",
+    "apr",
+    "may",
+    "jun",
+    "jul",
+    "aug",
+    "sep",
+    "oct",
+    "nov",
+    "dec",
+]
+_MONTH = (
+    r"(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?"
+    r"|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?"
+)
+_DAY = r"(\d{1,2})(?:st|nd|rd|th)?"
+_WORDED_DATE = re.compile(
+    rf"\b(?:{_DAY}\s+(?:of\s+)?{_MONTH}|{_MONTH}\s+{_DAY}),?\s+(\d{{4}})\b", re.I
+)
+"""A day with its month in words: ``1 January 2027``, ``Jan 1st, 2027``."""
+
+
+def dates_in(text: str) -> set[str]:
+    """Each day prose states with its month in words, as the ``YYYY-MM-DD`` a record's
+    date holds. Never one all in digits: ``01/02/2027`` is two days, by country."""
+    found: set[str] = set()
+    for m in _WORDED_DATE.finditer(text):
+        day, month = (m[1], m[2]) if m[1] else (m[4], m[3])
+        try:
+            on = date(int(m[5]), _MONTHS.index(month[:3].lower()) + 1, int(day))
+        except ValueError:  # 31 February
+            continue
+        found.add(on.isoformat())
+    return found
 
 
 def figures_in(text: str) -> set[str]:
