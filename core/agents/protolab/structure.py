@@ -146,7 +146,9 @@ class ProposedTable(Why):
 
 
 class ProposedColumn(Why):
-    table: Name
+    table: Label
+    """A sent table by its ref (``<schema>.<name>``, as its database spells it) or a
+    proposed one by its name; check 9 refuses any other."""
     name: Name
     type: ColumnType
     nullable: bool = True
@@ -160,7 +162,8 @@ class ProposedColumn(Why):
 
 
 class ProposedIndex(Why):
-    table: Name
+    table: Label
+    """As a proposed column's."""
     columns: Annotated[list[Name], Field(min_length=1)]
     unique: bool = False
 

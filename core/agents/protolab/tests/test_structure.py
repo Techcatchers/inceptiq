@@ -5,6 +5,8 @@ declared. And the money convention: an output that is money is ``int`` in
 
 from typing import Any
 
+import pytest
+
 from core.agents.protolab.figures import Sources, check_figures
 from core.agents.protolab.output_checks import money_problems
 from core.agents.protolab.structure_check import Known, structure_problems
@@ -39,6 +41,28 @@ def test_a_proposed_table_with_keys_and_a_foreign_key_passes() -> None:
     }}  # fmt: skip
     field = {"name": "tier", "type": "str", "proposed": "deal_tier.tier"}
     assert structure_problems(framed(proposed, field), TABLES) == []
+
+
+@pytest.mark.parametrize("ref", ["public.deal", "erp_demo.tabSales Invoice"])
+def test_a_column_and_an_index_go_on_a_sent_table_by_its_ref(ref: str) -> None:
+    """A connected table's ref has its schema, and the case and spaces its database
+    gives it: a column on one was refused by its shape alone, so never proposed."""
+    sent = Known(tables={ref: frozenset({"id"})})
+    proposed = {"database": {
+        "columns": [{"table": ref, "name": "tier", "type": "text", "why": "Tier"}],
+        "indexes": [{"table": ref, "columns": ["id", "tier"], "why": "Lookups"}],
+    }}  # fmt: skip
+    field = {"name": "tier", "type": "str", "proposed": f"{ref}.tier"}
+    assert structure_problems(framed(proposed, field), sent) == []
+
+
+def test_an_index_on_a_table_nobody_sent_is_refused() -> None:
+    proposed = {"database": {
+        "indexes": [{"table": "public.nowhere", "columns": ["id"], "why": "Lost"}],
+    }}  # fmt: skip
+    assert structure_problems(framed(proposed), TABLES) == [
+        "proposed index on public.nowhere: no column id"
+    ]
 
 
 def test_pointers_clashes_and_types_are_refused() -> None:

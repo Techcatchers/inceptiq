@@ -16589,8 +16589,8 @@
           },
           "table": {
             "type": "string",
-            "maxLength": 64,
-            "pattern": "^[a-z][a-z0-9_]*$",
+            "maxLength": 200,
+            "minLength": 1,
             "title": "Table"
           },
           "name": {
