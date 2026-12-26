@@ -34,8 +34,11 @@ ALLOWED_MODULES = frozenset(
         "typing",
     }
 )
+# What ``datetime``'s C code imports by itself on first use: ``strptime`` needs the first,
+# ``strftime`` and ``date.today`` the second. Never handed to the code (``importer``).
+_DATE_HELPERS = frozenset({"_strptime", "time"})
 # Submodules the allowed ones import lazily on first use, loaded before the hook.
-_PRELOAD = (*sorted(ALLOWED_MODULES), "collections.abc", "_strptime")
+_PRELOAD = (*sorted(ALLOWED_MODULES), "collections.abc", *sorted(_DATE_HELPERS))
 # The events plain computation raises on 3.14 (probed): dataclasses and NamedTuple compile
 # and exec their methods and build functions, classes set their attributes, namedtuple asks
 # its caller's module name, ``id`` is audited.
@@ -138,6 +141,10 @@ def _safe_builtins() -> dict[str, object]:
         level: int = 0,
     ) -> object:
         del globals, locals
+        if name in _DATE_HELPERS and isinstance(fromlist, list):
+            # CPython's PyImport_Import: it drops this result and reads sys.modules
+            # itself. An import statement passes None or a tuple, so it stays refused.
+            return None
         if level != 0 or name.partition(".")[0] not in ALLOWED_MODULES:
             raise ImportError(f"import of {name} is not allowed in the sandbox")
         module = modules.get(name)
